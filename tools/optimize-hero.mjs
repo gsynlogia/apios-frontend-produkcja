@@ -19,7 +19,14 @@ const SRC_DIR = "assets/hero-src";
 // kosztowne: 1280×716 to 916 tys. pikseli i na dławionym procesorze 1,7 s zwłoki
 // między pobraniem pliku a jego pokazaniem (pomiar 2026-07-30).
 const WIDTHS = [768, 1024, 1280, 1920];
-const AVIF_Q = 55; // fotorealizm hero — 55 daje ostry obraz przy ~30–60 KB
+// Jakość AVIF zależna od szerokości wariantu. Warianty do 768 px trafiają
+// wyłącznie na telefony, gdzie zdjęcie jest tłem kafla, a nie treścią — i gdzie
+// każdy kilobajt opóźnia wyświetlenie strony (pomiar: siedem kafli na /oferta
+// to 102 kB samych zdjęć i LCP 2,7 s). Warianty szerokie zachowują 55, bo one
+// idą pod tekst w sekcjach otwierających, gdzie widać każdy artefakt.
+const AVIF_Q_MALE = 42;
+const AVIF_Q_DUZE = 55;
+const PROG_MALEGO_WARIANTU = 768;
 const WEBP_Q = 80;
 const JPG_Q = 80;
 
@@ -42,7 +49,8 @@ for (const file of files) {
     const base = sharp(src).resize(w, null, { withoutEnlargement: true });
     const avifPath = path.join(HERO_DIR, `${slug}-${w}.avif`);
     const webpPath = path.join(HERO_DIR, `${slug}-${w}.webp`);
-    const a = await base.clone().avif({ quality: AVIF_Q, effort: 6 }).toFile(avifPath);
+    const jakosc = w <= PROG_MALEGO_WARIANTU ? AVIF_Q_MALE : AVIF_Q_DUZE;
+    const a = await base.clone().avif({ quality: jakosc, effort: 6 }).toFile(avifPath);
     const wp = await base.clone().webp({ quality: WEBP_Q }).toFile(webpPath);
     total += 2;
     console.log(`  ${w}w  avif ${Math.round(a.size / 1024)}KB | webp ${Math.round(wp.size / 1024)}KB`);

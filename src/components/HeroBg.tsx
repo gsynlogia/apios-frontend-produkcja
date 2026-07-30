@@ -58,7 +58,13 @@ export function HeroBg({ slug, alt, priority = false, loading = "lazy", sizes, c
         width={IMG_W}
         height={IMG_H}
         loading={priority ? "eager" : loading}
-        fetchPriority={priority ? "high" : "auto"}
+        /* Obrazy poza pierwszym ekranem dostają NAJNIŻSZY priorytet, nie
+           domyślny. Powód: przeglądarka pobiera leniwe obrazy z zapasem
+           ok. 1250 px poniżej krawędzi ekranu, więc na stronie z siedmioma
+           kaflami startowało dziewięć pobrań naraz. Obraz decydujący o czasie
+           wyświetlenia treści dzielił z nimi pasmo i zamiast 0,6 s ładował się
+           1,9 s (pomiar na produkcji: wynik 96 zamiast 100). */
+        fetchPriority={priority ? "high" : "low"}
         decoding={priority ? "auto" : "async"}
         className={`absolute inset-0 h-full w-full object-cover object-center ${className}`}
         style={style}
