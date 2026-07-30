@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { CtaSection } from "@/components/CtaSection";
+import { HeroBg } from "@/components/HeroBg";
+import { OfferFaq, OfferFeatures, OfferOthers, OfferSteps } from "@/components/offer/OfferDetails";
+import { OfferHero } from "@/components/offer/OfferHero";
+import { OfferPackages } from "@/components/offer/OfferPackages";
+import { Section } from "@/components/ui/Section";
+import { getOffer, OFFER_SLUGS, OFFERS } from "@/content/offers";
+import type { Locale } from "@/content/types";
+import { routing } from "@/i18n/routing";
+
+/** Ile innych obszarów pokazujemy na dole strony. */
+const POWIAZANE = 3;
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) => OFFER_SLUGS.map((slug) => ({ locale, slug })));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const offer = getOffer(slug);
+  if (!offer) {
+    return {};
+  }
+  const path = `/oferta/${slug}`;
+  return {
+    title: offer.metaTitle[locale],
+    description: offer.metaDesc[locale],
+    alternates: { canonical: locale === "pl" ? path : `/en${path}` },
+    openGraph: { title: offer.metaTitle[locale], description: offer.metaDesc[locale], type: "article" },
+  };
+}
+
+export default async function OfferDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const offer = getOffer(slug);
+  if (!offer) {
+    notFound();
+  }
+
+  const others = OFFERS.filter((pozycja) => pozycja.slug !== slug).slice(0, POWIAZANE);
+
+  return (
+    <>
+      <OfferHero offer={offer} locale={locale} />
+
+      <Section>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <p className="text-[clamp(16px,1.4vw,20px)] text-ink-2">{offer.intro[locale]}</p>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-deep">
+            <HeroBg
+              slug={offer.slug}
+              alt={offer.title[locale]}
+              sizes="(min-width: 1024px) 560px, 100vw"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <OfferFeatures offer={offer} locale={locale} />
+      <OfferSteps offer={offer} locale={locale} />
+      <OfferPackages packages={offer.packages} locale={locale} />
+      <OfferFaq offer={offer} locale={locale} />
+      <OfferOthers others={others} locale={locale} />
+
+      <CtaSection locale={locale} />
+    </>
+  );
+}

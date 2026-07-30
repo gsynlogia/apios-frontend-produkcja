@@ -1,0 +1,112 @@
+import { ArrowRight } from "lucide-react";
+import { HeroBg } from "@/components/HeroBg";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { Container } from "./Container";
+import { Eyebrow } from "./Eyebrow";
+
+export interface ShowcaseAction {
+  href: string;
+  label: string;
+}
+
+export interface ShowcaseProps {
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  /** Slug zdjęcia w `public/images/hero/` — bez przedrostka `slide-`. */
+  image: string;
+  imageAlt: string;
+  /** Odwraca kolejność: zdjęcie po lewej, treść po prawej. */
+  reverse?: boolean;
+  action?: ShowcaseAction;
+  /** Krótkie punkty pod zdaniem wprowadzającym. */
+  bullets?: readonly string[];
+  id?: string;
+}
+
+/**
+ * Szeroki blok „treść obok zdjęcia" w jednej wspólnej ramie.
+ *
+ * Powód obecności: serwis złożony wyłącznie z nagłówka i siatki kafli czyta się
+ * jak spis treści — każda sekcja ma identyczny rytm, więc oko nie ma się gdzie
+ * zatrzymać. Ten blok łamie ten rytm raz na kilka sekcji i wpuszcza na stronę
+ * fotografię, nie tracąc miejsca na treść.
+ *
+ * Zdjęcie jest ładowane leniwie i zawsze stoi poniżej pierwszego ekranu —
+ * nie bierze udziału w wyścigu o czas wyświetlenia największego elementu.
+ */
+export function Showcase({
+  eyebrow,
+  title,
+  lead,
+  image,
+  imageAlt,
+  reverse = false,
+  action,
+  bullets,
+  id,
+}: ShowcaseProps) {
+  return (
+    <section id={id} className="bg-page py-[var(--apios-section-y)]">
+      <Container>
+        <div className="apios-rise overflow-hidden rounded-xl border border-line bg-card shadow-card">
+          <div className="grid items-stretch lg:grid-cols-2">
+            <div
+              className={cn(
+                "flex flex-col justify-center p-8 sm:p-12 lg:p-14",
+                reverse && "lg:order-2",
+              )}
+            >
+              {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+
+              <h2 className={cn("text-[clamp(26px,2.9vw,40px)]", eyebrow && "mt-5")}>{title}</h2>
+
+              <p className="mt-5 max-w-[52ch] text-[clamp(15px,1.15vw,17px)] text-ink-2">{lead}</p>
+
+              {bullets && bullets.length > 0 ? (
+                <ul className="mt-7 grid gap-3">
+                  {bullets.map((punkt) => (
+                    <li key={punkt} className="flex items-start gap-3 text-[14.5px] text-ink-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      {punkt}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {action ? (
+                <Link
+                  href={action.href}
+                  prefetch={false}
+                  className="group mt-9 inline-flex w-fit items-center gap-2 text-[14px] font-medium text-accent transition-colors duration-200 ease-apios hover:text-accent-2"
+                >
+                  {action.label}
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={15}
+                    className="transition-transform duration-200 ease-apios group-hover:translate-x-1"
+                  />
+                </Link>
+              ) : null}
+            </div>
+
+            {/* Minimalna wysokość trzyma proporcje kadru, gdy kolumna z tekstem
+                jest krótsza od zdjęcia — inaczej na dużych ekranach zdjęcie
+                spłaszcza się do paska. */}
+            <div className="relative min-h-[280px] bg-tint lg:min-h-[420px]">
+              <HeroBg
+                slug={image}
+                alt={imageAlt}
+                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+              />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

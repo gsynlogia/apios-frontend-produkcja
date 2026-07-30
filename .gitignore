@@ -1,0 +1,63 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (sekcja 27.8 + 38 CLAUDE.md) — sekrety NIE commitujemy
+# Wszystkie .env, .env.dev, .env.production gitignored;
+# .env.example (template z placeholderami) jest TRACKED.
+.env
+.env.local
+.env.dev
+.env.production
+.env.*.local
+.env.*.bak
+.env.*.backup
+.env.*.old
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# backupy Dockerfile/compose przed dużymi zmianami (sekcja 26.6)
+*.bak.pre-*
+
+# Backupy lokalne (sekcja 26.6 + 27.8) — nie commitować
+backups/
+backups/**
+.venv-fonts/
+
+# Wyniki testów Playwright i pomiarów (odtwarzalne, nie źródło)
+test-results/
+playwright-report/

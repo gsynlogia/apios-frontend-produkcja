@@ -1,0 +1,158 @@
+import type { Locale, Localized } from "./types";
+
+/** Wspólne stringi UI (chrome). Bilingwalne — wybór przez `t(locale)`. */
+export const UI = {
+  // chrome / nav
+  contact: { pl: "Kontakt", en: "Contact" },
+  allServices: { pl: "Cała oferta", en: "All services" },
+  menu: { pl: "Menu", en: "Menu" },
+  close: { pl: "Zamknij", en: "Close" },
+  langSwitch: { pl: "EN", en: "PL" },
+
+  // CTA
+  getQuote: { pl: "Darmowa wycena", en: "Free quote" },
+  freeConsult: { pl: "Bezpłatna konsultacja", en: "Free consultation" },
+  letsTalk: { pl: "Porozmawiajmy", en: "Let's talk" },
+  seeOffer: { pl: "Zobacz szczegóły", en: "See details" },
+  learnMore: { pl: "Dowiedz się więcej", en: "Learn more" },
+  back: { pl: "Wróć", en: "Back" },
+  backToOffer: { pl: "Wszystkie usługi", en: "All services" },
+
+  // sekcje home
+  servicesKicker: { pl: "Oferta", en: "Services" },
+  servicesTitle: { pl: "Wszystko w jednym miejscu, jeden partner", en: "Everything in one place, one partner" },
+  servicesLead: {
+    pl: "SEO, strony i aplikacje, widoczność lokalna, automatyzacje AI i cyberbezpieczeństwo — wszystko, co podnosi sprzedaż, odciąża zespół i chroni firmę.",
+    en: "SEO, websites and apps, local visibility, AI automation and cybersecurity — everything that drives sales, frees your team and protects your business.",
+  },
+  whyKicker: { pl: "Dlaczego APIOS", en: "Why APIOS" },
+  whyTitle: { pl: "Konkrety zamiast obietnic", en: "Substance over promises" },
+  processKicker: { pl: "Jak pracujemy", en: "How we work" },
+  processTitle: { pl: "Przejrzysty proces", en: "A transparent process" },
+  ctaTitle: { pl: "Zwiększ widoczność i zautomatyzuj firmę", en: "Grow visibility, automate your business" },
+  ctaLead: {
+    pl: "Opisz nam cel — w 24 h wrócimy z propozycją i wstępną wyceną.",
+    en: "Tell us your goal — we'll respond within 24h with a proposal and an initial quote.",
+  },
+
+  // oferta detail
+  forWhom: { pl: "Dla kogo", en: "Who it's for" },
+  whatYouGet: { pl: "Co dostajesz", en: "What you get" },
+  howItWorks: { pl: "Jak to działa", en: "How it works" },
+  packages: { pl: "Pakiety i wycena", en: "Packages & pricing" },
+  faq: { pl: "Najczęstsze pytania", en: "FAQ" },
+  from: { pl: "od", en: "from" },
+  pln: { pl: "zł netto", en: "PLN net" },
+  choose: { pl: "Wybierz", en: "Choose" },
+  popular: { pl: "Najczęściej wybierany", en: "Most popular" },
+
+  // kontakt
+  contactTitle: { pl: "Skontaktuj się z nami", en: "Get in touch" },
+  contactLead: {
+    pl: "Napisz, z czym mierzy się Twoja firma. Odpowiadamy w ciągu jednego dnia roboczego.",
+    en: "Tell us what your business is facing. We reply within one business day.",
+  },
+  formName: { pl: "Imię i nazwisko", en: "Full name" },
+  formEmail: { pl: "E-mail", en: "Email" },
+  formPhone: { pl: "Telefon (opcjonalnie)", en: "Phone (optional)" },
+  formTopic: { pl: "Obszar", en: "Topic" },
+  formMessage: { pl: "Wiadomość", en: "Message" },
+  formSend: { pl: "Wyślij zapytanie", en: "Send inquiry" },
+  formSending: { pl: "Wysyłanie…", en: "Sending…" },
+  formOk: { pl: "Dziękujemy! Twoja wiadomość została wysłana — odezwiemy się wkrótce.", en: "Thank you! Your message has been sent — we'll be in touch soon." },
+  formErr: { pl: "Uzupełnij wymagane pola: imię, e-mail i wiadomość.", en: "Please fill in the required fields: name, email and message." },
+  formErrEmail: { pl: "Podaj poprawny adres e-mail.", en: "Please enter a valid email address." },
+  topicGeneral: { pl: "Pytanie ogólne", en: "General question" },
+
+  // nawigacja dodatkowa
+  navRealizacje: { pl: "Realizacje", en: "Case studies" },
+  navBlog: { pl: "Blog", en: "Blog" },
+
+  // sekcja: zaufali nam
+  clientsTitle: { pl: "Zaufali nam", en: "Trusted by" },
+
+  // sekcja: opinie
+  testimonialsKicker: { pl: "Opinie", en: "Testimonials" },
+  testimonialsTitle: { pl: "Co mówią klienci", en: "What clients say" },
+
+  // sekcja: technologie
+  techKicker: { pl: "Technologie", en: "Technology" },
+  techTitle: { pl: "Stack, na którym budujemy", en: "The stack we build on" },
+  techLead: {
+    pl: "Nowoczesne, sprawdzone narzędzia — dobierane do celu, nie do mody.",
+    en: "Modern, proven tools — chosen for the goal, not the hype.",
+  },
+
+  // realizacje
+  realizacjeKicker: { pl: "Realizacje", en: "Case studies" },
+  realizacjeTitle: { pl: "Efekty, nie obietnice", en: "Results, not promises" },
+  realizacjeLead: {
+    pl: "Przykładowe wdrożenia z mierzalnym wpływem na widoczność, sprzedaż i bezpieczeństwo.",
+    en: "Sample projects with measurable impact on visibility, sales and security.",
+  },
+  caseChallenge: { pl: "Wyzwanie", en: "Challenge" },
+  caseSolution: { pl: "Rozwiązanie", en: "Solution" },
+  caseResults: { pl: "Efekty", en: "Results" },
+
+  // blog
+  blogKicker: { pl: "Baza wiedzy", en: "Knowledge base" },
+  blogTitle: { pl: "Blog APIOS", en: "APIOS Blog" },
+  blogLead: {
+    pl: "Praktyczna wiedza o SEO, stronach, automatyzacji AI i bezpieczeństwie.",
+    en: "Practical knowledge on SEO, websites, AI automation and security.",
+  },
+  readMore: { pl: "Czytaj dalej", en: "Read more" },
+  backToBlog: { pl: "Wszystkie wpisy", en: "All posts" },
+  backToCases: { pl: "Wszystkie realizacje", en: "All case studies" },
+
+  // sekcja efekty w ofercie
+  offerResults: { pl: "Efekty, które dostarczamy", en: "Results we deliver" },
+
+  // blok „treść obok zdjęcia" na stronie głównej
+  showcaseKicker: { pl: "Efekty", en: "Results" },
+  showcaseTitle: {
+    pl: "Widoczność, którą widać w liczbach",
+    en: "Visibility you can see in the numbers",
+  },
+  showcaseLead: {
+    pl: "Nie zostawiamy Cię z raportem, którego nikt nie czyta. Co miesiąc dostajesz jedno zestawienie: co zrobiliśmy, co się zmieniło w wynikach i co robimy dalej.",
+    en: "We won't leave you with a report nobody reads. Every month you get one summary: what we did, what changed in the numbers and what comes next.",
+  },
+  showcaseBullet1: {
+    pl: "Pozycje, ruch i konwersje w jednym miejscu — bez przełączania między narzędziami",
+    en: "Rankings, traffic and conversions in one place — no switching between tools",
+  },
+  showcaseBullet2: {
+    pl: "Raport w Twojej marce, jeśli odsprzedajesz usługę dalej",
+    en: "A white-label report if you resell the service",
+  },
+  showcaseBullet3: {
+    pl: "Stały kontakt z osobą, która prowadzi Twój projekt — nie z systemem zgłoszeń",
+    en: "Direct contact with the person running your project — not a ticket system",
+  },
+  showcaseAlt: {
+    pl: "Tablet na jasnym biurku z wykresem rosnących wyników, obok notes i długopis",
+    en: "A tablet on a light desk showing a rising performance chart, notebook and pen beside it",
+  },
+
+  // blok „dlaczego my" ze zdjęciem
+  whyAlt: {
+    pl: "Dwie osoby omawiają projekt przy laptopie w jasnej sali spotkań",
+    en: "Two people discussing a project over a laptop in a bright meeting room",
+  },
+  processAlt: {
+    pl: "Dłonie układają karteczki w kolejność na jasnym biurku obok laptopa",
+    en: "Hands arranging cards into a sequence on a light desk next to a laptop",
+  },
+  aboutAlt: {
+    pl: "Wnętrze jasnej pracowni z drewnianymi biurkami i roślinami",
+    en: "Interior of a bright studio with light oak desks and plants",
+  },
+} satisfies Record<string, Localized>;
+
+export type UiKey = keyof typeof UI;
+
+/** Zwraca funkcję tłumaczącą klucz UI w danym locale. */
+export function ui(locale: Locale) {
+  return (key: UiKey): string => UI[key][locale] ?? UI[key].pl;
+}

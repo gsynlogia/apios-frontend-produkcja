@@ -1,0 +1,55 @@
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { routing } from "@/i18n/routing";
+
+/**
+ * Locale-aware layout (Faza 4 i18n, ADR 0002 + 0003).
+ *
+ * Owrap-uje cala aplikacje pod `[locale]/` w `<html lang>` + `<body>` + Providers
+ * + `NextIntlClientProvider`. Root `src/app/layout.tsx` jest minimal pass-through.
+ *
+ * `setRequestLocale(locale)` wymagane dla statycznego renderingu (next-intl docs).
+ */
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}>) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  // Po hasLocale `locale` ma typ `Locale` ("pl" | "en").
+  const typedLocale: Locale = locale;
+  setRequestLocale(typedLocale);
+
+  return (
+    <html lang={typedLocale}>
+      <head>
+        {/* Z wyprzedzeniem wczytujemy wyłącznie krój nagłówkowy — to on maluje
+            największy element ekranu, więc od niego zależy wskaźnik LCP. Tekst
+            pomocniczy dociąga się normalnie i podmienia po drodze.
+            Obie odmiany znaków są konieczne: w „latin-ext" mieszkają polskie
+            znaki (ą, ę, ł, ś, ź, ż), więc bez niej czeka niemal każde zdanie. */}
+        <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-sans-latin-ext.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        {/* Dostawca podaje wyłącznie język — BEZ paczki tłumaczeń. Tekst serwisu
+            pochodzi z `content/ui.ts` i jest wstawiany na serwerze, więc słownik
+            po stronie przeglądarki byłby martwym balastem. Sam dostawca musi
+            zostać: korzysta z niego odnośnik świadomy języka. */}
+        <NextIntlClientProvider locale={typedLocale}>{children}</NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

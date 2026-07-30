@@ -1,0 +1,43 @@
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// next-intl plugin — ścieżka do getRequestConfig.
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 414, 640, 750, 828, 1024, 1200, 1440, 1920, 2560],
+    imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 384],
+    qualities: [75, 85, 90, 95],
+    minimumCacheTTL: 31536000,
+    remotePatterns: [
+      { protocol: "https", hostname: "v3b.fal.media", pathname: "/**" },
+      { protocol: "https", hostname: "fal.media", pathname: "/**" },
+    ],
+  },
+  compress: true,
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+
+  experimental: {
+    // Arkusz stylów trafia wprost do dokumentu zamiast osobnego pliku.
+    // Osobny plik blokuje malowanie i kosztuje dodatkową podróż do serwera —
+    // przy łączu komórkowym to zauważalna część czasu do pierwszej treści.
+    inlineCss: true,
+  },
+
+  async headers() {
+    return [
+      {
+        // Pliki czcionek nie zmieniają się w miejscu — nowy krój dostaje nową
+        // nazwę. Domyślnie Next podaje je z `max-age=0`, więc przeglądarka pyta
+        // o nie przy każdej wizycie. Roczny cache oszczędza ten ruch.
+        source: "/fonts/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
+};
+
+export default withNextIntl(nextConfig);
