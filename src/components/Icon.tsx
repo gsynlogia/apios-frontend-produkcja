@@ -44,8 +44,8 @@ import {
   Target,
   Workflow,
   Wrench,
+  type LucideProps,
 } from "lucide-react";
-import type { LucideProps } from "lucide-react";
 
 /**
  * Ikony dostępne w treści serwisu — jawny spis, nie cała biblioteka.
