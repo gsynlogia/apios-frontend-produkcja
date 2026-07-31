@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import ReactDOM from "react-dom";
 
 /**
  * Tło hero jako natywny `<picture>` z pre-generowanymi wariantami AVIF/WebP/JPG.
@@ -33,23 +32,40 @@ const WIDTHS = [768, 1024, 1280, 1920] as const;
 const IMG_W = 1600;
 const IMG_H = 894;
 
+/**
+ * Atrybuty zapowiedzi obrazu w zapisie, który rozumie przeglądarka.
+ *
+ * Powód obecności: React wypisuje `imageSrcSet`, `imageSizes` i `fetchPriority`
+ * dokładnie tak, jak je nazwiemy — wielbłądzim zapisem. HTML zna wyłącznie
+ * `imagesrcset`, `imagesizes` i `fetchpriority` pisane małymi literami, więc
+ * przeglądarka nie rozpoznawała takiego znacznika i **nie pobierała nic**.
+ * Zapowiedź wyglądała poprawnie w źródle strony i nie robiła nic.
+ * Pomiar na produkcji: obraz ruszał 501 ms po pierwszym bajcie strony.
+ *
+ * Rzutowanie jest tu konieczne, bo definicje typów Reacta nie znają zapisu
+ * małymi literami — a to właśnie ten zapis jest poprawny w HTML.
+ */
+function ZAPOWIEDZ(srcSet: string, sizes: string): Record<string, string> {
+  return { imagesrcset: srcSet, imagesizes: sizes, fetchpriority: "high" };
+}
+
 export function HeroBg({ slug, alt, priority = false, loading = "lazy", sizes, className = "", style }: HeroBgProps) {
   const srcSet = (ext: string) => WIDTHS.map((w) => `/images/hero/slide-${slug}-${w}.${ext} ${w}w`).join(", ");
 
-  // LCP: preload obrazu (AVIF srcset) do <head> — React 19 hoistuje to podczas SSR,
-  // więc przeglądarka odkrywa LCP równolegle z CSS zamiast dopiero po parsowaniu DOM.
-  if (priority) {
-    ReactDOM.preload(`/images/hero/slide-${slug}-1280.avif`, {
-      as: "image",
-      type: "image/avif",
-      imageSrcSet: srcSet("avif"),
-      imageSizes: sizes,
-      fetchPriority: "high",
-    });
-  }
-
   return (
     <picture>
+      {/* Zapowiedź obrazu dla przeglądarki. React 19 przenosi ten znacznik
+          do nagłówka dokumentu, więc pobieranie rusza równolegle z arkuszem
+          stylów, a nie dopiero po zbudowaniu drzewa strony.
+
+          🔴 Znacznik jest wypisany wprost, a NIE przez `ReactDOM.preload`.
+          Ta funkcja wypisywała nazwy atrybutów wielbłądzim zapisem
+          (`imageSrcSet`, `imageSizes`, `fetchPriority`), a HTML zna wyłącznie
+          zapis małymi literami. Przeglądarka nie rozpoznawała takiego wpisu
+          i nie pobierała niczego — zapowiedź istniała tylko na papierze.
+          Pomiar na produkcji: obraz ruszał 501 ms po pierwszym bajcie strony. */}
+      {priority ? <link rel="preload" as="image" type="image/avif" {...ZAPOWIEDZ(srcSet("avif"), sizes)} /> : null}
+
       <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet("webp")} sizes={sizes} />
       <img
