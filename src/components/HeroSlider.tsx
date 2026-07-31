@@ -91,15 +91,19 @@ export function HeroSlider({ tabs, label, children }: HeroSliderProps) {
   return (
     <>
       <section className="apios-hero-surface relative border-b border-line" aria-label={label}>
-        {/* Fotografia wypełnia prawą część sekcji i chowa się pod maską, która
-            wygasza ją do tła strony — dzięki temu panel z metrykami czyta się
-            jak karta położona na zdjęciu, a tekst po lewej ma czyste tło.
-            Jedno zdjęcie na całą sekcję, nie po jednym na slajd: siedem
-            obrazów w jednej komórce siatki pobierałoby się naraz, bo ukryty
-            slajd wciąż zajmuje miejsce w układzie. */}
+        {/* Fotografia zmienia się razem ze slajdem — każdy obszar oferty ma
+            własne zdjęcie. Wypełnia prawą część sekcji i chowa się pod maską,
+            która wygasza ją do tła strony, żeby tekst po lewej miał czyste tło.
+
+            🔴 Renderowane jest WYŁĄCZNIE zdjęcie slajdu aktywnego, a nie
+            wszystkie siedem naraz. Ukryty slajd wciąż zajmuje miejsce
+            w układzie, więc siedem obrazów w jednej komórce siatki pobierałoby
+            się jednocześnie i dławiło pierwsze wyświetlenie strony. Tutaj przy
+            starcie idzie jeden obraz, kolejny dopiero po kliknięciu zakładki. */}
         <div aria-hidden="true" className="apios-hero-photo">
           <HeroBg
-            slug="home-hero"
+            key={tabs[active].id}
+            slug={tabs[active].id}
             alt=""
             priority
             sizes="(min-width: 1024px) 60vw, 100vw"
@@ -121,7 +125,7 @@ export function HeroSlider({ tabs, label, children }: HeroSliderProps) {
                 // dalej łapałyby kursor klawiatury.
                 inert={index !== active}
                 className={cn(
-                  "col-start-1 row-start-1 grid items-center gap-[clamp(32px,5vw,80px)] transition-opacity duration-500 ease-apios md:grid-cols-2",
+                  "col-start-1 row-start-1 flex items-center transition-opacity duration-500 ease-apios",
                   index === active ? "opacity-100" : "pointer-events-none opacity-0",
                 )}
               >

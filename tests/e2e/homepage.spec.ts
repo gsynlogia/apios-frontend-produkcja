@@ -186,3 +186,37 @@ test.describe("Fotografie serwisu", () => {
     expect(przed?.height).toBe(po?.height);
   });
 });
+
+/**
+ * Kształt sekcji otwierającej ustalony 2026-07-31: slajd to zdjęcie obszaru
+ * plus hasło. Panel z paskami procentowymi został z niego usunięty na wyraźne
+ * polecenie Szymona — te testy pilnują, żeby nie wrócił.
+ */
+test.describe("Sekcja otwierająca", () => {
+  test("slajd nie pokazuje pasków z procentami", async ({ page }) => {
+    await page.goto("/");
+
+    const widoczny = page.getByRole("tabpanel").filter({ visible: true });
+    await expect(widoczny).not.toContainText("%");
+    await expect(widoczny.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("przełączenie obszaru zmienia zdjęcie w tle", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    const fotografia = page.locator(".apios-hero-photo img");
+    const pierwsze = await fotografia.getAttribute("src");
+
+    await page.getByRole("tab").nth(3).click();
+    await expect(fotografia).not.toHaveAttribute("src", pierwsze ?? "");
+  });
+
+  test("na starcie ładuje się dokładnie jedno zdjęcie sekcji otwierającej", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    // Siedem obrazów naraz dławiłoby pierwsze wyświetlenie strony.
+    await expect(page.locator(".apios-hero-photo img")).toHaveCount(1);
+  });
+});
