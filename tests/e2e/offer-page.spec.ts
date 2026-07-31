@@ -70,3 +70,27 @@ test.describe("Formularz kontaktu", () => {
     await expect(page.getByText(/poprawny adres e-mail/i)).toBeVisible();
   });
 });
+
+/**
+ * Dwujęzyczność zgody na ciasteczka — do 2026-07-31 baner mówił po polsku
+ * także na `/en`. Był jedynym miejscem w serwisie bez tłumaczenia.
+ */
+test.describe("Zgoda na ciasteczka", () => {
+  test("baner mówi w języku strony", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: "Akceptuj wszystkie" })).toBeVisible();
+
+    await page.context().clearCookies();
+    await page.goto("/en");
+    await expect(page.getByRole("button", { name: "Accept all" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Necessary only" })).toBeVisible();
+  });
+
+  test("okno ustawień otwiera się i pokazuje cztery kategorie", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Dostosuj" }).click();
+
+    await expect(page.getByRole("heading", { name: "Ustawienia prywatności" })).toBeVisible();
+    await expect(page.getByRole("switch")).toHaveCount(3);
+  });
+});

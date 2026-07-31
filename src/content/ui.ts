@@ -148,6 +148,58 @@ export const UI = {
     pl: "Wnętrze jasnej pracowni z drewnianymi biurkami i roślinami",
     en: "Interior of a bright studio with light oak desks and plants",
   },
+
+  // Zgoda na ciasteczka. Wcześniej te teksty stały wpisane wprost w komponencie,
+  // przez co odwiedzający wersję angielską widział polski baner (sekcja 29.3).
+  cookieBarText: { pl: "Używamy plików cookie.", en: "We use cookies." },
+  cookiePolicy: { pl: "Polityka prywatności", en: "Privacy policy" },
+  cookieNecessaryOnly: { pl: "Tylko niezbędne", en: "Necessary only" },
+  cookieCustomize: { pl: "Dostosuj", en: "Customize" },
+  cookieAcceptAll: { pl: "Akceptuj wszystkie", en: "Accept all" },
+  cookieManage: { pl: "Zarządzaj ciasteczkami", en: "Manage cookies" },
+  cookieDialogLabel: { pl: "Zgoda na pliki cookie", en: "Cookie consent" },
+  cookieSettingsTitle: { pl: "Ustawienia prywatności", en: "Privacy settings" },
+  cookieSettingsLead: {
+    pl: "Używamy plików cookie, aby zapewnić najlepsze doświadczenie na naszej stronie. Poniżej możesz zarządzać swoimi preferencjami.",
+    en: "We use cookies to give you the best experience on our site. You can manage your preferences below.",
+  },
+  cookieSave: { pl: "Zapisz ustawienia", en: "Save settings" },
+  cookieAlwaysOn: { pl: "Zawsze aktywne", en: "Always on" },
+  cookieMoreInfo: {
+    pl: "Więcej o tym, jak przetwarzamy Twoje dane, znajdziesz w Polityce prywatności.",
+    en: "More about how we process your data is in our privacy policy.",
+  },
+  cookieNecessaryTitle: { pl: "Niezbędne pliki cookie", en: "Necessary cookies" },
+  cookieNecessaryDesc: {
+    pl: "Konieczne do działania strony — nie da się ich wyłączyć. Obejmują podstawowe funkcje bezpieczeństwa i dostępności.",
+    en: "Required for the site to work — they cannot be turned off. They cover basic security and accessibility functions.",
+  },
+  cookieAnalyticsTitle: { pl: "Pliki cookie analityczne", en: "Analytics cookies" },
+  cookieAnalyticsDesc: {
+    pl: "Pozwalają nam sprawdzić, jak korzystasz ze strony, żebyśmy mogli mierzyć i poprawiać jej działanie.",
+    en: "They let us see how you use the site so we can measure and improve how it works.",
+  },
+  cookieMarketingTitle: { pl: "Pliki cookie marketingowe", en: "Marketing cookies" },
+  cookieMarketingDesc: {
+    pl: "Służą do pokazywania reklam dopasowanych do Ciebie i do mierzenia skuteczności kampanii.",
+    en: "They are used to show ads relevant to you and to measure campaign effectiveness.",
+  },
+  cookiePreferencesTitle: { pl: "Pliki cookie preferencji", en: "Preference cookies" },
+  cookiePreferencesDesc: {
+    pl: "Pozwalają stronie zapamiętać Twoje wybory, na przykład język albo region.",
+    en: "They let the site remember your choices, such as language or region.",
+  },
+
+  // Formularz kontaktu — wysyłka pocztą klienta.
+  formOpenMail: {
+    pl: "Wiadomość otwarła się w Twoim programie pocztowym — pozostało ją wysłać.",
+    en: "The message opened in your email client — all that is left is to send it.",
+  },
+  formMailSubject: { pl: "Zapytanie ze strony APIOS", en: "Enquiry from the APIOS website" },
+  formNoteBefore: {
+    pl: "Po kliknięciu przycisku wiadomość otworzy się w Twoim programie pocztowym. Wolisz inaczej? Napisz na",
+    en: "Clicking the button opens the message in your email client. Prefer another way? Write to",
+  },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof UI;

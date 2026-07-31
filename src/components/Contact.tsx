@@ -96,6 +96,26 @@ function useFormularzKontaktowy(locale: Locale) {
     [t],
   );
 
+  /** Składa treść wiadomości w postaci, którą przyjmie program pocztowy. */
+  const zbudujTresc = useCallback(
+    (stan: StanFormularza): string => {
+      const obszar =
+        OFFERS.find((oferta) => oferta.slug === stan.topic)?.title[locale] ?? t("topicGeneral");
+
+      return [
+        `${t("formName")}: ${stan.name}`,
+        `${t("formEmail")}: ${stan.email}`,
+        stan.phone.trim() ? `${t("formPhone")}: ${stan.phone}` : null,
+        `${t("formTopic")}: ${obszar}`,
+        "",
+        stan.message,
+      ]
+        .filter((wiersz) => wiersz !== null)
+        .join("\n");
+    },
+    [locale, t],
+  );
+
   const wyslij = useCallback(
     (zdarzenie: React.FormEvent) => {
       zdarzenie.preventDefault();
@@ -108,17 +128,23 @@ function useFormularzKontaktowy(locale: Locale) {
         return;
       }
 
-      // Serwis nie ma warstwy serwerowej, więc wiadomość NIE jest wysyłana.
-      // Zwłoka udaje pracę sieci, żeby stan przycisku był widoczny. Docelowo
-      // w tym miejscu stanie wywołanie usługi pocztowej.
+      // Serwis nie ma warstwy serwerowej ani własnego nadawcy poczty, więc
+      // wiadomość powstaje po stronie użytkownika i trafia do jego programu
+      // pocztowego. Poprzednia wersja pokazywała potwierdzenie wysyłki, choć
+      // nic nie wychodziło — zgłoszenia przepadały, a użytkownik był pewien,
+      // że napisał. To było gorsze niż brak formularza.
       setWysylanie(true);
+      const temat = encodeURIComponent(`${t("formMailSubject")} — ${dane.name}`);
+      const tresc = encodeURIComponent(zbudujTresc(dane));
+      window.location.href = `mailto:${SITE.email}?subject=${temat}&body=${tresc}`;
+
       setTimeout(() => {
         setWysylanie(false);
-        showToast(t("formOk"), "success");
+        showToast(t("formOpenMail"), "success");
         setDane(PUSTY_FORMULARZ);
       }, CZAS_WYSYLKI);
     },
-    [dane, showToast, sprawdz, t],
+    [dane, showToast, sprawdz, t, zbudujTresc],
   );
 
   return { dane, wysylanie, ustaw, wyslij };
@@ -228,6 +254,18 @@ function FormularzKontaktowy({ locale }: { locale: Locale }) {
         <Send aria-hidden="true" size={16} />
         {wysylanie ? t("formSending") : t("formSend")}
       </button>
+
+      {/* Uczciwa zapowiedź tego, co się stanie po kliknięciu — użytkownik nie
+          powinien być zaskoczony otwarciem programu pocztowego. */}
+      <p className="text-[12.5px] text-ink-3">
+        {t("formNoteBefore")}{" "}
+        <a
+          href={`mailto:${SITE.email}`}
+          className="text-accent underline underline-offset-2 hover:text-accent-2"
+        >
+          {SITE.email}
+        </a>
+      </p>
     </form>
   );
 }

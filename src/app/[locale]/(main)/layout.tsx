@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { CookieConsent } from "@/components/CookieConsent";
+import { CookieConsentLazy } from "@/components/CookieConsentLazy";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { routing } from "@/i18n/routing";
@@ -34,7 +34,7 @@ export default async function MainLayout({
         {children}
       </main>
       <Footer locale={locale} />
-      <CookieConsent />
+      <CookieConsentLazy locale={locale} />
     </div>
   );
 }

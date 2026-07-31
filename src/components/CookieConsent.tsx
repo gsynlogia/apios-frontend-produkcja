@@ -2,6 +2,8 @@
 
 import { X, Cookie, Check } from "lucide-react";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import type { Locale } from "@/content/types";
+import { ui } from "@/content/ui";
 import { Link } from "@/i18n/navigation";
 
 interface CookiePreferences {
@@ -48,6 +50,8 @@ interface CookieCategoryProps {
   enabled: boolean;
   /** Kategorie niezbędne są warunkiem działania serwisu i nie dają się wyłączyć. */
   locked?: boolean;
+  /** Podpis przy kategorii zablokowanej — w języku strony. */
+  alwaysOnLabel?: string;
   onToggle?: () => void;
 }
 
@@ -57,14 +61,14 @@ interface CookieCategoryProps {
  * Powstał z trzech niemal identycznych bloków — różniły się wyłącznie treścią,
  * więc każda zmiana wyglądu wymagała poprawienia ich po kolei.
  */
-function CookieCategory({ title, description, enabled, locked = false, onToggle }: CookieCategoryProps) {
+function CookieCategory({ title, description, enabled, locked = false, alwaysOnLabel, onToggle }: CookieCategoryProps) {
   return (
     <div className="rounded-md border border-line p-4">
       <div className="mb-2 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <h3 className="text-lg">{title}</h3>
           {locked ? (
-            <span className="rounded-xs bg-fill px-3 py-1 text-sm text-ink-2">Zawsze aktywne</span>
+            <span className="rounded-xs bg-fill px-3 py-1 text-sm text-ink-2">{alwaysOnLabel}</span>
           ) : null}
         </div>
         {locked ? (
@@ -96,6 +100,7 @@ function CookieCategory({ title, description, enabled, locked = false, onToggle 
 }
 
 interface CookieSettingsDialogProps {
+  locale: Locale;
   preferences: CookiePreferences;
   onToggle: (key: keyof CookiePreferences) => void;
   onSave: (prefs: CookiePreferences) => void;
@@ -112,6 +117,7 @@ interface CookieSettingsDialogProps {
  * nie da się objąć wzrokiem.
  */
 function CookieSettingsDialog({
+  locale,
   preferences,
   onToggle,
   onSave,
@@ -119,6 +125,8 @@ function CookieSettingsDialog({
   onAcceptNecessary,
   onClose,
 }: CookieSettingsDialogProps) {
+  const t = ui(locale);
+
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
       <div className="bg-page max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -126,12 +134,12 @@ function CookieSettingsDialog({
         <div className="flex items-center justify-between p-6 border-b border-line">
           <div className="flex items-center gap-3">
             <Cookie className="text-ink" size={28} />
-            <h2 className="text-2xl">Ustawienia prywatności</h2>
+            <h2 className="text-2xl">{t("cookieSettingsTitle")}</h2>
           </div>
           <button
             onClick={() => onClose()}
             className="text-ink-3 hover:text-ink-2 cursor-pointer"
-            aria-label="Zamknij"
+            aria-label={t("close")}
           >
             <X size={24} />
           </button>
@@ -140,32 +148,32 @@ function CookieSettingsDialog({
         {/* Content */}
         <div className="p-6 space-y-6">
           <p className="text-ink-3">
-            Używamy plików cookie, aby zapewnić najlepsze doświadczenie na naszej stronie internetowej.
-            Możesz zarządzać swoimi preferencjami dotyczącymi plików cookie poniżej.
+            {t("cookieSettingsLead")}
           </p>
 
           <div className="space-y-4">
             <CookieCategory
-              title="Niezbędne pliki cookie"
-              description="Te pliki cookie są niezbędne do prawidłowego funkcjonowania strony i nie mogą być wyłączone. Obejmują one podstawowe funkcje bezpieczeństwa i dostępności."
+              title={t("cookieNecessaryTitle")}
+              description={t("cookieNecessaryDesc")}
               enabled
               locked
+              alwaysOnLabel={t("cookieAlwaysOn")}
             />
             <CookieCategory
-              title="Pliki cookie analityczne"
-              description="Te pliki cookie pozwalają nam analizować sposób korzystania z naszej strony, aby mogliśmy mierzyć i poprawiać jej wydajność."
+              title={t("cookieAnalyticsTitle")}
+              description={t("cookieAnalyticsDesc")}
               enabled={preferences.analytics}
               onToggle={() => onToggle("analytics")}
             />
             <CookieCategory
-              title="Pliki cookie marketingowe"
-              description="Te pliki cookie są używane do wyświetlania reklam, które są dla Ciebie istotne. Pomagają nam też mierzyć skuteczność kampanii reklamowych."
+              title={t("cookieMarketingTitle")}
+              description={t("cookieMarketingDesc")}
               enabled={preferences.marketing}
               onToggle={() => onToggle("marketing")}
             />
             <CookieCategory
-              title="Pliki cookie preferencji"
-              description="Te pliki cookie umożliwiają stronie zapamiętanie wybranych przez Ciebie opcji (takich jak język lub region) i zapewniają ulepszone, bardziej osobiste funkcje."
+              title={t("cookiePreferencesTitle")}
+              description={t("cookiePreferencesDesc")}
               enabled={preferences.preferences}
               onToggle={() => onToggle("preferences")}
             />
@@ -174,15 +182,13 @@ function CookieSettingsDialog({
           {/* Additional Info */}
           <div className="bg-sunken p-4">
             <p className="text-sm text-ink-3">
-              Więcej informacji o tym, jak przetwarzamy Twoje dane, znajdziesz w naszej{" "}
-              <Link href="/polityka-prywatnosci" className="text-ink underline underline-offset-2 hover:opacity-80 cursor-pointer">
-                Polityce Prywatności
+              {t("cookieMoreInfo")}{" "}
+              <Link
+                href="/polityka-prywatnosci"
+                className="text-ink underline underline-offset-2 hover:opacity-80"
+              >
+                {t("cookiePolicy")}
               </Link>
-              {" "}i{" "}
-              <Link href="/polityka-prywatnosci" className="text-ink underline underline-offset-2 hover:opacity-80 cursor-pointer">
-                Polityce Cookie
-              </Link>
-              .
             </p>
           </div>
         </div>
@@ -193,19 +199,19 @@ function CookieSettingsDialog({
             onClick={onAcceptNecessary}
             className="flex-1 px-6 py-3 border border-line text-ink-2 hover:bg-sunken transition-colors cursor-pointer"
           >
-            Tylko niezbędne
+            {t("cookieNecessaryOnly")}
           </button>
           <button
             onClick={() => onSave(preferences)}
             className="flex-1 px-6 py-3 bg-deep text-white hover:opacity-90 transition-colors cursor-pointer"
           >
-            Zapisz ustawienia
+            {t("cookieSave")}
           </button>
           <button
             onClick={onAcceptAll}
             className="flex-1 px-6 py-3 bg-deep text-white hover:opacity-90 transition-colors cursor-pointer"
           >
-            Akceptuj wszystkie
+            {t("cookieAcceptAll")}
           </button>
         </div>
       </div>
@@ -292,14 +298,18 @@ function useZgodaCookie() {
 
 /** Dolny pasek ze zgodą — pierwszy ekran, gdy nie ma jeszcze żadnego wyboru. */
 function PasekZgody({
+  locale,
   onAcceptAll,
   onAcceptNecessary,
   onOpenSettings,
 }: {
+  locale: Locale;
   onAcceptAll: () => void;
   onAcceptNecessary: () => void;
   onOpenSettings: () => void;
 }) {
+  const t = ui(locale);
+
   // Pasek jest celowo niski i oszczędny w tekście. Poprzednia wersja zajmowała
   // na telefonie tyle miejsca, że stawała się największym elementem ekranu —
   // a ponieważ pojawia się dopiero po uruchomieniu skryptu, psuła wynik
@@ -307,17 +317,17 @@ function PasekZgody({
   return (
     <div
       role="dialog"
-      aria-label="Zgoda na pliki cookie"
+      aria-label={t("cookieDialogLabel")}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-card shadow-float"
     >
       <div className="mx-auto flex w-full max-w-[var(--apios-content)] flex-col gap-3 px-[var(--apios-gutter)] py-4 sm:flex-row sm:items-center sm:gap-6">
         <p className="flex-1 text-[13px] text-ink-2">
-          Używamy plików cookie.{" "}
+          {t("cookieBarText")}{" "}
           <Link
             href="/polityka-prywatnosci"
             className="text-accent underline underline-offset-2 hover:text-accent-2"
           >
-            Polityka prywatności
+            {t("cookiePolicy")}
           </Link>
         </p>
 
@@ -327,21 +337,21 @@ function PasekZgody({
             onClick={onAcceptNecessary}
             className="cursor-pointer rounded-sm border border-line-2 px-4 py-2 text-[13px] text-ink-2 transition-colors duration-200 ease-apios hover:border-ink hover:text-ink"
           >
-            Tylko niezbędne
+            {t("cookieNecessaryOnly")}
           </button>
           <button
             type="button"
             onClick={onOpenSettings}
             className="cursor-pointer rounded-sm border border-line-2 px-4 py-2 text-[13px] text-ink-2 transition-colors duration-200 ease-apios hover:border-ink hover:text-ink"
           >
-            Dostosuj
+            {t("cookieCustomize")}
           </button>
           <button
             type="button"
             onClick={onAcceptAll}
             className="cursor-pointer rounded-sm bg-accent px-4 py-2 text-[13px] font-medium text-white transition-colors duration-200 ease-apios hover:bg-accent-2"
           >
-            Akceptuj wszystkie
+            {t("cookieAcceptAll")}
           </button>
         </div>
       </div>
@@ -349,7 +359,9 @@ function PasekZgody({
   );
 }
 
-export function CookieConsent() {
+export function CookieConsent({ locale }: { locale: Locale }) {
+  const t = ui(locale);
+
   const {
     preferences,
     showBanner,
@@ -367,7 +379,7 @@ export function CookieConsent() {
       <button
         onClick={openSettings}
         className="fixed bottom-4 left-4 z-50 w-12 h-12 bg-deep hover:opacity-90 text-white flex items-center justify-center transition-colors cursor-pointer"
-        aria-label="Zarządzaj ciasteczkami"
+        aria-label={t("cookieManage")}
       >
         <Cookie size={24} />
       </button>
@@ -377,6 +389,7 @@ export function CookieConsent() {
   if (showSettings) {
     return (
       <CookieSettingsDialog
+        locale={locale}
         preferences={preferences}
         onToggle={togglePreference}
         onSave={savePreferences}
@@ -389,6 +402,7 @@ export function CookieConsent() {
 
   return (
     <PasekZgody
+      locale={locale}
       onAcceptAll={acceptAll}
       onAcceptNecessary={acceptNecessary}
       onOpenSettings={openSettings}

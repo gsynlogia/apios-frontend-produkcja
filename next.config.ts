@@ -36,6 +36,14 @@ const nextConfig: NextConfig = {
         source: "/fonts/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // To samo dotyczy fotografii serwisu: warianty mają szerokość w nazwie
+        // pliku, więc podmiana zdjęcia zawsze daje nową nazwę. Bez tej reguły
+        // Next podawał je z `max-age=0` i przeglądarka pytała o każde zdjęcie
+        // przy każdym wejściu — sprawdzone na produkcji 2026-07-31.
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };
