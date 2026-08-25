@@ -11,6 +11,7 @@
 import { readdir, mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { znakAI, OPIS_AI } from "./watermark.mjs";
 
 const HERO_DIR = "public/images/hero";
 const SRC_DIR = "assets/hero-src";
@@ -46,7 +47,14 @@ for (const file of files) {
   console.log(`\n${slug} (źródło ${meta.width}×${meta.height})`);
 
   for (const w of WIDTHS) {
-    const base = sharp(src).resize(w, null, { withoutEnlargement: true });
+    // Znak „wygenerowano przez AI" wtapiamy w KAŻDY wariant, a nie w oryginał:
+    // dzięki temu skaluje się razem z kadrem i pozostaje czytelny zarówno na
+    // miniaturze kafla, jak i na zdjęciu przez całą szerokość ekranu.
+    const wysokosc = Math.round((w * meta.height) / meta.width);
+    const base = sharp(src)
+      .resize(w, null, { withoutEnlargement: true })
+      .composite([{ input: znakAI(w, wysokosc), top: 0, left: 0 }])
+      .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } });
     const avifPath = path.join(HERO_DIR, `${slug}-${w}.avif`);
     const webpPath = path.join(HERO_DIR, `${slug}-${w}.webp`);
     const jakosc = w <= PROG_MALEGO_WARIANTU ? AVIF_Q_MALE : AVIF_Q_DUZE;
@@ -58,7 +66,13 @@ for (const file of files) {
 
   // Fallback JPG 1600w (dla przeglądarek bez AVIF/WebP — margines).
   const jpgPath = path.join(HERO_DIR, `${slug}.jpg`);
-  const j = await sharp(src).resize(1600, null, { withoutEnlargement: true }).jpeg({ quality: JPG_Q, mozjpeg: true }).toFile(jpgPath);
+  const wysokoscJpg = Math.round((1600 * meta.height) / meta.width);
+  const j = await sharp(src)
+    .resize(1600, null, { withoutEnlargement: true })
+    .composite([{ input: znakAI(1600, wysokoscJpg), top: 0, left: 0 }])
+    .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } })
+    .jpeg({ quality: JPG_Q, mozjpeg: true })
+    .toFile(jpgPath);
   total += 1;
   console.log(`  fallback jpg 1600w ${Math.round(j.size / 1024)}KB`);
 }
