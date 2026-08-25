@@ -114,3 +114,40 @@ test.describe("Dane kontaktowe", () => {
     await expect(page.getByText(/\(\s*\)|000-000-00-00/)).toHaveCount(0);
   });
 });
+
+/**
+ * Ceny zniknęły ze strony 2026-08-25. Powód podany wprost przez Szymona:
+ * serwis nie przyjmuje zamówień, a kwota zależy od zakresu ustalanego
+ * w rozmowie — więc widoczna cena byłaby albo nieprawdziwa, albo wyglądałaby
+ * na zobowiązanie.
+ */
+test.describe("Wycena", () => {
+  for (const slug of SLUGI) {
+    test(`obszar ${slug} nie pokazuje żadnej kwoty`, async ({ page }) => {
+      await page.goto(`/oferta/${slug}`);
+
+      const tresc = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+      expect(tresc).not.toMatch(/zł netto|PLN net/i);
+      // Kwota w formacie „2 900" albo „6 500" — cennik, nie numer czy rok.
+      expect(tresc).not.toMatch(/\b\d{1,2} \d{3}\b/);
+    });
+  }
+
+  test("pakiety prowadzą do zapytania mailowego z tematem", async ({ page }) => {
+    await page.goto("/oferta/seo");
+
+    const zapytania = page.locator('main a[href^="mailto:bok@apios.pl"]');
+    await expect(zapytania.first()).toBeVisible();
+
+    const adres = await zapytania.first().getAttribute("href");
+    expect(adres).toContain("subject=");
+    expect(decodeURIComponent(adres ?? "")).toContain("Zapytanie o wycenę");
+  });
+
+  test("wyłączone zakładki nie są dostępne", async ({ page }) => {
+    for (const adres of ["/blog", "/realizacje"]) {
+      const odpowiedz = await page.goto(adres);
+      expect(odpowiedz?.status()).toBe(404);
+    }
+  });
+});

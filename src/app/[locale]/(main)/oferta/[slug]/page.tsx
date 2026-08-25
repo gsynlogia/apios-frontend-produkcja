@@ -71,7 +71,11 @@ export default async function OfferDetailPage({
 
       <OfferFeatures offer={offer} locale={locale} />
       <OfferSteps offer={offer} locale={locale} />
-      <OfferPackages packages={offer.packages} locale={locale} />
+      <OfferPackages
+        packages={offer.packages}
+        locale={locale}
+        offerTitle={offer.title[locale]}
+      />
       <OfferFaq offer={offer} locale={locale} />
       <OfferOthers others={others} locale={locale} />
 

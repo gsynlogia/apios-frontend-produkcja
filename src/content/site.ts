@@ -94,8 +94,6 @@ export const MAIN_NAV: NavLink[] = [
     icon: "CalendarClock",
     highlight: true,
   },
-  { href: "/blog", label: { pl: "Blog", en: "Blog" }, icon: "BookOpen" },
-  { href: "/o-nas", label: { pl: "O nas", en: "About" }, icon: "Building2" },
   { href: "/kontakt", label: { pl: "Kontakt", en: "Contact" }, icon: "Mail" },
 ];
 
@@ -106,6 +104,7 @@ export const MAIN_NAV: NavLink[] = [
  */
 export const FOOTER_RESOURCES: { href: string; label: Localized }[] = [
   { href: "/oferta", label: { pl: "Cała oferta", en: "All services" } },
+  { href: "/o-nas", label: { pl: "O nas", en: "About us" } },
   { href: "/kontakt", label: { pl: "Audyt widoczności", en: "Visibility audit" } },
   {
     href: "/oferta/narzedzia-marketingowe",

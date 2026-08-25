@@ -16,3 +16,14 @@ Dziś są przykładowe.
 **Przywrócenie:** przenieś katalog z powrotem do `src/app/[locale]/(main)/`,
 dopisz `/realizacje` w `src/app/sitemap.ts` i dodaj pozycję do `MAIN_NAV`
 w `src/content/site.ts`.
+
+## `blog/`
+
+Wyłączony 2026-08-25 na polecenie Szymona, razem z przeniesieniem „O nas"
+do stopki. Zakładka zniknęła z menu i z mapy strony, adres `/blog` zwraca 404.
+
+Treść wpisów (`src/content/blog.ts`) zostaje — to gotowy materiał na moment,
+w którym blog ruszy naprawdę. Dziś wpisy są przykładowe.
+
+**Przywrócenie:** przenieś katalog do `src/app/[locale]/(main)/`, dopisz `/blog`
+oraz `POSTS` w `src/app/sitemap.ts` i dodaj pozycję do `MAIN_NAV`.

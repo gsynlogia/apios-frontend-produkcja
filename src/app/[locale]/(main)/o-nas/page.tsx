@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "O nas — APIOS" : "About — APIOS",
+    title: pl ? "O nas" : "About",
     description: pl
       ? "APIOS łączy SEO, dane i automatyzację AI w mierzalny wzrost firm. Poznaj nasze podejście."
       : "APIOS combines SEO, data and AI automation into measurable business growth. Meet our approach.",

@@ -22,10 +22,17 @@ export interface OfferStep {
   desc: Localized;
 }
 
+/**
+ * Pakiet współpracy — nazwa i zakres, BEZ ceny.
+ *
+ * 🔴 Pola cenowego tu nie ma i ma nie być (decyzja Szymona 2026-08-25).
+ * Wycena powstaje po rozmowie z klientem i zależy od zakresu, więc kwota
+ * na stronie byłaby albo nieprawdziwa, albo zobowiązująca — a serwis nie
+ * przyjmuje zamówień. Zamiast ceny każdy pakiet prowadzi do zapytania
+ * mailowego.
+ */
 export interface OfferPackage {
   name: Localized;
-  priceFrom: string;
-  period: Localized;
   features: Localized[];
   highlight?: boolean;
 }

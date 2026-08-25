@@ -139,8 +139,6 @@ export const offerEKonsultacja: Offer = {
   packages: [
     {
       name: { pl: "Rozmowa", en: "Call" },
-      priceFrom: "0",
-      period: { pl: "bezpłatnie", en: "free" },
       highlight: true,
       features: [
         { pl: "Przegląd strony i widoczności przed spotkaniem", en: "Site and visibility review before the meeting" },
@@ -151,8 +149,6 @@ export const offerEKonsultacja: Offer = {
     },
     {
       name: { pl: "Audyt pisemny", en: "Written audit" },
-      priceFrom: "1 200",
-      period: { pl: "jednorazowo", en: "one-off" },
       features: [
         { pl: "Wszystko z rozmowy bezpłatnej", en: "Everything from the free call" },
         { pl: "Pełny audyt techniczny i treściowy na piśmie", en: "Full technical and content audit in writing" },
@@ -163,8 +159,6 @@ export const offerEKonsultacja: Offer = {
     },
     {
       name: { pl: "Opieka doradcza", en: "Advisory retainer" },
-      priceFrom: "900",
-      period: { pl: "miesięcznie", en: "per month" },
       features: [
         { pl: "Godzina konsultacji w każdym miesiącu", en: "One hour of consultation every month" },
         { pl: "Bieżące odpowiedzi na pytania mailem", en: "Ongoing answers to questions by email" },

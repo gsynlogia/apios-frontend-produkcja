@@ -173,11 +173,6 @@ export const offerSeo: Offer = {
         pl: "Audyt SEO",
         en: "SEO Audit",
       },
-      priceFrom: "1 500",
-      period: {
-        pl: "jednorazowo",
-        en: "one-time",
-      },
       features: [
         {
           pl: "Pełny audyt techniczny i on-site",
@@ -206,11 +201,6 @@ export const offerSeo: Offer = {
         pl: "SEO Start",
         en: "SEO Start",
       },
-      priceFrom: "1 200",
-      period: {
-        pl: "/mc",
-        en: "/mo",
-      },
       features: [
         {
           pl: "Optymalizacja on-site i techniczna",
@@ -238,11 +228,6 @@ export const offerSeo: Offer = {
       name: {
         pl: "SEO Pro",
         en: "SEO Pro",
-      },
-      priceFrom: "2 900",
-      period: {
-        pl: "/mc",
-        en: "/mo",
       },
       highlight: true,
       features: [

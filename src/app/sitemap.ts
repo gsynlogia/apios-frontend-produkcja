@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { POSTS } from "@/content/blog";
 import { OFFER_SLUGS } from "@/content/offers";
 
 const BASE = "https://apios.pl";
@@ -9,8 +8,6 @@ const PATHS = [
   "",
   "/oferta",
   ...OFFER_SLUGS.map((s) => `/oferta/${s}`),
-  "/blog",
-  ...POSTS.map((p) => `/blog/${p.slug}`),
   "/o-nas",
   "/kontakt",
   "/polityka-prywatnosci",

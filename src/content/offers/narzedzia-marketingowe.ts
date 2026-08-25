@@ -170,8 +170,6 @@ export const offerNarzedziaMarketingowe: Offer = {
   packages: [
     {
       name: { pl: "Solo", en: "Solo" },
-      priceFrom: "149",
-      period: { pl: "/mc", en: "/mo" },
       features: [
         {
           pl: "1 projekt, do 100 monitorowanych słów kluczowych",
@@ -197,8 +195,6 @@ export const offerNarzedziaMarketingowe: Offer = {
     },
     {
       name: { pl: "Agencja", en: "Agency" },
-      priceFrom: "399",
-      period: { pl: "/mc", en: "/mo" },
       highlight: true,
       features: [
         {
@@ -229,8 +225,6 @@ export const offerNarzedziaMarketingowe: Offer = {
     },
     {
       name: { pl: "Agencja Pro / White-label", en: "Agency Pro / White-label" },
-      priceFrom: "899",
-      period: { pl: "/mc", en: "/mo" },
       features: [
         {
           pl: "Bez limitu projektów i rozszerzona pula słów kluczowych",

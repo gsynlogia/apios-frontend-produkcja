@@ -137,8 +137,6 @@ export const offerStronyInternetowe: Offer = {
   packages: [
     {
       name: { pl: "Landing / Wizytówka", en: "Landing / One-pager" },
-      priceFrom: "2 500",
-      period: { pl: "jednorazowo", en: "one-time" },
       features: [
         { pl: "Projekt dopasowany do marki (do 5 sekcji)", en: "Brand-matched design (up to 5 sections)" },
         { pl: "Pełne RWD i Lighthouse 100/100", en: "Full RWD and Lighthouse 100/100" },
@@ -149,8 +147,6 @@ export const offerStronyInternetowe: Offer = {
     },
     {
       name: { pl: "Strona firmowa", en: "Company website" },
-      priceFrom: "5 900",
-      period: { pl: "jednorazowo", en: "one-time" },
       highlight: true,
       features: [
         { pl: "Indywidualny projekt UI/UX (do ~10 podstron)", en: "Custom UI/UX design (up to ~10 pages)" },
@@ -162,8 +158,6 @@ export const offerStronyInternetowe: Offer = {
     },
     {
       name: { pl: "Sklep / Aplikacja", en: "Store / Web app" },
-      priceFrom: "12 000",
-      period: { pl: "wycena indywidualna", en: "custom quote" },
       features: [
         { pl: "Sklep online lub aplikacja webowa na zamówienie", en: "Online store or custom web app" },
         { pl: "Integracje: płatności, wysyłka, API, CRM", en: "Integrations: payments, shipping, API, CRM" },

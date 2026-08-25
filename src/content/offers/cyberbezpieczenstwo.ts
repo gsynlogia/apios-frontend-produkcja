@@ -137,8 +137,6 @@ export const offerCyberbezpieczenstwo: Offer = {
   packages: [
     {
       name: { pl: "Audyt podstawowy", en: "Basic audit" },
-      priceFrom: "2 900",
-      period: { pl: "jednorazowo", en: "one-time" },
       features: [
         { pl: "Audyt konfiguracji serwera i aplikacji", en: "Server and application configuration audit" },
         { pl: "Skan podatności i nagłówków bezpieczeństwa", en: "Vulnerability and security-header scan" },
@@ -149,8 +147,6 @@ export const offerCyberbezpieczenstwo: Offer = {
     },
     {
       name: { pl: "Pentest aplikacji", en: "Application pentest" },
-      priceFrom: "6 500",
-      period: { pl: "jednorazowo", en: "one-time" },
       highlight: true,
       features: [
         { pl: "Kontrolowany test penetracyjny aplikacji webowej", en: "Controlled penetration test of the web application" },
@@ -162,8 +158,6 @@ export const offerCyberbezpieczenstwo: Offer = {
     },
     {
       name: { pl: "Ochrona ciągła", en: "Managed security" },
-      priceFrom: "1 900",
-      period: { pl: "miesięcznie", en: "per month" },
       features: [
         { pl: "Monitoring zagrożeń i alerty", en: "Threat monitoring and alerts" },
         { pl: "Backupy 3-2-1 z testem odtwarzania", en: "3-2-1 backups with recovery testing" },

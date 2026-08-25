@@ -173,11 +173,6 @@ export const offerKatalogiFirm: Offer = {
         pl: "Wizytówka Start",
         en: "Listing Start",
       },
-      priceFrom: "690",
-      period: {
-        pl: "jednorazowo",
-        en: "one-time",
-      },
       features: [
         {
           pl: "Audyt obecności firmy w katalogach i na Mapach Google",
@@ -205,11 +200,6 @@ export const offerKatalogiFirm: Offer = {
       name: {
         pl: "Lokalny Pakiet",
         en: "Local Package",
-      },
-      priceFrom: "1 200",
-      period: {
-        pl: "miesięcznie",
-        en: "per month",
       },
       features: [
         {
@@ -239,11 +229,6 @@ export const offerKatalogiFirm: Offer = {
       name: {
         pl: "Multi-oddział",
         en: "Multi-location",
-      },
-      priceFrom: "2 400",
-      period: {
-        pl: "miesięcznie",
-        en: "per month",
       },
       features: [
         {

@@ -178,11 +178,6 @@ export const offerAgenciAiN8n: Offer = {
         pl: "Agent MVP",
         en: "Agent MVP",
       },
-      priceFrom: "3 500",
-      period: {
-        pl: "jednorazowo",
-        en: "one-off",
-      },
       features: [
         {
           pl: "Warsztat i wybór jednego use-case",
@@ -211,11 +206,6 @@ export const offerAgenciAiN8n: Offer = {
         pl: "Agent + integracje",
         en: "Agent + integrations",
       },
-      priceFrom: "7 900",
-      period: {
-        pl: "jednorazowo",
-        en: "one-off",
-      },
       features: [
         {
           pl: "Wszystko z pakietu Agent MVP",
@@ -243,11 +233,6 @@ export const offerAgenciAiN8n: Offer = {
       name: {
         pl: "Hosting i utrzymanie",
         en: "Hosting and maintenance",
-      },
-      priceFrom: "900",
-      period: {
-        pl: "miesięcznie",
-        en: "per month",
       },
       highlight: true,
       features: [

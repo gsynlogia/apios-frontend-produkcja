@@ -173,11 +173,6 @@ export const offerAutomatyzacjeAi: Offer = {
         pl: "Audyt procesów",
         en: "Process audit",
       },
-      priceFrom: "1 900",
-      period: {
-        pl: "jednorazowo",
-        en: "one-time",
-      },
       features: [
         {
           pl: "Warsztat i mapowanie procesów kandydujących do automatyzacji",
@@ -201,11 +196,6 @@ export const offerAutomatyzacjeAi: Offer = {
       name: {
         pl: "Automatyzacja",
         en: "Automation build",
-      },
-      priceFrom: "4 500",
-      period: {
-        pl: "za proces",
-        en: "per process",
       },
       features: [
         {
@@ -234,11 +224,6 @@ export const offerAutomatyzacjeAi: Offer = {
       name: {
         pl: "Pakiet ciągły / SLA",
         en: "Ongoing / SLA plan",
-      },
-      priceFrom: "1 500",
-      period: {
-        pl: "miesięcznie",
-        en: "per month",
       },
       features: [
         {

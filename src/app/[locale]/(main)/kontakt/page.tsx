@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "Kontakt — APIOS" : "Contact — APIOS",
+    title: pl ? "Kontakt" : "Contact",
     description: pl
       ? "Skontaktuj się z APIOS. Bezpłatna konsultacja i wstępna wycena w 24h."
       : "Get in touch with APIOS. Free consultation and an initial quote within 24h.",

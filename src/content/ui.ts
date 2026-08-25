@@ -41,10 +41,19 @@ export const UI = {
   howItWorks: { pl: "Jak to działa", en: "How it works" },
   packages: { pl: "Pakiety i wycena", en: "Packages & pricing" },
   faq: { pl: "Najczęstsze pytania", en: "FAQ" },
-  from: { pl: "od", en: "from" },
-  pln: { pl: "zł netto", en: "PLN net" },
-  choose: { pl: "Wybierz", en: "Choose" },
   popular: { pl: "Najczęściej wybierany", en: "Most popular" },
+
+  // Wycena — serwis nie podaje kwot. Powód w komentarzu przy OfferPackage.
+  askForQuote: { pl: "Zapytaj o wycenę", en: "Ask for a quote" },
+  pricingNote: {
+    pl: "Wycena powstaje po rozmowie — zależy od zakresu, stanu wyjściowego i tempa prac. Napisz, czego potrzebujesz, a odeślemy propozycję z widełkami.",
+    en: "Pricing follows a conversation — it depends on scope, starting point and pace. Tell us what you need and we will come back with a proposal and ranges.",
+  },
+  pricingMailSubject: { pl: "Zapytanie o wycenę", en: "Request for a quote" },
+  pricingMailNote: {
+    pl: "Wolisz napisać bezpośrednio? Zapytania o wycenę przyjmujemy pod adresem",
+    en: "Prefer to write directly? We take quote requests at",
+  },
 
   // kontakt
   contactTitle: { pl: "Skontaktuj się z nami", en: "Get in touch" },

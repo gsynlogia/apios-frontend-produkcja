@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "Regulamin — APIOS" : "Terms of Service — APIOS",
+    title: pl ? "Regulamin" : "Terms of Service",
     alternates: { canonical: pl ? "/regulamin" : "/en/regulamin" },
     robots: { index: false },
   };

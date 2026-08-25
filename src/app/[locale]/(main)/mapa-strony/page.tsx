@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "Mapa strony — APIOS" : "Sitemap — APIOS",
+    title: pl ? "Mapa strony" : "Sitemap",
     alternates: { canonical: pl ? "/mapa-strony" : "/en/mapa-strony" },
   };
 }
