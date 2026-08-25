@@ -45,22 +45,24 @@ const STYL = [
 /**
  * Zdjęcia serwisu. Klucz = slug pliku, wartość = treść zdjęcia.
  *
+ * Część kadrów pokazuje ludzi przy pracy — konsultanta prezentującego wynik
+ * i zespoły przy zadaniach. Powód: sam sprzęt na biurku nie mówi, że po drugiej
+ * stronie stoi ktoś, kto tę usługę wykona. Twarze są dopuszczalne w kadrach
+ * ilustracyjnych, ale NIE przy opiniach klientów — tam zrobiłyby z wymyślonych
+ * cytatów fałszywe referencje.
+ *
  * Kadry są celowo poziome i „oddychające" — każde zdjęcie trafia albo w tło
  * sekcji, albo w połowę karty, więc środek kadru musi znieść nałożenie tekstu.
  */
 const ZDJECIA = {
-  "home-hero":
-    "consultant at a wide desk reviewing a website performance dashboard on a large monitor, second screen with a page layout, plants and warm morning light through tall windows",
   "why-us":
-    "two colleagues reviewing a printed report together at a light oak table, laptop open with a chart beside them, glass wall, relaxed professional atmosphere",
-  process:
-    "hands arranging four labelled cards into a sequence on a light oak table beside a laptop showing a project timeline, top-down three-quarter angle",
+    "two specialists working side by side at a light oak desk, one pointing at a website analytics dashboard on a monitor while the other writes in a notebook, bright open office, glass wall behind",
   "cta-band":
     "abstract architectural detail of a modern glass facade at blue hour, deep navy sky, clean geometric repetition, cobalt reflections",
   about:
-    "small creative studio interior with light oak desks, monitors showing website layouts, plants and warm lamps, calm early morning",
+    "small team of four at work in a bright studio, one person sketching a site structure on a glass board while the others work at light oak desks with monitors, plants, calm morning light",
   results:
-    "tablet on a light desk showing a clear upward traffic curve next to a printed one page summary with highlighted numbers, pen and coffee, soft daylight",
+    "a consultant standing beside a large wall screen presenting a rising traffic chart drawn in deep navy blue, gesturing toward the screen for two seated colleagues, bright meeting room with a light oak table, strictly no orange or warm accent colours",
 
   // Siedem obszarów oferty. Kadry celowo JASNE i przedmiotowe.
   // Pierwsza wersja tych zdjęć była utrzymana w ciemnej, „cybernetycznej"
@@ -70,19 +72,19 @@ const ZDJECIA = {
   seo:
     "close-up of a laptop screen showing a search engine results page with a rising ranking chart overlay, hand on trackpad, light oak desk, small plant, bright daylight",
   "strony-internetowe":
-    "designer comparing a website layout on a large monitor with paper wireframes spread on a light desk, colour swatches and a tablet showing the mobile version of the same page, bright studio",
+    "web designer at a large monitor arranging a page layout while a colleague leans in and points at the screen, paper wireframes and colour swatches on the light desk, bright studio",
   "katalogi-firm":
     "smartphone showing a business profile card with star ratings and opening hours next to a printed map with location pins on a light desk, bright daylight",
   "automatyzacje-ai":
     "wide monitor showing a branching automation flow with connected nodes and small status badges, second screen with a document queue, light desk, plant, bright office",
   "agenci-ai-n8n":
-    "two monitors side by side: one with a node based workflow editor, the other with a chat conversation panel, light oak desk, notebook, morning light",
+    "two engineers reviewing a node based workflow on a wide monitor, one pointing at a connection between nodes, second screen with a chat conversation panel, light oak desk, bright office",
   cyberbezpieczenstwo:
     "laptop showing a security dashboard with a shield badge and a list of resolved findings, a hardware security key and notebook on a light desk, bright office",
   "narzedzia-marketingowe":
     "tablet and phone showing a social media content calendar and a simple reach chart, sticky notes and pen on a light desk, bright daylight",
   "e-konsultacja":
-    "laptop on a light oak desk showing a video call with a shared screen of notes, calendar page and coffee cup beside it, bright daylight from a tall window",
+    "consultant in a bright room during an online consultation, speaking and gesturing toward a laptop showing a video call, notebook and coffee on the light oak desk, tall window",
 };
 
 class FalClient {

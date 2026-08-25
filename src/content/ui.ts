@@ -192,6 +192,18 @@ export const UI = {
   mapHeading: { pl: "Gdzie nas znajdziesz", en: "Where to find us" },
   mapAria: { pl: "Mapa z lokalizacją biura APIOS", en: "Map showing the APIOS office location" },
   mapOpen: { pl: "Otwórz w OpenStreetMap", en: "Open in OpenStreetMap" },
+
+  // Nota o udziale sztucznej inteligencji — art. 50 rozporządzenia UE 2024/1689.
+  // Zdanie ma nazwać rzecz wprost i na tym poprzestać: przepis wymaga jasnego
+  // ujawnienia, a nie rozprawy prawnej w stopce każdej podstrony.
+  aiNotice: {
+    pl: "Treści i zdjęcia w tym serwisie powstają przy wsparciu sztucznej inteligencji.",
+    en: "Content and images on this site are created with the support of artificial intelligence.",
+  },
+  aiNoticeLabel: {
+    pl: "Informacja o udziale sztucznej inteligencji",
+    en: "Notice on the use of artificial intelligence",
+  },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof UI;

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
+import { AiNotice } from "@/components/AiNotice";
 import { CookieConsentLazy } from "@/components/CookieConsentLazy";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -33,6 +34,9 @@ export default async function MainLayout({
       <main id="main-content" className="flex-1">
         {children}
       </main>
+      {/* Nota o AI stoi POD treścią i NAD stopką — czyli na samym dole każdej
+          podstrony, tak jak wymaga tego obowiązek ujawnienia. */}
+      <AiNotice locale={locale} />
       <Footer locale={locale} />
       <CookieConsentLazy locale={locale} />
     </div>
