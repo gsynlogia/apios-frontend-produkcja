@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { CtaSection } from "@/components/CtaSection";
 import { HeroBg } from "@/components/HeroBg";
 import { OfferFaq, OfferFeatures, OfferOthers, OfferSteps } from "@/components/offer/OfferDetails";
 import { OfferHero } from "@/components/offer/OfferHero";
 import { OfferPackages } from "@/components/offer/OfferPackages";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getOffer, OFFER_SLUGS, OFFERS } from "@/content/offers";
 import type { Locale } from "@/content/types";
+import { UI } from "@/content/ui";
 import { routing } from "@/i18n/routing";
 
 /** Ile innych obszarów pokazujemy na dole strony. */
@@ -71,11 +74,22 @@ export default async function OfferDetailPage({
 
       <OfferFeatures offer={offer} locale={locale} />
       <OfferSteps offer={offer} locale={locale} />
-      <OfferPackages
-        packages={offer.packages}
-        locale={locale}
-        offerTitle={offer.title[locale]}
-      />
+      <OfferPackages packages={offer.packages} locale={locale} />
+      {/* Formularz z tematem ustalonym z góry — na podstronie usługi wiadomo,
+          czego dotyczy pytanie, więc nie każemy nikomu tego wpisywać. */}
+      <Section id="zapytanie" ariaLabelledBy="zapytanie-naglowek" className="scroll-mt-24">
+        <div className="mx-auto max-w-[760px]">
+          <SectionHeading
+            id="zapytanie-naglowek"
+            title={UI.formHeading[locale]}
+            lead={UI.formLead[locale]}
+          />
+          <div className="mt-10">
+            <ContactForm locale={locale} temat={offer.title[locale]} />
+          </div>
+        </div>
+      </Section>
+
       <OfferFaq offer={offer} locale={locale} />
       <OfferOthers others={others} locale={locale} />
 

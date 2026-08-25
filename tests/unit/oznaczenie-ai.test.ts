@@ -1,6 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-// @ts-expect-error — narzędzie buildowe jest zwykłym modułem ESM bez deklaracji typów.
 import { OPIS_AI, znakAI } from "../../tools/watermark.mjs";
 
 /**

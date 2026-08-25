@@ -49,11 +49,6 @@ export const UI = {
     pl: "Wycena powstaje po rozmowie — zależy od zakresu, stanu wyjściowego i tempa prac. Napisz, czego potrzebujesz, a odeślemy propozycję z widełkami.",
     en: "Pricing follows a conversation — it depends on scope, starting point and pace. Tell us what you need and we will come back with a proposal and ranges.",
   },
-  pricingMailSubject: { pl: "Zapytanie o wycenę", en: "Request for a quote" },
-  pricingMailNote: {
-    pl: "Wolisz napisać bezpośrednio? Zapytania o wycenę przyjmujemy pod adresem",
-    en: "Prefer to write directly? We take quote requests at",
-  },
 
   // kontakt
   contactTitle: { pl: "Skontaktuj się z nami", en: "Get in touch" },
@@ -203,6 +198,69 @@ export const UI = {
   aiNoticeLabel: {
     pl: "Informacja o udziale sztucznej inteligencji",
     en: "Notice on the use of artificial intelligence",
+  },
+
+  // Formularz kontaktowy.
+  pricingFormNote: {
+    pl: "Wycenę przygotowujemy indywidualnie — napisz w formularzu poniżej, co chcesz osiągnąć.",
+    en: "We prepare each quote individually — use the form below to tell us what you want to achieve.",
+  },
+
+  formHeading: { pl: "Napisz do nas", en: "Write to us" },
+  formLead: {
+    pl: "Odpowiadamy tego samego dnia roboczego. Bez zobowiązań i bez automatycznych ofert.",
+    en: "We reply the same business day. No commitments, no automated offers.",
+  },
+  formSubjectFixed: { pl: "Dotyczy", en: "Regarding" },
+  formName: { pl: "Imię i nazwisko", en: "Name" },
+  formNamePlaceholder: { pl: "Jan Kowalski", en: "John Smith" },
+  formEmail: { pl: "Adres e-mail", en: "Email address" },
+  formPhone: { pl: "Telefon", en: "Phone" },
+  formOptional: { pl: "nieobowiązkowe", en: "optional" },
+  formSubject: { pl: "Temat", en: "Subject" },
+  formSubjectPlaceholder: { pl: "W czym możemy pomóc?", en: "How can we help?" },
+  formMessage: { pl: "Wiadomość", en: "Message" },
+  formMessagePlaceholder: {
+    pl: "Napisz kilka zdań o tym, co chcesz osiągnąć.",
+    en: "Tell us in a few sentences what you want to achieve.",
+  },
+  formConsent: {
+    pl: "Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy wyłącznie do odpowiedzi.",
+    en: "I agree to be contacted about this enquiry. We will use the data only to reply.",
+  },
+  formSubmit: { pl: "Wyślij wiadomość", en: "Send message" },
+  formSending: { pl: "Wysyłam…", en: "Sending…" },
+  formSuccessTitle: { pl: "Wiadomość poszła", en: "Message sent" },
+  formSuccess: {
+    pl: "Dziękujemy. Odezwiemy się na podany adres — zwykle jeszcze tego samego dnia.",
+    en: "Thank you. We will reply to the address you gave — usually the same day.",
+  },
+  formAgain: { pl: "Wyślij kolejną wiadomość", en: "Send another message" },
+  formErrorValidation: {
+    pl: "Sprawdź zaznaczone pola — czegoś w nich brakuje.",
+    en: "Please check the highlighted fields — something is missing.",
+  },
+  formErrorRobot: {
+    pl: "Nie udało się potwierdzić, że jesteś człowiekiem. Odśwież stronę i spróbuj jeszcze raz.",
+    en: "We could not confirm you are human. Refresh the page and try again.",
+  },
+  formErrorLimit: {
+    pl: "To już kilka wiadomości z tego miejsca. Odczekaj chwilę albo napisz wprost na nasz adres.",
+    en: "That is several messages from here already. Wait a moment or write to us directly.",
+  },
+  formErrorServer: {
+    pl: "Coś po naszej stronie nie zadziałało. Napisz proszę wprost na nasz adres.",
+    en: "Something went wrong on our side. Please write to us directly.",
+  },
+  formFieldName: { pl: "Podaj imię i nazwisko (co najmniej 2 znaki).", en: "Enter your name (at least 2 characters)." },
+  formFieldEmail: { pl: "Podaj poprawny adres e-mail.", en: "Enter a valid email address." },
+  formFieldPhone: { pl: "Numer wygląda na niepełny.", en: "That phone number looks incomplete." },
+  formFieldSubject: { pl: "Podaj temat wiadomości.", en: "Enter a subject." },
+  formFieldMessage: { pl: "Napisz przynajmniej kilka zdań (min. 20 znaków).", en: "Write at least a few sentences (min. 20 characters)." },
+  formFieldConsent: { pl: "Bez zgody nie możemy odpisać.", en: "Without consent we cannot reply." },
+  formProtected: {
+    pl: "Formularz chroni Cloudflare Turnstile — bez śledzenia i zwykle bez klikania.",
+    en: "This form is protected by Cloudflare Turnstile — no tracking, usually no clicking.",
   },
 } satisfies Record<string, Localized>;
 

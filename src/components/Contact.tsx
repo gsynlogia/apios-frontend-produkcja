@@ -1,7 +1,8 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SITE, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
-import { ui } from "@/content/ui";
+import { UI, ui } from "@/content/ui";
+import { ContactForm } from "./contact/ContactForm";
 import { MapaSiedziby } from "./MapaSiedziby";
 import { Eyebrow } from "./ui/Eyebrow";
 
@@ -59,20 +60,34 @@ export interface ContactProps {
 }
 
 /**
- * Strona kontaktu: dane firmy obok mapy z siedzibą.
+ * Strona kontaktu: dane firmy, mapa z siedzibą i formularz.
  *
- * Formularz stąd zniknął (2026-08-25, decyzja Szymona) — zapytania idą pocztą
- * i telefonem, a miejsce po nim zajmuje mapa, która mówi więcej niż pięć pól
- * do wypełnienia.
+ * Formularz wrócił 2026-08-26 na polecenie Szymona — tym razem naprawdę
+ * wysyła wiadomość (trasa `/api/kontakt` i poczta Postmark), więc nie jest
+ * ozdobą. Odnośnik `mailto:` zostaje obok dla tych, którzy wolą własny program
+ * pocztowy.
  *
  * `locale` przychodzi z serwera — dzięki temu komponent nie potrzebuje
  * w przeglądarce biblioteki tłumaczeń.
  */
 export function Contact({ locale }: ContactProps) {
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-      <DaneKontaktowe locale={locale} />
-      <MapaSiedziby locale={locale} />
-    </div>
+    <>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+        <DaneKontaktowe locale={locale} />
+        <MapaSiedziby locale={locale} />
+      </div>
+
+      <div className="mt-16 rounded-xl border border-line bg-card p-6 shadow-card sm:p-10 lg:mt-20">
+        <div className="mx-auto max-w-[760px]">
+          <h2 className="text-[clamp(22px,2.4vw,30px)]">{UI.formHeading[locale]}</h2>
+          <p className="mt-3 max-w-[54ch] text-[15px] text-ink-2">{UI.formLead[locale]}</p>
+
+          <div className="mt-8">
+            <ContactForm locale={locale} />
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
