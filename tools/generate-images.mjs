@@ -50,38 +50,39 @@ const STYL = [
  */
 const ZDJECIA = {
   "home-hero":
-    "over-the-shoulder view of a designer at a large desk reviewing an analytics dashboard on a slim monitor, warm morning light through tall windows, indoor plants blurred in the background",
+    "consultant at a wide desk reviewing a website performance dashboard on a large monitor, second screen with a page layout, plants and warm morning light through tall windows",
   "why-us":
-    "two colleagues in smart-casual clothing discussing over a laptop in a bright meeting room with a light oak table, glass wall behind them, relaxed professional atmosphere",
+    "two colleagues reviewing a printed report together at a light oak table, laptop open with a chart beside them, glass wall, relaxed professional atmosphere",
   process:
-    "close-up of hands arranging paper cards and sticky notes into a sequence on a light oak table next to a laptop and a cup of coffee, planning session, top-down three-quarter angle",
+    "hands arranging four labelled cards into a sequence on a light oak table beside a laptop showing a project timeline, top-down three-quarter angle",
   "cta-band":
     "abstract architectural detail of a modern glass facade at blue hour, deep navy sky, clean geometric repetition, cobalt reflections",
   about:
-    "wide shot of a small creative studio interior, empty light oak desks with monitors, plants and warm lamps, calm early morning atmosphere",
+    "small creative studio interior with light oak desks, monitors showing website layouts, plants and warm lamps, calm early morning",
   results:
-    "close-up of a tablet on a light desk showing a simple upward performance curve, notebook and pen beside it, soft daylight from the left",
+    "tablet on a light desk showing a clear upward traffic curve next to a printed one page summary with highlighted numbers, pen and coffee, soft daylight",
 
   // Siedem obszarów oferty. Kadry celowo JASNE i przedmiotowe.
   // Pierwsza wersja tych zdjęć była utrzymana w ciemnej, „cybernetycznej"
   // stylistyce (granatowe serwerownie, świecące siatki). Na jasnych kartach
   // strony głównej wyglądały jak wklejone z innego serwisu, a na podstronach
   // ciemne zdjęcie pod ciemną powłoką zamieniało się w czarną plamę.
-  seo: "close-up of a laptop screen with a clean search results page and a rising line chart, on a light oak desk, coffee cup and small plant beside it, bright daylight",
+  seo:
+    "close-up of a laptop screen showing a search engine results page with a rising ranking chart overlay, hand on trackpad, light oak desk, small plant, bright daylight",
   "strony-internetowe":
-    "designer's desk with paper wireframe sketches, a colour swatch fan and a laptop showing a simple website layout, light oak surface, bright daylight",
+    "designer comparing a website layout on a large monitor with paper wireframes spread on a light desk, colour swatches and a tablet showing the mobile version of the same page, bright studio",
   "katalogi-firm":
-    "smartphone on a light desk showing a clean map with location pins, small potted plant and notebook beside it, bright daylight from the window",
+    "smartphone showing a business profile card with star ratings and opening hours next to a printed map with location pins on a light desk, bright daylight",
   "automatyzacje-ai":
-    "laptop on a light desk displaying a simple flow diagram of connected boxes, minimal desk accessories, bright airy office, shallow depth of field",
+    "wide monitor showing a branching automation flow with connected nodes and small status badges, second screen with a document queue, light desk, plant, bright office",
   "agenci-ai-n8n":
-    "two monitors on a light desk showing a node based workflow editor with connected nodes, plant and notebook beside them, bright morning light",
+    "two monitors side by side: one with a node based workflow editor, the other with a chat conversation panel, light oak desk, notebook, morning light",
   cyberbezpieczenstwo:
-    "close-up of a laptop on a light desk showing a padlock security shield icon on screen, keys and notebook beside it, clean bright office, soft daylight",
+    "laptop showing a security dashboard with a shield badge and a list of resolved findings, a hardware security key and notebook on a light desk, bright office",
   "narzedzia-marketingowe":
-    "smartphone and tablet on a light desk showing simple social media analytics tiles, notebook and pen beside them, bright natural daylight",
+    "tablet and phone showing a social media content calendar and a simple reach chart, sticky notes and pen on a light desk, bright daylight",
   "e-konsultacja":
-    "laptop on a light oak desk showing a video call window with a calendar beside it, notebook, pen and a cup of coffee, bright daylight from a tall window, empty chair",
+    "laptop on a light oak desk showing a video call with a shared screen of notes, calendar page and coffee cup beside it, bright daylight from a tall window",
 };
 
 class FalClient {
