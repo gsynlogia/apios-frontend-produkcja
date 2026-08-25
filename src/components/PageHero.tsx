@@ -35,7 +35,13 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt = "", children 
     <section className="apios-hero-surface relative border-b border-line">
       {image ? (
         <div aria-hidden={imageAlt === "" ? "true" : undefined} className="apios-hero-photo">
-          <HeroBg slug={image} alt={imageAlt} priority sizes="(min-width: 1024px) 60vw, 100vw" />
+          <HeroBg
+            slug={image}
+            alt={imageAlt}
+            priority
+            znakStrona="prawa"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
         </div>
       ) : null}
 

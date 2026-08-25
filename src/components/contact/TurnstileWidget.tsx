@@ -113,5 +113,17 @@ export function TurnstileWidget({ siteKey, language, onZnacznik }: TurnstileWidg
     return null;
   }
 
-  return <div ref={gniazdo} id={`turnstile-${identyfikator}`} className="min-h-[65px]" />;
+  // Widget Cloudflare ma stałą szerokość 300 px i nie da się jej zmienić.
+  // Na ekranie 320 px szerokim zostaje po marginesach mniej miejsca, więc bez
+  // pomniejszenia strona zaczynałaby się przewijać w bok. Skalujemy od lewej
+  // krawędzi, żeby pole zostało wyrównane do reszty formularza.
+  return (
+    <div className="w-full overflow-hidden">
+      <div
+        ref={gniazdo}
+        id={`turnstile-${identyfikator}`}
+        className="min-h-[65px] origin-top-left max-[389px]:scale-[0.82]"
+      />
+    </div>
+  );
 }

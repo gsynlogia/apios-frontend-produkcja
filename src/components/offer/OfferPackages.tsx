@@ -72,7 +72,7 @@ function PackageCard({ pakiet, locale }: PackageCardProps) {
 /** „Pakiety i wycena" — warianty współpracy, każdy prowadzi do zapytania mailowego. */
 export function OfferPackages({ packages, locale }: OfferPackagesProps) {
   return (
-    <Section id="pakiety" surface="card" bordered ariaLabelledBy={HEADING_ID} className="scroll-mt-24">
+    <Section id="pakiety" surface="card" rounded ariaLabelledBy={HEADING_ID} className="scroll-mt-24">
       <SectionHeading id={HEADING_ID} title={UI.packages[locale]} lead={UI.pricingNote[locale]} />
 
       <ul className="mt-14 grid gap-6 md:grid-cols-3">

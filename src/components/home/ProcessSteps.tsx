@@ -20,7 +20,7 @@ const HEADING_ID = "proces-naglowek";
  */
 export function ProcessSteps({ steps, locale }: ProcessStepsProps) {
   return (
-    <Section surface="tint" bordered ariaLabelledBy={HEADING_ID}>
+    <Section surface="tint" rounded ariaLabelledBy={HEADING_ID}>
       <SectionHeading
         id={HEADING_ID}
         eyebrow={UI.processKicker[locale]}

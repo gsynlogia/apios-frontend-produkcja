@@ -32,10 +32,14 @@ export function HeroTabs({
   return (
     <section className="border-b border-line bg-card">
       <Container>
+        {/* Pigułki zamiast siatki siedmiu kolumn odkreślonych u góry. Tamten
+            układ był tabelą nagłówków: równe kolumny, cienkie kreski, numery
+            czcionką maszynową. Pigułki mówią „to jest do klikania", mieszczą
+            się w jednym rzędzie na monitorze i przewijają na telefonie. */}
         <div
           role="tablist"
           aria-label={label}
-          className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 lg:grid-cols-7"
+          className="apios-scroll-x flex gap-2 overflow-x-auto py-4"
         >
           {tabs.map((tab, index) => {
             const isActive = index === activeIndex;
@@ -52,21 +56,13 @@ export function HeroTabs({
                 onClick={() => onSelect(index)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={cn(
-                  "group cursor-pointer border-t-2 py-4 text-left transition-colors duration-200 ease-apios",
-                  isActive ? "border-accent" : "border-transparent hover:border-line-2",
+                  "cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] transition-colors duration-200 ease-apios",
+                  isActive
+                    ? "bg-accent font-medium text-white"
+                    : "bg-sunken text-ink-2 hover:bg-tint hover:text-accent-2",
                 )}
               >
-                <span className="block font-mono text-[10.5px] tracking-[0.18em] text-ink-3">
-                  {tab.number}
-                </span>
-                <span
-                  className={cn(
-                    "mt-1 block text-[13px] font-medium transition-colors duration-200 ease-apios",
-                    isActive ? "text-ink" : "text-ink-3 group-hover:text-ink",
-                  )}
-                >
-                  {tab.label}
-                </span>
+                {tab.label}
               </button>
             );
           })}

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Contact } from "@/components/Contact";
 import { firmaZNip, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
+import { UI } from "@/content/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,10 +21,22 @@ export default async function KontaktPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <section className="py-14 lg:py-20 bg-page">
+    <section className="bg-page py-14 lg:py-20">
       <div className="mx-auto w-full max-w-[var(--apios-content)] px-[var(--apios-gutter)]">
-        <Contact locale={locale} />
-        <p className="text-xs text-ink-3 mt-10">{firmaZNip()} · {adresJednolinijkowy()}</p>
+        <div className="max-w-[52ch]">
+          <h1 className="text-[clamp(28px,3.2vw,44px)]">{UI.contactTitle[locale]}</h1>
+          <p className="mt-4 text-[clamp(15.5px,1.2vw,18px)] text-ink-2">
+            {UI.contactLead[locale]}
+          </p>
+        </div>
+
+        <div className="mt-10 lg:mt-14">
+          <Contact locale={locale} />
+        </div>
+
+        <p className="mt-10 text-xs text-ink-3">
+          {firmaZNip()} · {adresJednolinijkowy()}
+        </p>
       </div>
     </section>
   );

@@ -54,13 +54,13 @@ test.describe("Oferta", () => {
 });
 
 test.describe("Kontakt", () => {
-  test("pokazuje mapę siedziby zamiast formularza", async ({ page }) => {
+  test("pokazuje mapę siedziby obok danych i formularza", async ({ page }) => {
     await page.goto("/kontakt");
 
-    // Formularz ustąpił miejsca mapie OpenStreetMap z pinezką na siedzibie
-    // (decyzja z 2026-08-25). Wiadomości przyjmuje skrzynka, nie strona.
-    await expect(page.locator("form")).toHaveCount(0);
+    // Mapa została (2026-08-25), formularz wrócił (2026-08-26) — tym razem
+    // taki, który naprawdę wysyła wiadomość, a nie otwiera program pocztowy.
     await expect(page.locator('iframe[src*="openstreetmap"]')).toHaveCount(1);
+    await expect(page.locator("main form")).toHaveCount(1);
   });
 });
 
@@ -133,15 +133,14 @@ test.describe("Wycena", () => {
     });
   }
 
-  test("pakiety prowadzą do zapytania mailowego z tematem", async ({ page }) => {
+  test("pakiety prowadzą do formularza, nie do programu pocztowego", async ({ page }) => {
     await page.goto("/oferta/seo");
 
-    const zapytania = page.locator('main a[href^="mailto:bok@apios.pl"]');
-    await expect(zapytania.first()).toBeVisible();
-
-    const adres = await zapytania.first().getAttribute("href");
-    expect(adres).toContain("subject=");
-    expect(decodeURIComponent(adres ?? "")).toContain("Zapytanie o wycenę");
+    // Odnośnik `mailto:` działał tylko u ludzi z ustawionym programem
+    // pocztowym — reszta klikała i nic się nie działo (zmiana 2026-08-26).
+    const przyciski = page.locator('#pakiety a[href="#zapytanie"]');
+    await expect(przyciski.first()).toBeVisible();
+    await expect(page.locator("#zapytanie form")).toHaveCount(1);
   });
 
   test("wyłączone zakładki nie są dostępne", async ({ page }) => {

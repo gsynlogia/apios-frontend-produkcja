@@ -45,7 +45,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   // przeglądarki. Treść slajdów renderuje się na serwerze i wchodzi jako dzieci.
   const heroTabs = HERO_SLIDES.map((slide) => ({
     id: slide.id,
-    number: slide.number,
     label: slide.label[locale],
   }));
 

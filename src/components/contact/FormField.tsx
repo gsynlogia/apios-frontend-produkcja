@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  */
 
 const POLE_BAZA =
-  "w-full rounded-md border bg-card px-4 py-3 text-[15px] text-ink transition-colors duration-200 ease-apios placeholder:text-ink-3/70 focus:outline-none focus:ring-2 focus:ring-accent/25";
+  "w-full rounded-md border bg-sunken px-4 py-3.5 text-[15px] text-ink transition-colors duration-200 ease-apios placeholder:text-ink-3/70 focus:outline-none focus:ring-2 focus:ring-accent/25";
 
 export interface FormFieldProps {
   id: string;

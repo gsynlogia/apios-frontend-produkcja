@@ -9,7 +9,6 @@ import { Container } from "./ui/Container";
 /** Opis zakładki — jedyne dane slajdu, jakich potrzebuje kod w przeglądarce. */
 export interface HeroTab {
   id: string;
-  number: string;
   label: string;
 }
 
@@ -106,6 +105,7 @@ export function HeroSlider({ tabs, label, children }: HeroSliderProps) {
             slug={tabs[active].id}
             alt=""
             priority
+            znakStrona="prawa"
             sizes="(min-width: 1024px) 60vw, 100vw"
             className="object-left"
           />

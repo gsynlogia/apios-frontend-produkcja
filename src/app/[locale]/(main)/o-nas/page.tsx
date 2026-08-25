@@ -105,13 +105,13 @@ export default async function AboutPage({
         </p>
       </Section>
 
-      <Section surface="card" bordered ariaLabelledBy="zasady">
+      <Section surface="card" rounded ariaLabelledBy="zasady">
         <SectionHeading id="zasady" title={COPY.valuesTitle[locale]} />
 
         <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((zasada) => (
             <li key={zasada.title.pl} className="apios-rise rounded-lg border border-line bg-sunken p-7">
-              <span className="flex size-11 items-center justify-center rounded-sm border border-line bg-card">
+              <span className="flex size-11 items-center justify-center rounded-full bg-tint">
                 <zasada.icon aria-hidden="true" size={20} className="text-accent" strokeWidth={1.75} />
               </span>
               <h3 className="mt-5 text-[17px]">{zasada.title[locale]}</h3>
@@ -124,13 +124,13 @@ export default async function AboutPage({
       <Section ariaLabelledBy="obszary">
         <SectionHeading id="obszary" title={COPY.areasTitle[locale]} />
 
-        <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-4 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
           {OFFERS.map((oferta) => (
             <li
               key={oferta.slug}
               className={cardClass({ className: "apios-rise p-5 text-center" })}
             >
-              <span className="mx-auto flex size-11 items-center justify-center rounded-sm border border-line bg-sunken">
+              <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-tint">
                 <Icon name={oferta.icon} size={20} className="text-accent" strokeWidth={1.75} />
               </span>
               <span className="mt-3 block text-[14px] text-ink">{oferta.title[locale]}</span>

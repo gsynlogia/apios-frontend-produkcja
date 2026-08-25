@@ -13,7 +13,7 @@ const HEADING_ID = "technologie-naglowek";
 /** „Stack, na którym budujemy" — narzędzia pogrupowane wg obszaru zastosowania. */
 export function Technologies({ locale }: TechnologiesProps) {
   return (
-    <Section surface="card" bordered ariaLabelledBy={HEADING_ID}>
+    <Section surface="card" rounded ariaLabelledBy={HEADING_ID}>
       <SectionHeading
         id={HEADING_ID}
         eyebrow={UI.techKicker[locale]}
@@ -35,7 +35,7 @@ export function Technologies({ locale }: TechnologiesProps) {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-sm border border-line-2 bg-card px-2.5 py-1 text-[13px] text-ink-2 shadow-card"
+                  className="rounded-full border border-line-2 bg-card px-3.5 py-1.5 text-[13px] text-ink-2 shadow-card"
                 >
                   {item}
                 </li>

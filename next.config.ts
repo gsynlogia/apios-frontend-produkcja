@@ -30,6 +30,25 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        /* Dokumenty HTML: przeglądarka ma PYTAĆ serwer przy każdym wejściu.
+           Bez tego Next podawał stronę z nagłówkiem `s-maxage=31536000`
+           i pośrednicy trzymali ją rok — po wdrożeniu człowiek widział starą
+           wersję serwisu, dopóki sam nie wyczyścił pamięci przeglądarki.
+           Sprawdzone na produkcji 2026-08-26.
+
+           `max-age=0, must-revalidate` nie znaczy „pobieraj wszystko od nowa":
+           przy niezmienionej stronie serwer odpowiada krótkim „bez zmian"
+           (304) na podstawie znacznika ETag, więc koszt jest znikomy.
+
+           Wzorzec adresu pomija pliki, których nazwa zawiera odcisk zawartości
+           (`_next/static`) oraz zdjęcia i czcionki — te mogą leżeć w pamięci
+           przeglądarki rok, bo każda zmiana daje im nową nazwę. */
+        source: "/((?!_next/static|_next/image|images/|fonts/).*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
+      {
         // Pliki czcionek nie zmieniają się w miejscu — nowy krój dostaje nową
         // nazwę. Domyślnie Next podaje je z `max-age=0`, więc przeglądarka pyta
         // o nie przy każdej wizycie. Roczny cache oszczędza ten ruch.

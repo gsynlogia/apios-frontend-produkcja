@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ZnakAI } from "./ZnakAI";
 
 /**
  * Tło hero jako natywny `<picture>` z pre-generowanymi wariantami AVIF/WebP/JPG.
@@ -24,6 +25,16 @@ interface HeroBgProps {
   sizes: string;
   className?: string;
   style?: CSSProperties;
+  /**
+   * Znak informujący, że zdjęcie powstało z użyciem AI.
+   *
+   * Wyłączany tylko tam, gdzie zdjęcie jest samą fakturą tła pod ciemną
+   * powłoką i nie da się go wziąć za dokumentalną fotografię (pas wezwania
+   * do działania). Wszędzie indziej znak zostaje.
+   */
+  znak?: boolean;
+  /** Strona kadru, przy której stoi znak AI. Patrz `ZnakAI`. */
+  znakStrona?: "lewa" | "prawa";
 }
 
 // Szerokości muszą odpowiadać WIDTHS w tools/optimize-hero.mjs.
@@ -49,11 +60,22 @@ function ZAPOWIEDZ(srcSet: string, sizes: string): Record<string, string> {
   return { imagesrcset: srcSet, imagesizes: sizes, fetchpriority: "high" };
 }
 
-export function HeroBg({ slug, alt, priority = false, loading = "lazy", sizes, className = "", style }: HeroBgProps) {
+export function HeroBg({
+  slug,
+  alt,
+  priority = false,
+  loading = "lazy",
+  sizes,
+  className = "",
+  style,
+  znak = true,
+  znakStrona = "lewa",
+}: HeroBgProps) {
   const srcSet = (ext: string) => WIDTHS.map((w) => `/images/hero/slide-${slug}-${w}.${ext} ${w}w`).join(", ");
 
   return (
-    <picture>
+    <>
+      <picture>
       {/* Zapowiedź obrazu dla przeglądarki. React 19 przenosi ten znacznik
           do nagłówka dokumentu, więc pobieranie rusza równolegle z arkuszem
           stylów, a nie dopiero po zbudowaniu drzewa strony.
@@ -85,6 +107,8 @@ export function HeroBg({ slug, alt, priority = false, loading = "lazy", sizes, c
         className={`absolute inset-0 h-full w-full object-cover object-center ${className}`}
         style={style}
       />
-    </picture>
+      </picture>
+      {znak ? <ZnakAI strona={znakStrona} /> : null}
+    </>
   );
 }

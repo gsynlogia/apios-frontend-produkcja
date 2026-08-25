@@ -22,7 +22,7 @@ export function OfferFeatures({ offer, locale }: SekcjaProps) {
       <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {offer.features.map((element) => (
           <li key={element.title.pl} className={cardClass({ className: "apios-rise p-7" })}>
-            <span className="flex size-11 items-center justify-center rounded-sm border border-line">
+            <span className="flex size-11 items-center justify-center rounded-full bg-tint">
               <Icon name={element.icon} size={20} className="text-accent" strokeWidth={1.75} />
             </span>
             <h3 className="mt-5 text-[17px]">{element.title[locale]}</h3>
@@ -38,17 +38,20 @@ export function OfferFeatures({ offer, locale }: SekcjaProps) {
 export function OfferSteps({ offer, locale }: SekcjaProps) {
   const id = "jak-to-dziala";
   return (
-    <Section surface="card" bordered ariaLabelledBy={id}>
+    <Section surface="card" rounded ariaLabelledBy={id}>
       <SectionHeading id={id} title={UI.howItWorks[locale]} />
 
-      <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Kroki jako miękkie kafle z numerem w kółku. Wcześniej stały tu same
+          kolumny tekstu odkreślone u góry linią — czytało się to jak tabela
+          harmonogramu, a to jest opowieść o tym, jak wygląda współpraca. */}
+      <ol className="mt-12 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {offer.steps.map((krok, index) => (
-          <li key={krok.title.pl} className="apios-rise border-t-2 border-line pt-6">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-accent">
+          <li key={krok.title.pl} className="apios-rise h-full rounded-lg bg-sunken p-6">
+            <span className="flex size-9 items-center justify-center rounded-full bg-tint font-mono text-[12px] font-medium text-accent-2">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-3 text-[16px]">{krok.title[locale]}</h3>
-            <p className="mt-3 text-[14px] text-ink-2">{krok.desc[locale]}</p>
+            <h3 className="mt-4 text-[16px]">{krok.title[locale]}</h3>
+            <p className="mt-2 text-[14px] text-ink-2">{krok.desc[locale]}</p>
           </li>
         ))}
       </ol>
@@ -98,7 +101,7 @@ export interface OfferOthersProps {
 export function OfferOthers({ others, locale }: OfferOthersProps) {
   const id = "pozostale";
   return (
-    <Section surface="card" bordered ariaLabelledBy={id}>
+    <Section surface="card" rounded ariaLabelledBy={id}>
       <SectionHeading id={id} title={UI.allServices[locale]} />
 
       <ul className="mt-14 grid gap-6 md:grid-cols-3">
@@ -109,7 +112,7 @@ export function OfferOthers({ others, locale }: OfferOthersProps) {
               prefetch={false}
               className="flex h-full items-start gap-4 rounded-lg border border-line bg-sunken p-6 transition-colors duration-200 ease-apios hover:border-ink"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-line bg-card">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint">
                 <Icon name={oferta.icon} size={20} className="text-accent" strokeWidth={1.75} />
               </span>
               <span>

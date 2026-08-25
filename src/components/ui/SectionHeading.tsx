@@ -20,7 +20,9 @@ export interface SectionHeadingProps {
 }
 
 /** Jedna skala nagłówka sekcji dla całego serwisu. */
-const TITLE_SIZE = "text-[clamp(30px,3.7vw,52px)]";
+// Skala złagodzona 2026-08-26: 52 px u góry sekcji krzyczało nad resztą
+// strony i wymuszało wielkie odstępy, żeby nagłówek miał gdzie oddychać.
+const TITLE_SIZE = "text-[clamp(28px,3.2vw,44px)]";
 const LEAD_SIZE = "text-[clamp(15.5px,1.2vw,18px)]";
 
 /**

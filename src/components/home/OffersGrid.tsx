@@ -1,9 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/content/types";
 import { UI } from "@/content/ui";
+import { dlugoscSkrotu, rozkladKafli, skroc } from "@/domain/layout";
 import type { OfferView } from "@/domain/offers";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { HeroBg } from "../HeroBg";
+import { Icon } from "../Icon";
 import { cardClass } from "../ui/Card";
 import { Section } from "../ui/Section";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -27,6 +30,8 @@ const HEADING_ID = "oferta-naglowek";
  * o tym, od czego zacząć. Wyróżnienie pierwszego ustawia kolejność czytania.
  */
 export function OffersGrid({ featured, rest, locale }: OffersGridProps) {
+  const szerokosci = rozkladKafli(rest.length);
+
   return (
     <Section ariaLabelledBy={HEADING_ID}>
       <SectionHeading
@@ -83,47 +88,110 @@ export function OffersGrid({ featured, rest, locale }: OffersGridProps) {
         </div>
       </div>
 
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((offer) => (
-          <li key={offer.slug} className="apios-rise">
-            <Link
-              href={offer.href}
-              prefetch={false}
-              className={cardClass({
-                interactive: true,
-                className: "group flex h-full flex-col overflow-hidden",
-              })}
-            >
-              <span className="relative block aspect-[16/10] overflow-hidden bg-tint">
-                <HeroBg
-                  slug={offer.slug}
-                  alt=""
-                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 40px)"
-                  className="transition-transform duration-500 ease-apios group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              </span>
-
-              <span className="flex flex-1 flex-col p-7">
-                <span className="font-mono text-[10.5px] tracking-[0.18em] text-ink-3">
-                  {offer.number}
-                </span>
-                <span className="mt-3 block font-display text-[19px] font-semibold text-ink">
-                  {offer.title}
-                </span>
-                <span className="mt-3 grow text-[14px] text-ink-2">{offer.shortDescription}</span>
-                <span className="mt-6 inline-flex items-center gap-2 text-[13.5px] font-medium text-accent">
-                  {UI.seeOffer[locale]}
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={14}
-                    className="transition-transform duration-200 ease-apios group-hover:translate-x-1"
-                  />
-                </span>
-              </span>
-            </Link>
+      {/* Mozaika zamiast siatki równych kwadratów. Szerokości rozdziela
+          `rozkladKafli`, które gwarantuje, że każdy rząd domyka się do pełnej
+          szerokości — także po dodaniu kolejnego obszaru oferty. Trzy różne
+          typy kafla (poziomy, ze zdjęciem u góry, sam tekst) i różne długości
+          skrótu sprawiają, że wysokości nie zrównują się co do piksela. */}
+      <ul className="mt-6 grid gap-5 lg:grid-cols-12">
+        {rest.map((offer, index) => (
+          <li
+            key={offer.slug}
+            className={cn("apios-rise", SZEROKOSC[szerokosci[index] ?? 4])}
+          >
+            <KafelOferty
+              offer={offer}
+              locale={locale}
+              szerokosc={szerokosci[index] ?? 4}
+              pozycja={index}
+            />
           </li>
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** Klasy siatki dla szerokości zwracanych przez `rozkladKafli`. */
+const SZEROKOSC: Record<number, string> = {
+  4: "lg:col-span-4",
+  6: "lg:col-span-6",
+  8: "lg:col-span-8",
+  12: "lg:col-span-12",
+};
+
+interface KafelProps {
+  offer: OfferView;
+  locale: Locale;
+  szerokosc: number;
+  pozycja: number;
+}
+
+/**
+ * Kafel obszaru oferty w jednym z trzech układów, zależnie od szerokości:
+ * szeroki kładzie zdjęcie obok tekstu, średni nad tekstem, wąski rezygnuje
+ * ze zdjęcia na rzecz ikony.
+ *
+ * Powód: gdyby każdy kafel wyglądał tak samo, sam podział na różne szerokości
+ * dałby tylko rząd prostokątów o różnej długości — nadal jeden rytm.
+ */
+function KafelOferty({ offer, locale, szerokosc, pozycja }: KafelProps) {
+  const skrot = skroc(offer.shortDescription, dlugoscSkrotu(szerokosc, pozycja));
+  const poziomy = szerokosc >= 8;
+  const zeZdjeciem = szerokosc >= 6;
+
+  return (
+    <Link
+      href={offer.href}
+      prefetch={false}
+      className={cardClass({
+        interactive: true,
+        className: cn(
+          "group flex h-full overflow-hidden",
+          poziomy ? "flex-col sm:flex-row" : "flex-col",
+        ),
+      })}
+    >
+      {zeZdjeciem ? (
+        <span
+          className={cn(
+            "relative block overflow-hidden bg-tint",
+            poziomy ? "aspect-[16/9] sm:aspect-auto sm:w-[42%] sm:shrink-0" : "aspect-[16/9]",
+          )}
+        >
+          <HeroBg
+            slug={offer.slug}
+            alt=""
+            sizes={poziomy ? "(min-width: 1024px) 440px, 100vw" : "(min-width: 1024px) 620px, 100vw"}
+            className="transition-transform duration-500 ease-apios group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </span>
+      ) : null}
+
+      <span className="flex flex-1 flex-col p-6 sm:p-7">
+        {zeZdjeciem ? (
+          <span className="font-mono text-[10.5px] tracking-[0.18em] text-ink-3">
+            {offer.number}
+          </span>
+        ) : (
+          <span className="flex size-11 items-center justify-center rounded-full bg-tint">
+            <Icon name={offer.icon} size={20} className="text-accent" strokeWidth={1.75} />
+          </span>
+        )}
+
+        <span className="mt-4 block font-display text-[clamp(17px,1.5vw,21px)] font-semibold text-ink">
+          {offer.title}
+        </span>
+        <span className="mt-2 grow text-[14px] text-ink-2">{skrot}</span>
+        <span className="mt-5 inline-flex items-center gap-2 text-[13.5px] font-medium text-accent">
+          {UI.seeOffer[locale]}
+          <ArrowRight
+            aria-hidden="true"
+            size={14}
+            className="transition-transform duration-200 ease-apios group-hover:translate-x-1"
+          />
+        </span>
+      </span>
+    </Link>
   );
 }

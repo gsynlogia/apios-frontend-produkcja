@@ -94,7 +94,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
         </div>
       </Section>
 
-      <Section surface="card" bordered ariaLabelledBy="efekty">
+      <Section surface="card" rounded ariaLabelledBy="efekty">
         <div className="mx-auto max-w-4xl">
           <SectionHeading id="efekty" title={t("caseResults")} />
 

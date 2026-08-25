@@ -78,7 +78,7 @@ export default async function OfferDetailPage({
       {/* Formularz z tematem ustalonym z góry — na podstronie usługi wiadomo,
           czego dotyczy pytanie, więc nie każemy nikomu tego wpisywać. */}
       <Section id="zapytanie" ariaLabelledBy="zapytanie-naglowek" className="scroll-mt-24">
-        <div className="mx-auto max-w-[760px]">
+        <div className="mx-auto min-w-0 max-w-[820px] rounded-xl border border-line bg-card p-6 shadow-card sm:p-10 lg:p-12">
           <SectionHeading
             id="zapytanie-naglowek"
             title={UI.formHeading[locale]}

@@ -10,7 +10,7 @@ import { Eyebrow } from "./ui/Eyebrow";
 const KAFELEK_KONTAKTU =
   "flex items-center gap-3 text-[15px] text-ink transition-colors duration-200 ease-apios hover:text-accent";
 const IKONA_KONTAKTU =
-  "flex size-10 shrink-0 items-center justify-center rounded-sm border border-line bg-card shadow-card";
+  "flex size-11 shrink-0 items-center justify-center rounded-full bg-tint";
 
 function DaneKontaktowe({ locale }: { locale: Locale }) {
   const t = ui(locale);
@@ -19,13 +19,7 @@ function DaneKontaktowe({ locale }: { locale: Locale }) {
     <div>
       <Eyebrow>{t("contact")}</Eyebrow>
 
-      <h1 className="mt-5 text-[clamp(30px,3.6vw,48px)]">{t("contactTitle")}</h1>
-
-      <p className="mt-5 max-w-[52ch] text-[clamp(15.5px,1.2vw,18px)] text-ink-2">
-        {t("contactLead")}
-      </p>
-
-      <ul className="mt-9 space-y-3">
+      <ul className="mt-6 space-y-3">
         <li>
           <a href={`mailto:${SITE.email}`} className={KAFELEK_KONTAKTU}>
             <span className={IKONA_KONTAKTU}>
@@ -72,22 +66,26 @@ export interface ContactProps {
  */
 export function Contact({ locale }: ContactProps) {
   return (
-    <>
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-        <DaneKontaktowe locale={locale} />
-        <MapaSiedziby locale={locale} />
-      </div>
-
-      <div className="mt-16 rounded-xl border border-line bg-card p-6 shadow-card sm:p-10 lg:mt-20">
-        <div className="mx-auto max-w-[760px]">
-          <h2 className="text-[clamp(22px,2.4vw,30px)]">{UI.formHeading[locale]}</h2>
-          <p className="mt-3 max-w-[54ch] text-[15px] text-ink-2">{UI.formLead[locale]}</p>
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      {/* Formularz po lewej, bo to on jest tu do zrobienia. Dane i mapa idą
+          w węższej kolumnie obok, jedno pod drugim — wcześniej dane stały
+          samotnie naprzeciw mapy i po lewej zostawało pół ekranu pustki,
+          a formularz czekał dopiero pod tym wszystkim. */}
+      <div className="min-w-0 lg:col-span-7">
+        <div className="rounded-xl border border-line bg-card p-6 shadow-card sm:p-8 lg:p-10">
+          <h2 className="text-[clamp(21px,2.2vw,28px)]">{UI.formHeading[locale]}</h2>
+          <p className="mt-3 max-w-[52ch] text-[15px] text-ink-2">{UI.formLead[locale]}</p>
 
           <div className="mt-8">
             <ContactForm locale={locale} />
           </div>
         </div>
       </div>
-    </>
+
+      <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
+        <DaneKontaktowe locale={locale} />
+        <MapaSiedziby locale={locale} />
+      </div>
+    </div>
   );
 }

@@ -68,9 +68,9 @@
   /* Cienie. Miękkie i płytkie — mają unosić kartę o milimetr, nie rzucać
      ją na tło. Dwie warstwy: wąska tuż pod krawędzią (rysuje kształt)
      i szeroka rozmyta (daje głębię). Kreska pozostaje, cień jej nie zastępuje. */
-  --apios-shadow-sm: 0 1px 2px rgb(16 19 25 / 0.04), 0 2px 8px rgb(16 19 25 / 0.04);
-  --apios-shadow-md: 0 2px 4px rgb(16 19 25 / 0.05), 0 8px 24px rgb(16 19 25 / 0.07);
-  --apios-shadow-lg: 0 4px 8px rgb(16 19 25 / 0.06), 0 16px 48px rgb(16 19 25 / 0.10);
+  --apios-shadow-sm: 0 1px 2px rgb(60 48 34 / 0.05), 0 3px 10px rgb(60 48 34 / 0.05);
+  --apios-shadow-md: 0 2px 5px rgb(60 48 34 / 0.06), 0 10px 28px rgb(60 48 34 / 0.08);
+  --apios-shadow-lg: 0 5px 12px rgb(60 48 34 / 0.07), 0 20px 56px rgb(60 48 34 / 0.11);
 
   /* Tekst. Trzy poziomy — więcej odcieni szarości = rozmyta hierarchia.
      Wszystkie zweryfikowane na tle strony wg WCAG AA (min 4.5:1):
@@ -99,15 +99,19 @@
   /* Stany komunikatów — używane wyłącznie przez Toast i walidację formularza. */
   --apios-danger: #b83a1f;
 
-  /* Promienie. Skala celowo krótka. */
-  --apios-radius-xs: 5px;
-  --apios-radius-sm: 6px;
-  --apios-radius-md: 8px;
-  --apios-radius-lg: 14px;
-  --apios-radius-xl: 16px;
+  /* Promienie. Skala krótka, ale wyraźnie miękka: ostre naroża czytały się
+     jak tabela w arkuszu, a serwis ma być przyjazny, nie urzędowy.
+     Zmiana z 2026-08-26 (5/6/8/14/16 → 6/8/10/18/24). */
+  --apios-radius-xs: 6px;
+  --apios-radius-sm: 8px;
+  --apios-radius-md: 10px;
+  --apios-radius-lg: 18px;
+  --apios-radius-xl: 24px;
 
   /* Rytm pionowy sekcji i szerokość treści — jedna wartość dla całego serwisu. */
-  --apios-section-y: clamp(70px, 8vw, 120px);
+  /* Rytm skrócony 2026-08-26: przy 120 px między sekcjami strona rozjeżdżała
+     się na tyle, że każdy blok czytało się osobno, bez związku z poprzednim. */
+  --apios-section-y: clamp(60px, 6.5vw, 100px);
   --apios-gutter: clamp(20px, 4vw, 48px);
   --apios-content: 1280px;
 
@@ -240,6 +244,22 @@
    tle sekcji nie miał się od czego odciąć — cała góra strony czytała się jak
    jedna płaska plama. Gradient daje mu tło, na którym cień ma sens.
    Wartości pochodzą wyłącznie z tokenów. */
+/* Znak AI na zdjęciu: bez tła, więc czytelność musi dać cień. Dwie warstwy —
+   wąska rysuje krawędź liter na jasnym kadrze, szeroka przygasza tło pod nimi.
+   Bez tego biały znak ginie na jasnym zdjęciu, a z prostokątnym tłem wyglądał
+   jak naklejka doklejona do fotografii. */
+.apios-znak-ai {
+  filter: drop-shadow(0 1px 1px rgb(16 19 25 / 0.55)) drop-shadow(0 0 6px rgb(16 19 25 / 0.4));
+}
+
+.apios-scroll-x {
+  scrollbar-width: none;
+}
+
+.apios-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
 .apios-hero-surface {
   background-image: linear-gradient(
     170deg,

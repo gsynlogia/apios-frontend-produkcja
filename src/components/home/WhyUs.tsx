@@ -20,7 +20,7 @@ const HEADING_ID = "dlaczego-naglowek";
  */
 export function WhyUs({ items, locale }: WhyUsProps) {
   return (
-    <Section surface="card" bordered ariaLabelledBy={HEADING_ID}>
+    <Section surface="card" rounded ariaLabelledBy={HEADING_ID}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         {/* Zdjęcie stoi pod nagłówkiem, a nie obok listy: lewa kolumna była
             pusta na całą wysokość sekcji, przez co strona wyglądała jak
@@ -37,15 +37,21 @@ export function WhyUs({ items, locale }: WhyUsProps) {
           </div>
         </div>
 
-        <ol className="border-t border-line">
+        {/* Punkty jako miękkie kafle z numerem w kółku. Wcześniej stały tu
+            wiersze rozdzielone kreskami — czytało się to jak wyciąg z tabeli,
+            a mają być cztery powody, dla których warto z nami pracować. */}
+        <ol className="space-y-4">
           {items.map((item, index) => (
-            <li key={item.title.pl} className="apios-rise grid gap-4 border-b border-line py-8 sm:grid-cols-[auto_1fr] sm:gap-8">
-              <span className="font-mono text-[11px] tracking-[0.18em] text-accent">
+            <li
+              key={item.title.pl}
+              className="apios-rise grid gap-4 rounded-lg bg-sunken p-6 sm:grid-cols-[auto_1fr] sm:gap-6 sm:p-7"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint font-mono text-[12px] font-medium text-accent-2">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
                 <h3 className="text-[19px]">{item.title[locale]}</h3>
-                <p className="mt-3 max-w-[58ch] text-[14.5px] text-ink-2">{item.desc[locale]}</p>
+                <p className="mt-2 max-w-[58ch] text-[14.5px] text-ink-2">{item.desc[locale]}</p>
               </div>
             </li>
           ))}
