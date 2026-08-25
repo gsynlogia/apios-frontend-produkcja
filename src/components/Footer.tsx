@@ -1,7 +1,14 @@
 import { Facebook, Linkedin } from "lucide-react";
 import Image from "next/image";
 import { OFFERS } from "@/content/offers";
-import { FOOTER_LEGAL, FOOTER_RESOURCES, MAIN_NAV, SITE } from "@/content/site";
+import {
+  FOOTER_LEGAL,
+  FOOTER_RESOURCES,
+  MAIN_NAV,
+  SITE,
+  adresJednolinijkowy,
+  firmaZNip,
+} from "@/content/site";
 import type { Locale } from "@/content/types";
 import { UI } from "@/content/ui";
 import { Link } from "@/i18n/navigation";
@@ -76,14 +83,16 @@ export function Footer({ locale }: FooterProps) {
             <p className="mt-5 max-w-[36ch] text-[14px] text-ink-2">{SITE.tagline[locale]}</p>
 
             <address className="mt-6 space-y-1.5 not-italic">
-              <a href={`tel:${SITE.phoneHref}`} className={`block font-mono text-[13px] ${COLUMN_LINK}`}>
-                {SITE.phone}
-              </a>
+              {SITE.phone !== null && SITE.phoneHref !== null ? (
+                <a href={`tel:${SITE.phoneHref}`} className={`block font-mono text-[13px] ${COLUMN_LINK}`}>
+                  {SITE.phone}
+                </a>
+              ) : null}
               <a href={`mailto:${SITE.email}`} className={`block font-mono text-[13px] ${COLUMN_LINK}`}>
                 {SITE.email}
               </a>
               <p className="font-mono text-[13px] text-ink-3">
-                {SITE.address.street}, {SITE.address.zip} {SITE.address.city}
+                {adresJednolinijkowy()}
               </p>
             </address>
           </div>
@@ -122,7 +131,7 @@ export function Footer({ locale }: FooterProps) {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
           <p className="font-mono text-[12px] text-ink-3">
-            © {year} {SITE.name} · {SITE.nip}
+            © {year} {firmaZNip()}
           </p>
 
           <div className="flex flex-wrap items-center gap-5">
@@ -131,24 +140,31 @@ export function Footer({ locale }: FooterProps) {
                 {item.label[locale]}
               </Link>
             ))}
-            <a
-              href={SITE.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-ink-3 transition-colors duration-200 ease-apios hover:text-accent"
-            >
-              <Linkedin aria-hidden="true" size={17} />
-            </a>
-            <a
-              href={SITE.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="text-ink-3 transition-colors duration-200 ease-apios hover:text-accent"
-            >
-              <Facebook aria-hidden="true" size={17} />
-            </a>
+            {/* Ikony profili pokazujemy dopiero, gdy prowadzą pod konkretny adres.
+                Wcześniej wskazywały strony główne LinkedIna i Facebooka — czyli
+                donikąd. */}
+            {SITE.social.linkedin !== null ? (
+              <a
+                href={SITE.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-ink-3 transition-colors duration-200 ease-apios hover:text-accent"
+              >
+                <Linkedin aria-hidden="true" size={17} />
+              </a>
+            ) : null}
+            {SITE.social.facebook !== null ? (
+              <a
+                href={SITE.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="text-ink-3 transition-colors duration-200 ease-apios hover:text-accent"
+              >
+                <Facebook aria-hidden="true" size={17} />
+              </a>
+            ) : null}
           </div>
         </div>
       </Container>

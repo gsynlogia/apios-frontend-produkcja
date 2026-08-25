@@ -94,3 +94,34 @@ test.describe("Zgoda na ciasteczka", () => {
     await expect(page.getByRole("switch")).toHaveCount(3);
   });
 });
+
+/**
+ * Dane kontaktowe firmy. Do 2026-08-25 na stronie stały wartości zastępcze
+ * (Warszawa, ul. Przykładowa, numer 600 000 000, NIP 000-000-00-00) — czyli
+ * nieprawdziwe dane rejestrowe w regulaminie i polityce prywatności.
+ */
+test.describe("Dane kontaktowe", () => {
+  test("strona kontaktu pokazuje prawdziwy adres i skrzynkę", async ({ page }) => {
+    await page.goto("/kontakt");
+
+    await expect(page.getByRole("link", { name: "bok@apios.pl" }).first()).toBeVisible();
+    await expect(page.getByText(/ul\. Kartuska 422A, 80-125 Gdańsk/).first()).toBeVisible();
+  });
+
+  test("numer telefonu nie pojawia się nigdzie na stronie", async ({ page }) => {
+    // Numeru jeszcze nie znamy. Dopóki `SITE.phone` jest puste, żaden odnośnik
+    // `tel:` nie ma prawa się pokazać — lepiej brak numeru niż zmyślony.
+    for (const adres of ["/", "/kontakt", "/o-nas"]) {
+      await page.goto(adres);
+      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    }
+  });
+
+  test("dokumenty prawne podają pełną nazwę firmy bez pustego numeru NIP", async ({ page }) => {
+    await page.goto("/polityka-prywatnosci");
+    await expect(page.getByText(/APIOS sp\. z o\.o\./).first()).toBeVisible();
+    // Pusty nawias albo zastępczy numer oznaczałby, że dane rejestrowe wyciekły
+    // do dokumentu w niepełnej postaci.
+    await expect(page.getByText(/\(\s*\)|000-000-00-00/)).toHaveCount(0);
+  });
+});

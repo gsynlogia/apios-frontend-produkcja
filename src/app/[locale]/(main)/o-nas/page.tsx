@@ -8,7 +8,7 @@ import { cardClass } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { OFFERS } from "@/content/offers";
-import { SITE } from "@/content/site";
+import { firmaZNip } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { UI } from "@/content/ui";
 
@@ -139,7 +139,7 @@ export default async function AboutPage({
         </ul>
 
         <p className="mt-10 font-mono text-[12px] text-ink-3">
-          {SITE.name} — {SITE.nip}
+          {firmaZNip()}
         </p>
       </Section>
 

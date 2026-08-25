@@ -1,33 +1,64 @@
 import type { Localized } from "./types";
 
 /**
- * Dane firmy APIOS + kontakt + linki. Single source of truth dla Header/Footer/Kontakt.
- * Telefon/e-mail/adres — placeholdery do podmiany na realne dane firmy.
+ * Dane firmy APIOS — jedyne źródło prawdy dla nagłówka, stopki, strony kontaktu
+ * i dokumentów prawnych.
+ *
+ * 🔴 Pola ustawione na `null` są ŚWIADOMIE WYŁĄCZONE, nie zapomniane.
+ * Nie znamy numeru telefonu, numeru NIP ani adresów profili społecznościowych,
+ * a wpisanie tam czegokolwiek „na razie" oznaczałoby nieprawdziwe dane na stronie
+ * firmy — w polityce prywatności i regulaminie także dane rejestrowe.
+ * Komponenty pomijają każde pole, które jest `null`, więc samo uzupełnienie
+ * wartości tutaj przywraca element na stronę.
+ * (Rozkaz Szymona 2026-08-25: dane kontaktowe prawdziwe, telefon ukryć.)
  */
 export const SITE = {
+  /** Marka — logo, tytuły, nazwa w interfejsie. */
   name: "APIOS",
+  /** Pełna nazwa rejestrowa — dokumenty prawne i stopka. */
+  legalName: "APIOS sp. z o.o.",
   domain: "apios.pl",
   url: "https://apios.pl",
-  email: "kontakt@apios.pl",
-  phone: "+48 600 000 000",
-  phoneHref: "+48600000000",
+  email: "bok@apios.pl",
+  /** Brak numeru — patrz uwaga wyżej. */
+  phone: null as string | null,
+  phoneHref: null as string | null,
   address: {
-    street: "ul. Przykładowa 1",
-    zip: "00-001",
-    city: "Warszawa",
+    street: "ul. Kartuska 422A",
+    zip: "80-125",
+    city: "Gdańsk",
     country: { pl: "Polska", en: "Poland" } as Localized,
   },
-  nip: "NIP 000-000-00-00",
+  /** Brak numeru NIP — w dokumentach prawnych zostaje sama nazwa firmy. */
+  nip: null as string | null,
+  /** Brak profili — ikony w stopce nie renderują się, dopóki to `null`. */
   social: {
-    linkedin: "https://www.linkedin.com/",
-    facebook: "https://www.facebook.com/",
-    x: "https://x.com/",
+    linkedin: null as string | null,
+    facebook: null as string | null,
+    x: null as string | null,
   },
   tagline: {
     pl: "Widoczność, oprogramowanie i automatyzacja AI dla Twojej firmy.",
     en: "Visibility, software and AI automation for your business.",
   } as Localized,
 };
+
+/**
+ * Nazwa rejestrowa z numerem NIP — albo sama nazwa, gdy numeru nie znamy.
+ *
+ * Powód obecności: ten sam zapis pojawia się w polityce prywatności, regulaminie
+ * i stopce. Bez wspólnej funkcji każde z tych miejsc musiałoby osobno pamiętać
+ * o przypadku braku numeru — a to dokładnie ten drobiazg, który zostaje
+ * przeoczony i ląduje na stronie jako puste nawiasy.
+ */
+export function firmaZNip(): string {
+  return SITE.nip === null ? SITE.legalName : `${SITE.legalName}, ${SITE.nip}`;
+}
+
+/** Adres siedziby w jednej linii. */
+export function adresJednolinijkowy(): string {
+  return `${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}`;
+}
 
 /** Główne pozycje nawigacji (poza mega-menu oferty). */
 export interface NavLink {

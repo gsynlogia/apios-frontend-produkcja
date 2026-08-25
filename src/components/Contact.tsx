@@ -3,7 +3,7 @@
 import { Send, Mail, Phone, MapPin } from "lucide-react";
 import { useCallback, useState } from "react";
 import { OFFERS } from "@/content/offers";
-import { SITE } from "@/content/site";
+import { SITE, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { useToast } from "@/contexts/ToastContext";
@@ -173,19 +173,21 @@ function DaneKontaktowe({ locale }: { locale: Locale }) {
             {SITE.email}
           </a>
         </li>
-        <li>
-          <a href={`tel:${SITE.phoneHref}`} className={KAFELEK_KONTAKTU}>
-            <span className={IKONA_KONTAKTU}>
-              <Phone aria-hidden="true" size={17} className="text-accent" />
-            </span>
-            {SITE.phone}
-          </a>
-        </li>
+        {SITE.phone !== null && SITE.phoneHref !== null ? (
+          <li>
+            <a href={`tel:${SITE.phoneHref}`} className={KAFELEK_KONTAKTU}>
+              <span className={IKONA_KONTAKTU}>
+                <Phone aria-hidden="true" size={17} className="text-accent" />
+              </span>
+              {SITE.phone}
+            </a>
+          </li>
+        ) : null}
         <li className="flex items-center gap-3 text-[15px] text-ink-2">
           <span className={IKONA_KONTAKTU}>
             <MapPin aria-hidden="true" size={17} className="text-accent" />
           </span>
-          {SITE.address.street}, {SITE.address.zip} {SITE.address.city}
+          {adresJednolinijkowy()}
         </li>
       </ul>
     </div>

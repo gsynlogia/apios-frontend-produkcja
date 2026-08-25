@@ -58,12 +58,17 @@ export function Header({ locale }: HeaderProps) {
         </nav>
 
         <div className="ml-auto flex items-center gap-3.5 lg:ml-0 lg:border-l lg:border-line lg:pl-[clamp(8px,2vw,22px)]">
-          <a
-            href={`tel:${SITE.phoneHref}`}
-            className="hidden whitespace-nowrap font-mono text-[12.5px] text-ink-2 transition-colors duration-200 ease-apios hover:text-accent xl:inline"
-          >
-            {SITE.phone}
-          </a>
+          {/* Numer pojawia się dopiero wtedy, gdy jest wpisany w `content/site.ts`.
+              Dopóki go nie znamy, nagłówek go nie pokazuje — zamiast numeru
+              zastępczego, który ktoś mógłby wybrać. */}
+          {SITE.phone !== null && SITE.phoneHref !== null ? (
+            <a
+              href={`tel:${SITE.phoneHref}`}
+              className="hidden whitespace-nowrap font-mono text-[12.5px] text-ink-2 transition-colors duration-200 ease-apios hover:text-accent xl:inline"
+            >
+              {SITE.phone}
+            </a>
+          ) : null}
           <LocaleSwitcher currentLocale={locale} />
           <Link
             href={QUOTE_HREF}

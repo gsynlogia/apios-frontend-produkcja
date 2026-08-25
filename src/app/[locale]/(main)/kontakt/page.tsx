@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Providers } from "@/app/Providers";
 import { Contact } from "@/components/Contact";
-import { SITE } from "@/content/site";
+import { firmaZNip, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -29,7 +29,7 @@ export default async function KontaktPage({ params }: { params: Promise<{ locale
         <Providers>
           <Contact locale={locale} />
         </Providers>
-        <p className="text-xs text-ink-3 mt-10">{SITE.name} · {SITE.address.street}, {SITE.address.zip} {SITE.address.city} · {SITE.nip}</p>
+        <p className="text-xs text-ink-3 mt-10">{firmaZNip()} · {adresJednolinijkowy()}</p>
       </div>
     </section>
   );

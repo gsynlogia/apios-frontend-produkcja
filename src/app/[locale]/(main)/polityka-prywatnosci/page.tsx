@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
-import { SITE } from "@/content/site";
+import { SITE, firmaZNip, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -22,7 +22,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
   const sections = pl
     ? [
-        ["1. Administrator danych", `Administratorem danych osobowych jest ${SITE.name} (${SITE.nip}), ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}. Kontakt: ${SITE.email}.`],
+        ["1. Administrator danych", `Administratorem danych osobowych jest ${firmaZNip()}, ${adresJednolinijkowy()}. Kontakt: ${SITE.email}.`],
         ["2. Zakres i cel przetwarzania", "Przetwarzamy dane podane w formularzu kontaktowym (imię i nazwisko, e-mail, telefon, treść wiadomości) wyłącznie w celu odpowiedzi na zapytanie i przedstawienia oferty. Podanie danych jest dobrowolne, ale niezbędne do kontaktu."],
         ["3. Podstawa prawna", "Dane przetwarzamy na podstawie art. 6 ust. 1 lit. b oraz f RODO (podjęcie działań na żądanie osoby oraz prawnie uzasadniony interes administratora)."],
         ["4. Okres przechowywania", "Dane przechowujemy przez czas niezbędny do obsługi zapytania oraz przez okres wynikający z przepisów (np. przedawnienie roszczeń)."],
@@ -31,7 +31,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         ["7. Zmiany", "Polityka może być aktualizowana. Aktualna wersja jest zawsze dostępna na tej stronie."],
       ]
     : [
-        ["1. Data controller", `The data controller is ${SITE.name} (${SITE.nip}), ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}. Contact: ${SITE.email}.`],
+        ["1. Data controller", `The data controller is ${firmaZNip()}, ${adresJednolinijkowy()}. Contact: ${SITE.email}.`],
         ["2. Scope and purpose", "We process data provided in the contact form (name, email, phone, message) solely to respond to your inquiry and prepare an offer. Providing data is voluntary but necessary for contact."],
         ["3. Legal basis", "We process data under Art. 6(1)(b) and (f) GDPR (steps taken at the request of the data subject and the controller's legitimate interest)."],
         ["4. Retention", "We keep data for as long as necessary to handle the inquiry and for periods required by law (e.g. limitation of claims)."],
