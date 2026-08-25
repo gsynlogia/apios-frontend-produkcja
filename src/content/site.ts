@@ -28,6 +28,9 @@ export const SITE = {
     zip: "80-125",
     city: "Gdańsk",
     country: { pl: "Polska", en: "Poland" } as Localized,
+    /** Współrzędne siedziby — pinezka na mapie w zakładce kontaktu.
+        Ustalone z OpenStreetMap (Nominatim) dla adresu powyżej. */
+    coords: { lat: 54.3455873, lon: 18.5325442 },
   },
   /** Brak numeru NIP — w dokumentach prawnych zostaje sama nazwa firmy. */
   nip: null as string | null,
@@ -70,8 +73,27 @@ export interface NavLink {
 }
 
 export const MAIN_NAV: NavLink[] = [
-  { href: "/oferta", label: { pl: "Oferta", en: "Services" }, icon: "LayoutGrid", highlight: false },
-  { href: "/realizacje", label: { pl: "Realizacje", en: "Case studies" }, icon: "Award" },
+  {
+    href: "/oferta/strony-internetowe",
+    label: { pl: "Rozwiązania webowe", en: "Web solutions" },
+    icon: "MonitorSmartphone",
+  },
+  {
+    href: "/oferta/agenci-ai-n8n",
+    label: { pl: "Agenci AI", en: "AI agents" },
+    icon: "Bot",
+  },
+  {
+    href: "/oferta/cyberbezpieczenstwo",
+    label: { pl: "Cyberochrona", en: "Cyber protection" },
+    icon: "ShieldCheck",
+  },
+  {
+    href: "/oferta/e-konsultacja",
+    label: { pl: "e-Konsultacja", en: "e-Consultation" },
+    icon: "CalendarClock",
+    highlight: true,
+  },
   { href: "/blog", label: { pl: "Blog", en: "Blog" }, icon: "BookOpen" },
   { href: "/o-nas", label: { pl: "O nas", en: "About" }, icon: "Building2" },
   { href: "/kontakt", label: { pl: "Kontakt", en: "Contact" }, icon: "Mail" },
@@ -83,6 +105,7 @@ export const MAIN_NAV: NavLink[] = [
  * potrzebę użytkownika, a nie nazwę produktu.
  */
 export const FOOTER_RESOURCES: { href: string; label: Localized }[] = [
+  { href: "/oferta", label: { pl: "Cała oferta", en: "All services" } },
   { href: "/kontakt", label: { pl: "Audyt widoczności", en: "Visibility audit" } },
   {
     href: "/oferta/narzedzia-marketingowe",

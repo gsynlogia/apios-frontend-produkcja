@@ -22,8 +22,8 @@ export const offerStronyInternetowe: Offer = {
     en: "A website is not a decorative business card — it is a tool meant to generate inquiries and sales. We build it the way we build our own products: on fast, clean code, with Core Web Vitals, accessibility and SEO in mind from the first commit. You get a design matched to your brand, content ready for search engines and performance that genuinely affects rankings and conversion. From a simple landing page, through a company site and store, to a custom web app — with care and ongoing development after launch.",
   },
   metaTitle: {
-    pl: "Strony internetowe i aplikacje webowe — szybkie, SEO-ready | APIOS",
-    en: "Websites & web apps — fast, SEO-ready, built to convert | APIOS",
+    pl: "Strony internetowe i aplikacje webowe — szybkie, SEO-ready",
+    en: "Websites & web apps — fast, SEO-ready, built to convert",
   },
   metaDesc: {
     pl: "Projektowanie i tworzenie stron firmowych, landing page, sklepów i aplikacji webowych. Next.js/React, Lighthouse 100/100, pełne RWD, SEO i wydajność wbudowane od startu. Sprawdź pakiety APIOS.",

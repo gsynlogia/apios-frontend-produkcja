@@ -52,17 +52,6 @@ export const UI = {
     pl: "Napisz, z czym mierzy się Twoja firma. Odpowiadamy w ciągu jednego dnia roboczego.",
     en: "Tell us what your business is facing. We reply within one business day.",
   },
-  formName: { pl: "Imię i nazwisko", en: "Full name" },
-  formEmail: { pl: "E-mail", en: "Email" },
-  formPhone: { pl: "Telefon (opcjonalnie)", en: "Phone (optional)" },
-  formTopic: { pl: "Obszar", en: "Topic" },
-  formMessage: { pl: "Wiadomość", en: "Message" },
-  formSend: { pl: "Wyślij zapytanie", en: "Send inquiry" },
-  formSending: { pl: "Wysyłanie…", en: "Sending…" },
-  formOk: { pl: "Dziękujemy! Twoja wiadomość została wysłana — odezwiemy się wkrótce.", en: "Thank you! Your message has been sent — we'll be in touch soon." },
-  formErr: { pl: "Uzupełnij wymagane pola: imię, e-mail i wiadomość.", en: "Please fill in the required fields: name, email and message." },
-  formErrEmail: { pl: "Podaj poprawny adres e-mail.", en: "Please enter a valid email address." },
-  topicGeneral: { pl: "Pytanie ogólne", en: "General question" },
 
   // nawigacja dodatkowa
   navRealizacje: { pl: "Realizacje", en: "Case studies" },
@@ -190,16 +179,10 @@ export const UI = {
     en: "They let the site remember your choices, such as language or region.",
   },
 
-  // Formularz kontaktu — wysyłka pocztą klienta.
-  formOpenMail: {
-    pl: "Wiadomość otwarła się w Twoim programie pocztowym — pozostało ją wysłać.",
-    en: "The message opened in your email client — all that is left is to send it.",
-  },
-  formMailSubject: { pl: "Zapytanie ze strony APIOS", en: "Enquiry from the APIOS website" },
-  formNoteBefore: {
-    pl: "Po kliknięciu przycisku wiadomość otworzy się w Twoim programie pocztowym. Wolisz inaczej? Napisz na",
-    en: "Clicking the button opens the message in your email client. Prefer another way? Write to",
-  },
+  // Mapa siedziby w zakładce kontaktu.
+  mapHeading: { pl: "Gdzie nas znajdziesz", en: "Where to find us" },
+  mapAria: { pl: "Mapa z lokalizacją biura APIOS", en: "Map showing the APIOS office location" },
+  mapOpen: { pl: "Otwórz w OpenStreetMap", en: "Open in OpenStreetMap" },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof UI;

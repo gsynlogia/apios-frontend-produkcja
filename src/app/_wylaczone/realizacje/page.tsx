@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "Realizacje — case studies | APIOS" : "Case studies | APIOS",
+    title: pl ? "Realizacje — case studies | APIOS" : "Case studies",
     description: pl
       ? "Przykładowe wdrożenia APIOS: SEO, strony, automatyzacje AI, cyberbezpieczeństwo — z mierzalnymi efektami."
       : "Sample APIOS projects: SEO, websites, AI automation, cybersecurity — with measurable results.",

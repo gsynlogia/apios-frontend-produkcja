@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const pl = locale === "pl";
   return {
-    title: pl ? "Blog — baza wiedzy | APIOS" : "Blog — knowledge base | APIOS",
+    title: pl ? "Blog — baza wiedzy" : "Blog — knowledge base",
     description: pl
       ? "Praktyczna wiedza o SEO, stronach internetowych, automatyzacji AI i cyberbezpieczeństwie."
       : "Practical knowledge on SEO, websites, AI automation and cybersecurity.",

@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         ]}
         image="results"
         imageAlt={UI.showcaseAlt[locale]}
-        action={{ href: "/realizacje", label: UI.realizacjeTitle[locale] }}
+        action={{ href: "/oferta", label: UI.allServices[locale] }}
       />
       <WhyUs items={WHY_US} locale={locale} />
       <ProcessSteps steps={PROCESS} locale={locale} />

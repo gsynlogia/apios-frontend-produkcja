@@ -80,6 +80,8 @@ const ZDJECIA = {
     "close-up of a laptop on a light desk showing a padlock security shield icon on screen, keys and notebook beside it, clean bright office, soft daylight",
   "narzedzia-marketingowe":
     "smartphone and tablet on a light desk showing simple social media analytics tiles, notebook and pen beside them, bright natural daylight",
+  "e-konsultacja":
+    "laptop on a light oak desk showing a video call window with a calendar beside it, notebook, pen and a cup of coffee, bright daylight from a tall window, empty chair",
 };
 
 class FalClient {

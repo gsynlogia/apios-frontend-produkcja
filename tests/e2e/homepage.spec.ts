@@ -83,7 +83,7 @@ test.describe("Strona główna", () => {
     expect(po).toBe(przed);
   });
 
-  test("pokazuje odnośniki do wszystkich siedmiu obszarów oferty", async ({ page }) => {
+  test("pokazuje odnośniki do wszystkich obszarów oferty", async ({ page }) => {
     await page.goto("/");
 
     const odnosniki = page.locator('a[href*="/oferta/"]');
@@ -91,10 +91,10 @@ test.describe("Strona główna", () => {
       [...new Set(elementy.map((element) => (element as HTMLAnchorElement).pathname))],
     );
 
-    expect(adresy.filter((adres) => adres.startsWith("/oferta/"))).toHaveLength(7);
+    expect(adresy.filter((adres) => adres.startsWith("/oferta/"))).toHaveLength(8);
   });
 
-  test("prowadzi do strony oferty", async ({ page }) => {
+  test("menu prowadzi wprost do obszaru oferty", async ({ page }) => {
     await page.goto("/");
 
     // Na wąskim ekranie nawigacja siedzi pod przyciskiem menu — test ma
@@ -104,9 +104,9 @@ test.describe("Strona główna", () => {
       await przyciskMenu.click();
     }
 
-    await page.getByRole("link", { name: "Oferta", exact: true }).first().click();
+    await page.getByRole("link", { name: "Cyberochrona", exact: true }).first().click();
 
-    await expect(page).toHaveURL(/\/oferta$/);
+    await expect(page).toHaveURL(/\/oferta\/cyberbezpieczenstwo$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
@@ -156,10 +156,10 @@ test.describe("Fotografie serwisu", () => {
   test("każdy kafel oferty ma własną fotografię", async ({ page }) => {
     await page.goto("/oferta");
 
-    // Siedem obszarów oferty, każdy z jednym zdjęciem w wierszu. Liczymy
+    // Osiem obszarów oferty, każdy z jednym zdjęciem w wierszu. Liczymy
     // wewnątrz listy, bo poza nią stoi jeszcze fotografia w pasie zamykającym.
     const zdjecia = page.locator("main ul li a img");
-    await expect(zdjecia).toHaveCount(7);
+    await expect(zdjecia).toHaveCount(8);
   });
 
   test("fotografia sekcji otwierającej nie ładuje się na wąskim ekranie", async ({ page }) => {

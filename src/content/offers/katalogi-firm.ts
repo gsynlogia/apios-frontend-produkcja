@@ -22,8 +22,8 @@ export const offerKatalogiFirm: Offer = {
     en: "A customer looking for a nearby service first lands on Google Maps, listings and directories — not on your homepage. A mismatched address, an old phone number or a missing entry in key directories cost you real leads. APIOS brings order to your entire directory presence: we audit where your business already appears, unify your NAP data, manage your Google Business Profile and distribute consistent information to multiple directories at once. We also publish your business in the APIOS directory as an additional visibility channel. The result: a stable position in local results, more calls and route requests, and a stronger reputation built on reviews.",
   },
   metaTitle: {
-    pl: "Katalogi firm i SEO lokalne — wizytówki, NAP, Wizytówka Google | APIOS",
-    en: "Business Directories & Local SEO — listings, NAP, Google Business Profile | APIOS",
+    pl: "Katalogi firm i SEO lokalne — wizytówki, NAP, Wizytówka Google",
+    en: "Business Directories & Local SEO — listings, NAP, Google Business Profile",
   },
   metaDesc: {
     pl: "Prowadzenie wizytówek firmy w katalogach branżowych i lokalnych, spójność NAP, optymalizacja Wizytówki Google i Map Google, budowa cytowań, zarządzanie opiniami i monitoring widoczności lokalnej.",

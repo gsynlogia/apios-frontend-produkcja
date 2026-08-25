@@ -22,6 +22,7 @@ wpisu nie usuwamy po spłacie, zmieniamy mu tylko stan.
 | TD-001 | Baner ciasteczek mówił tylko po polsku, także na `/en` | 2026-07-31 | Wszystkie teksty w słowniku `content/ui.ts`, `locale` przekazany z układu strony; pilnują tego dwa testy E2E |
 | TD-004 | Martwa usługa `apios-caddy` w pliku compose na serwerze | 2026-07-31 | Plik zastąpiony wersją z samą usługą `apios`; kopia zapasowa w `docker-compose.yml.bak.pre-usuniecie-caddy-20260731` |
 | TD-002 | Dane firmy były zastępcze (Warszawa, ul. Przykładowa, numer 600 000 000, NIP 000-000-00-00) | 2026-08-25 | Wpisane prawdziwe: **APIOS sp. z o.o., ul. Kartuska 422A, 80-125 Gdańsk, bok@apios.pl**. Pola, których nie znamy, ustawione na `null` i pomijane przy renderowaniu; pilnują tego trzy testy E2E |
+| TD-105 | Wszystkie strony ofert i blog miały w tytule zdublowane „| APIOS" | 2026-08-25 | Szablon w `src/app/layout.tsx` dokleja przyrostek do każdego tytułu, więc wpisany dodatkowo w treści dawał go dwa razy — usunięty z ośmiu plików |
 | TD-104 | Zdjęcia serwowane z `max-age=0` — przeglądarka pytała o każde przy każdym wejściu | 2026-07-31 | Reguła `/images/:path*` w `next.config.ts`, roczny czas życia jak dla czcionek |
 
 

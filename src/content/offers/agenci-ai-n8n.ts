@@ -23,8 +23,8 @@ export const offerAgenciAiN8n: Offer = {
     en: "An AI agent is more than a chatbot — it is a workflow that can reason, reach for tools, call APIs, read your knowledge base and make decisions step by step. We build these agents on n8n because it gives a clear, visual flow (nodes), full control over data when self-hosted, and no vendor lock-in. We connect agents to OpenAI, Anthropic or local models, integrate them with your CRM, Slack, WhatsApp and email, and then host and maintain everything with monitoring and logging. We start from a concrete use case and a measurable outcome, not from a technology demo.",
   },
   metaTitle: {
-    pl: "Agenci AI z n8n — budowa i wdrożenie agentów AI | APIOS",
-    en: "AI Agents with n8n — building and deploying AI agents | APIOS",
+    pl: "Agenci AI z n8n — budowa i wdrożenie agentów AI",
+    en: "AI Agents with n8n — building and deploying AI agents",
   },
   metaDesc: {
     pl: "Budowa agentów AI na n8n: obsługa klienta, kwalifikacja leadów, asystenci RAG. Integracje z CRM, Slack, WhatsApp i e-mail, self-hosting, monitoring i utrzymanie. APIOS.",

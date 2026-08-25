@@ -22,8 +22,8 @@ export const offerSeo: Offer = {
     en: "SEO is not magic — it is the engineering of visibility. We combine technical audits, performance optimization (Core Web Vitals), a clean information architecture and content matched to search intent. Every action is backed by data and measured — from keyword rankings and organic traffic to conversions. We don't promise the top spot in a week; we build durable visibility that keeps working for months and years.",
   },
   metaTitle: {
-    pl: "Pozycjonowanie SEO — audyt, optymalizacja i wzrost ruchu | APIOS",
-    en: "SEO Optimization — audit, on-site work and traffic growth | APIOS",
+    pl: "Pozycjonowanie SEO — audyt, optymalizacja i wzrost ruchu",
+    en: "SEO Optimization — audit, on-site work and traffic growth",
   },
   metaDesc: {
     pl: "Profesjonalne pozycjonowanie stron w Google: audyt SEO, Core Web Vitals, content, link building i SEO lokalne. Monitoring pozycji i transparentne raporty. Sprawdź pakiety APIOS.",

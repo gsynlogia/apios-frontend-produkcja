@@ -22,8 +22,8 @@ export const offerCyberbezpieczenstwo: Offer = {
     en: "Most companies learn about a flaw only after an incident — once data has leaked, the site has been defaced or an account hijacked. APIOS reverses that order: first we find where you are exposed, then we close those doors. We audit applications, servers and configurations, run controlled penetration tests, implement hardening, backups and monitoring, and put procedures in order (GDPR, NIS2). We speak the plain language of business risk, not jargon — and we stay to help implement the recommendations rather than leave you with a list of problems.",
   },
   metaTitle: {
-    pl: "Cyberbezpieczeństwo — audyt, pentesty, hardening, RODO/NIS2 | APIOS",
-    en: "Cybersecurity — audit, pentests, hardening, GDPR/NIS2 | APIOS",
+    pl: "Cyberbezpieczeństwo — audyt, pentesty, hardening, RODO/NIS2",
+    en: "Cybersecurity — audit, pentests, hardening, GDPR/NIS2",
   },
   metaDesc: {
     pl: "Audyty bezpieczeństwa, testy penetracyjne, hardening serwerów i aplikacji, backupy, monitoring oraz wsparcie zgodności RODO i NIS2. Zabezpiecz firmę zanim zrobi to incydent. Pakiety APIOS.",

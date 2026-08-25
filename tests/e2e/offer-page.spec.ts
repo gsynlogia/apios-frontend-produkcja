@@ -9,6 +9,7 @@ const SLUGI = [
   "agenci-ai-n8n",
   "cyberbezpieczenstwo",
   "narzedzia-marketingowe",
+  "e-konsultacja",
 ] as const;
 
 test.describe("Oferta", () => {
@@ -17,7 +18,9 @@ test.describe("Oferta", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     for (const slug of SLUGI) {
-      await expect(page.locator(`a[href$="/oferta/${slug}"]`).first()).toBeVisible();
+      // Szukamy w treści strony, nie na całym dokumencie: cztery obszary mają
+      // teraz własną pozycję w menu, a to na wąskim ekranie jest schowane.
+      await expect(page.locator(`main a[href$="/oferta/${slug}"]`).first()).toBeVisible();
     }
   });
 
@@ -50,31 +53,17 @@ test.describe("Oferta", () => {
   });
 });
 
-test.describe("Formularz kontaktu", () => {
-  test("odmawia wysłania pustego formularza i mówi dlaczego", async ({ page }) => {
+test.describe("Kontakt", () => {
+  test("pokazuje mapę siedziby zamiast formularza", async ({ page }) => {
     await page.goto("/kontakt");
 
-    await page.getByRole("button", { name: /wyślij zapytanie/i }).click();
-
-    await expect(page.getByText(/uzupełnij wymagane pola/i)).toBeVisible();
-  });
-
-  test("odrzuca niepoprawny adres e-mail", async ({ page }) => {
-    await page.goto("/kontakt");
-
-    await page.getByLabel(/imię i nazwisko/i).fill("Jan Kowalski");
-    await page.getByLabel(/e-mail/i).fill("to-nie-jest-adres");
-    await page.getByLabel(/wiadomość/i).fill("Proszę o wycenę pozycjonowania.");
-    await page.getByRole("button", { name: /wyślij zapytanie/i }).click();
-
-    await expect(page.getByText(/poprawny adres e-mail/i)).toBeVisible();
+    // Formularz ustąpił miejsca mapie OpenStreetMap z pinezką na siedzibie
+    // (decyzja z 2026-08-25). Wiadomości przyjmuje skrzynka, nie strona.
+    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.locator('iframe[src*="openstreetmap"]')).toHaveCount(1);
   });
 });
 
-/**
- * Dwujęzyczność zgody na ciasteczka — do 2026-07-31 baner mówił po polsku
- * także na `/en`. Był jedynym miejscem w serwisie bez tłumaczenia.
- */
 test.describe("Zgoda na ciasteczka", () => {
   test("baner mówi w języku strony", async ({ page }) => {
     await page.goto("/");
