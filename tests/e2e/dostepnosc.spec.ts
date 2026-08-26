@@ -9,17 +9,17 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("Ułatwienia dostępu", () => {
-  test("przycisk panelu jest na każdej podstronie", async ({ page }) => {
+  test("narzędzia dostępności są na każdej podstronie", async ({ page }) => {
     for (const adres of ["/", "/oferta", "/kontakt", "/en"]) {
       await page.goto(adres);
-      await expect(page.getByRole("button", { name: /ustawienia dostępności|accessibility/i })).toBeVisible();
+      await expect(page.getByRole("button", { name: /więcej ustawień|more settings/i })).toBeVisible();
     }
   });
 
   test("panel otwiera się i zamyka klawiszem Escape", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByRole("button", { name: /ustawienia dostępności/i }).click();
+    await page.getByRole("button", { name: /więcej ustawień/i }).click();
     const panel = page.getByRole("dialog", { name: /ułatwienia dostępu/i });
     await expect(panel).toBeVisible();
 
@@ -32,8 +32,8 @@ test.describe("Ułatwienia dostępu", () => {
     const naglowek = page.getByRole("heading", { level: 1 }).first();
     const przed = (await naglowek.boundingBox())?.height ?? 0;
 
-    await page.getByRole("button", { name: /ustawienia dostępności/i }).click();
-    await page.getByRole("button", { name: "Największa", exact: true }).click();
+    await page.getByRole("button", { name: /powiększ tekst/i }).click();
+    await page.getByRole("button", { name: /powiększ tekst/i }).click();
     await page.waitForTimeout(300);
 
     const po = (await naglowek.boundingBox())?.height ?? 0;
@@ -62,8 +62,8 @@ test.describe("Ułatwienia dostępu", () => {
 
     const przed = await zmierz();
 
-    await page.getByRole("button", { name: /ustawienia dostępności/i }).click();
-    await page.getByRole("switch", { name: /wysoki kontrast/i }).click();
+    await page.getByRole("button", { name: /więcej ustawień/i }).click();
+    await page.getByRole("button", { name: "Wysoki", exact: true }).click();
     await page.waitForTimeout(200);
 
     const po = await zmierz();
@@ -80,8 +80,7 @@ test.describe("Ułatwienia dostępu", () => {
 
   test("ustawienie przeżywa przejście na inną podstronę", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /ustawienia dostępności/i }).click();
-    await page.getByRole("button", { name: "Większa", exact: true }).click();
+    await page.getByRole("button", { name: /powiększ tekst/i }).click();
 
     await page.goto("/oferta");
     await expect(page.locator("html")).toHaveAttribute("data-tekst", "duzy");
@@ -89,9 +88,9 @@ test.describe("Ułatwienia dostępu", () => {
 
   test("przywrócenie domyślnych cofa wszystkie zmiany", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /ustawienia dostępności/i }).click();
-    await page.getByRole("button", { name: "Największa", exact: true }).click();
-    await page.getByRole("switch", { name: /wysoki kontrast/i }).click();
+    await page.getByRole("button", { name: /powiększ tekst/i }).click();
+    await page.getByRole("button", { name: /kontrast żółto-czarny/i }).click();
+    await page.getByRole("button", { name: /więcej ustawień/i }).click();
     await page.getByRole("button", { name: /przywróć ustawienia domyślne/i }).click();
 
     await expect(page.locator("html")).toHaveAttribute("data-tekst", "zwykly");
@@ -100,9 +99,9 @@ test.describe("Ułatwienia dostępu", () => {
 
   test("panel działa po angielsku", async ({ page }) => {
     await page.goto("/en");
-    await page.getByRole("button", { name: /accessibility settings/i }).click();
+    await page.getByRole("button", { name: /more settings/i }).click();
 
     await expect(page.getByRole("dialog", { name: /accessibility/i })).toBeVisible();
-    await expect(page.getByRole("switch", { name: /high contrast/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: "High", exact: true })).toBeVisible();
   });
 });
