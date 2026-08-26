@@ -90,7 +90,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         kicker={UI.helpKicker[locale]}
         title={UI.helpTitle[locale]}
         lead={UI.helpLead[locale]}
-        postac="wskazuje-prawo"
+        postac="z-teczka"
+        odbij
         punkty={[
           UI.contactPersonPoint1[locale],
           UI.contactPersonPoint2[locale],

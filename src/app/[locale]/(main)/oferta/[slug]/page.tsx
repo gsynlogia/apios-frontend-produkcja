@@ -83,7 +83,7 @@ export default async function OfferDetailPage({
         kicker={UI.packagesPersonKicker[locale]}
         title={UI.packagesPersonTitle[locale]}
         lead={UI.packagesPersonLead[locale]}
-        postac="trzyma-tablet"
+        postac="rece-w-kieszeniach"
         punkty={[
           UI.contactPersonPoint1[locale],
           UI.contactPersonPoint3[locale],

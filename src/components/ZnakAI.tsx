@@ -62,7 +62,7 @@ export function ZnakAI({ strona = "lewa", ciemny = false }: ZnakAIProps) {
       title="Zdjęcie wygenerowane przez sztuczną inteligencję"
       className={`pointer-events-none absolute bottom-2.5 z-10 inline-flex select-none items-center gap-1 ${
         ciemny
-          ? "apios-znak-ai apios-znak-ai--ciemny text-ink-2"
+          ? "apios-znak-ai apios-znak-ai--ciemny rounded-full bg-page/85 px-2 py-0.5 text-ink"
           : "apios-znak-ai text-white/85"
       } ${strona === "prawa" ? "right-4" : "left-3"}`}
     >

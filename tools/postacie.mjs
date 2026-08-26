@@ -81,17 +81,17 @@ const POSTACIE = {
   "konsultantka-sluchawki":
     "a woman in her early thirties wearing a professional headset with a microphone, chest-up portrait, arms not visible in frame, head turned slightly to her left as if looking at something beside her, warm genuine smile",
   // Doradca — ręce spoczywają na zamkniętym laptopie, palce razem, bez gestu.
-  "doradca-kciuk":
+  "kciuk-w-gore":
     "a man in his thirties standing behind a tall desk, both hands resting flat and still on a closed laptop in front of him, seen from the waist up, looking at the camera with a confident friendly smile",
   // Kobieta zwrócona i pochylona w bok — „pokazuje" postawą, nie palcem.
-  "wskazuje-prawo":
+  "z-teczka":
     "a woman in her early thirties standing with her body turned slightly to her left and leaning that way, holding a slim closed folder against her chest with both arms, looking to her left with an interested warm expression",
-  "trzyma-tablet":
+  "z-tabletem":
     "a man in his thirties standing, holding a tablet flat against his chest with both arms wrapped around it, looking at the camera with a friendly smile",
   // Kadr do klatki piersiowej — dłonie poza ujęciem.
-  "podnosi-reke":
+  "portret-usmiech":
     "a woman in her late twenties, chest-up portrait, arms not visible in frame, looking straight at the camera with a warm open smile",
-  "pokazuje-gore":
+  "rece-w-kieszeniach":
     "a man in his forties standing with both hands in his trouser pockets, seen from the waist up, looking slightly upward with a confident encouraging expression",
 };
 
