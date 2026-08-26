@@ -13,7 +13,7 @@
 // oznaczenie widoczne nakłada strona (`ZnakAI`), a w pliku zostają metadane.
 //
 // Użycie: FAL_KEY="<klucz>" node tools/postacie.mjs [slug ...]
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { OPIS_AI } from "./watermark.mjs";
@@ -146,29 +146,43 @@ await mkdir(OUT_PUB, { recursive: true });
 for (const [slug, opis] of lista) {
   console.log(`\n${slug}`);
 
-  const obraz = await zadanie(klucz, MODEL_OBRAZU, {
-    prompt: `${opis}. ${STYL}`,
-    negative_prompt: UNIKAJ,
-    aspect_ratio: "3:4",
-    num_images: WARIANTOW,
-    output_format: "png",
-    enable_safety_checker: true,
-  });
-  const ujecia = obraz.images ?? [];
-  if (ujecia.length === 0) {
-    throw new Error(`${slug}: usługa nie zwróciła obrazu`);
-  }
+  // Gdy ujęcia tej postaci już leżą na dysku, NIE zamawiamy nowych — bierzemy
+  // wskazane. Inaczej po obejrzeniu czterech ujęć i wybraniu numeru dostawaliśmy
+  // cztery zupełnie inne zdjęcia i cały wybór szedł na marne.
+  const zapisany = path.join(OUT_SRC, "warianty", `${slug}-${wybor}.png`);
+  const maZapisany = await access(zapisany).then(
+    () => true,
+    () => false,
+  );
 
-  // Wszystkie ujęcia lądują w katalogu do przeglądu — dopiero wybrane wchodzi
-  // na stronę. Numer wybranego podaje się drugim argumentem wywołania.
-  await mkdir(path.join(OUT_SRC, "warianty"), { recursive: true });
-  for (const [i, ujecie] of ujecia.entries()) {
-    const bajty = Buffer.from(await (await fetch(ujecie.url)).arrayBuffer());
-    await writeFile(path.join(OUT_SRC, "warianty", `${slug}-${i + 1}.png`), bajty);
-  }
-  console.log(`  ujęć do przeglądu: ${ujecia.length} (assets/postacie-src/warianty/)`);
+  let adresObrazu;
+  if (maZapisany) {
+    console.log(`  używam zapisanego ujęcia nr ${wybor}`);
+    // Model wycinający przyjmuje obraz podany wprost w adresie danych.
+    adresObrazu = `data:image/png;base64,${(await readFile(zapisany)).toString("base64")}`;
+  } else {
+    const obraz = await zadanie(klucz, MODEL_OBRAZU, {
+      prompt: `${opis}. ${STYL}`,
+      negative_prompt: UNIKAJ,
+      aspect_ratio: "3:4",
+      num_images: WARIANTOW,
+      output_format: "png",
+      enable_safety_checker: true,
+    });
 
-  const adresObrazu = ujecia[wybor - 1]?.url ?? ujecia[0].url;
+    const ujecia = obraz.images ?? [];
+    if (ujecia.length === 0) {
+      throw new Error(`${slug}: usługa nie zwróciła obrazu`);
+    }
+
+    await mkdir(path.join(OUT_SRC, "warianty"), { recursive: true });
+    for (const [i, ujecie] of ujecia.entries()) {
+      const bajty = Buffer.from(await (await fetch(ujecie.url)).arrayBuffer());
+      await writeFile(path.join(OUT_SRC, "warianty", `${slug}-${i + 1}.png`), bajty);
+    }
+    console.log(`  ujęć do przeglądu: ${ujecia.length} (${OUT_SRC}/warianty/)`);
+    adresObrazu = ujecia[wybor - 1]?.url ?? ujecia[0].url;
+  }
   const wyciete = await zadanie(klucz, MODEL_WYCINANIA, { image_url: adresObrazu });
   const adresWycietego = wyciete.image?.url ?? wyciete.images?.[0]?.url;
   if (!adresWycietego) {
