@@ -61,7 +61,9 @@ export function ZnakAI({ strona = "lewa", ciemny = false }: ZnakAIProps) {
       aria-hidden="true"
       title="Zdjęcie wygenerowane przez sztuczną inteligencję"
       className={`pointer-events-none absolute bottom-2.5 z-10 inline-flex select-none items-center gap-1 ${
-        ciemny ? "apios-znak-ai-ciemny text-ink-2" : "apios-znak-ai text-white/85"
+        ciemny
+          ? "apios-znak-ai apios-znak-ai--ciemny text-ink-2"
+          : "apios-znak-ai text-white/85"
       } ${strona === "prawa" ? "right-4" : "left-3"}`}
     >
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
