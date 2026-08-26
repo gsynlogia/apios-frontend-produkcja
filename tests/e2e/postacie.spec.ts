@@ -74,14 +74,11 @@ test.describe("Postacie", () => {
       };
     });
 
-    // Sylwetka schodzi wyraźnie poniżej dolnej krawędzi — od ćwierci do trzeciej
-    // części własnej wysokości. To jest sedno efektu: postać stoi W scenie.
-    expect(miara.ponizej).toBeGreaterThan(miara.wysRysunku / 5);
-    expect(miara.ponizej).toBeLessThan(miara.wysRysunku / 2.5);
-    // Głowa wystaje tylko lekko — i zawsze mniej, niż schodzi sylwetka.
-    // Przy równym wystawaniu postać czyta się jak przesunięta w górę.
-    expect(miara.powyzej).toBeGreaterThan(20);
-    expect(miara.powyzej).toBeLessThan(miara.ponizej);
+    // Postać przebija OBIE krawędzie i robi to po równo. Nierówność oznacza,
+    // że wysokość rysunku znów jest zadana niezależnie od pasa — a wtedy cała
+    // różnica ląduje na dole i sylwetka wygląda na zsuniętą.
+    expect(miara.ponizej).toBeGreaterThan(40);
+    expect(Math.abs(miara.ponizej - miara.powyzej)).toBeLessThanOrEqual(2);
   });
 
   test("rysunek nie narzuca wysokości pasa", async ({ page }) => {

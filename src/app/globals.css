@@ -462,53 +462,46 @@
 
 /* Pas, przez który przechodzi postać (od 2026-08-26).
 
-   Scena opisana jest TRZEMA liczbami i wszystkie trzy są ze sobą związane:
+   Dwie zasady, obie wymuszone przez układ, a nie przez wpisane liczby:
 
-     wysokość pasa = wysokość rysunku − wystawanie dołem − wystawanie górą
+   1. WYSOKOŚĆ PASA BIERZE SIĘ Z TREŚCI. Żadnej wartości minimalnej — pas wyższy
+      od tego, co w nim stoi, zostawia pustkę pod przyciskiem. Wcześniej stała
+      tu wartość minimalna 390 px przy treści na 325 px i te 65 px różnicy
+      rozkładały się na puste miejsce nad i pod tekstem.
 
-   Dlatego minimalna wysokość pasa jest tu LICZONA z pozostałych, a nie wpisana
-   obok nich. Wpisana rozjeżdżała się przy pierwszej zmianie i postać albo
-   traciła kontakt z dolną krawędzią, albo wchodziła na sąsiednią sekcję.
+   2. RYSUNEK WYSTAJE TYLE SAMO Z GÓRY I Z DOŁU. Obie krawędzie pionowe rysunku
+      są odsunięte o tę samą wartość, więc o jego wysokości decyduje pas, a nie
+      osobna liczba. Wcześniej wysokość rysunku była wpisana niezależnie i
+      różnica z wysokością pasa lądowała w całości na dole: 70 px nad tłem,
+      180 px pod nim. Postać czytała się wtedy jak zsunięta w dół.
 
-   Marginesy sekcji wynikają z tego samego rachunku: nad pasem musi zostać tyle
-   miejsca, ile wystaje głowa, a pod nim tyle, ile schodzi sylwetka — plus luz,
-   żeby postać nie dotykała sąsiedniego bloku.
+   Marginesy sekcji wynikają z tego samego: nad i pod pasem musi zostać tyle
+   miejsca, ile wystaje postać, plus luz na sąsiedni blok.
 
    Poniżej 1024 px klasa nie robi nic: postaci wtedy nie ma i pas jest zwykłym
    blokiem tekstu. */
 @media (min-width: 1024px) {
   .apios-pas-postac {
-    --postac-wys: 540px;
-    --postac-dol: 125px;
-    --postac-gora: 60px;
+    --postac-wystaje: 50px;
     --postac-luz: 40px;
   }
 
   .apios-pas-postac--wystaje {
-    margin-top: calc(var(--postac-gora) + var(--postac-luz));
-    margin-bottom: calc(var(--postac-dol) + var(--postac-luz));
+    margin-block: calc(var(--postac-wystaje) + var(--postac-luz));
   }
 
-  .apios-pas-postac--wystaje .apios-pas-postac-scena {
-    min-height: calc(var(--postac-wys) - var(--postac-dol) - var(--postac-gora));
-  }
-
-  /* Rysunek zakotwiczony do DOLNEJ krawędzi pasa i zsunięty pod nią.
-     Bez „top": przy podanych obu krawędziach pionowych o wysokości decydowałby
-     pas, a ma o niej decydować rysunek — inaczej jego proporcje wymuszały
-     wysokość sekcji (na podstronie usługi pas miał przez to 873 px). */
+  /* Rysunek zakotwiczony do OBU krawędzi pasa naraz. Stąd bierze wysokość
+     i stąd bierze się równe wystawanie — nie da się ich rozjechać osobno. */
   .apios-pas-postac-rysunek {
     inset-inline: 0;
-    bottom: calc(-1 * var(--postac-dol));
-    height: var(--postac-wys);
+    top: calc(-1 * var(--postac-wystaje));
+    bottom: calc(-1 * var(--postac-wystaje));
   }
 }
 
 @media (min-width: 1280px) {
   .apios-pas-postac {
-    --postac-wys: 640px;
-    --postac-dol: 180px;
-    --postac-gora: 70px;
+    --postac-wystaje: 70px;
     --postac-luz: 56px;
   }
 }

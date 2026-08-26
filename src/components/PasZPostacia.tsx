@@ -20,8 +20,9 @@ import { Container } from "./ui/Container";
  *
  * 🔴 Rysunek jest WYJĘTY Z PRZEPŁYWU (`absolute`). Stojąc w przepływie, sam
  * narzucał wysokość pasa: wysoka sylwetka na podstronie usługi rozciągała go
- * do 873 px. Teraz o wysokości pasa decyduje treść i wyliczona wartość
- * minimalna, a rysunek tylko przez niego przechodzi.
+ * do 873 px. Teraz jest odwrotnie — to pas wyznacza wysokość rysunku, a jego
+ * własna wysokość bierze się WYŁĄCZNIE z treści. Żadnej wartości minimalnej:
+ * pas wyższy od treści zostawia pustkę pod przyciskiem.
  */
 
 export interface PasZPostaciaProps {
@@ -47,14 +48,12 @@ export interface PasZPostaciaProps {
    * Postać przebija górną i dolną krawędź tła.
    *
    * Powód: postać wycięta z tła, która kończy się dokładnie na krawędzi pasa,
-   * wygląda jak naklejka przyklejona do prostokąta. Gdy głowa wychodzi lekko
-   * ponad tło, a sylwetka schodzi wyraźnie poniżej, człowiek stoi W scenie,
-   * a nie na niej. Wystawanie dołem jest z założenia większe niż górą —
-   * przy równym postać czyta się jak przesunięta w górę i oderwana od pasa.
+   * wygląda jak naklejka przyklejona do prostokąta. Gdy przebija obie krawędzie,
+   * człowiek stoi W scenie, a nie na niej.
    *
-   * Liczby (wysokość rysunku, wystawanie górą i dołem) mieszkają w
-   * `globals.css`, w klasie `.apios-pas-postac` — razem, bo są ze sobą
-   * związane rachunkiem, a nie każda osobno przy swoim elemencie.
+   * Wystawanie jest RÓWNE z góry i z dołu — rysunek jest zakotwiczony do obu
+   * krawędzi pasa naraz, więc stamtąd bierze wysokość i nie da się tych dwóch
+   * wartości rozjechać. Liczba mieszka w `globals.css`, w `.apios-pas-postac`.
    *
    * Wyłączane tam, gdzie nad pasem stoi już nagłówek strony i wystająca głowa
    * wchodziłaby mu w drogę (zakładka kontaktu).
@@ -97,7 +96,7 @@ export function PasZPostacia({
             Trzecia kolumna jest `auto`, a nie ułamkiem: rysunek ma stałą
             szerokość, więc przy ułamku wychodził poza swój tor i przy 1024 px
             rozpychał stronę o kilka pikseli. */}
-        <div className="apios-pas-postac-scena grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10">
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10">
           <div className="self-center py-12 lg:py-10">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
               {kicker}
@@ -122,7 +121,7 @@ export function PasZPostacia({
           </div>
 
           {punkty === undefined ? null : (
-            <ul className="hidden self-center py-12 lg:grid lg:w-[200px] lg:gap-3 xl:w-[260px]">
+            <ul className="hidden self-center py-12 lg:grid lg:w-[200px] lg:gap-3 lg:py-10 xl:w-[260px]">
               {punkty.map((punkt) => (
                 <li
                   key={punkt}
