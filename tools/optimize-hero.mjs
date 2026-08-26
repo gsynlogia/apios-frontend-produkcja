@@ -11,7 +11,7 @@
 import { readdir, mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { OPIS_AI } from "./watermark.mjs";
+import { OPIS_AI, znakAI } from "./watermark.mjs";
 
 const HERO_DIR = "public/images/hero";
 const SRC_DIR = "assets/hero-src";
@@ -47,14 +47,15 @@ for (const file of files) {
   console.log(`\n${slug} (źródło ${meta.width}×${meta.height})`);
 
   for (const w of WIDTHS) {
-    // Znak widoczny NIE jest już wtapiany w plik (zmiana 2026-08-26).
-    // Powód: zdjęcia są przycinane do kadru kontenera, więc znak w rogu pliku
-    // wypadał poza widoczny obszar, a skalowany razem z wariantem obrazu
-    // wychodził raz większy, raz mniejszy. Teraz nakłada go strona
-    // (`src/components/ZnakAI.tsx`) — jeden, zawsze widoczny, zawsze ten sam.
-    // W pliku zostaje oznaczenie czytelne maszynowo, czyli opis w metadanych.
+    // Znak wtapiamy w KAŻDY wariant, po PRAWEJ stronie kadru. Strona nakłada
+    // dodatkowo własny znak po lewej (`src/components/ZnakAI.tsx`) — rozdzielenie
+    // stron sprawia, że na zdjęciu pokazanym w całości oba nie nachodzą na siebie.
+    // Znak w pliku jest po to, żeby oznaczenie zostało przy obrazie także wtedy,
+    // gdy ktoś pobierze go i poda dalej poza stroną.
+    const wysokosc = Math.round((w * meta.height) / meta.width);
     const base = sharp(src)
       .resize(w, null, { withoutEnlargement: true })
+      .composite([{ input: znakAI(w, wysokosc), top: 0, left: 0 }])
       .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } });
     const avifPath = path.join(HERO_DIR, `${slug}-${w}.avif`);
     const webpPath = path.join(HERO_DIR, `${slug}-${w}.webp`);
@@ -67,8 +68,10 @@ for (const file of files) {
 
   // Fallback JPG 1600w (dla przeglądarek bez AVIF/WebP — margines).
   const jpgPath = path.join(HERO_DIR, `${slug}.jpg`);
+  const wysokoscJpg = Math.round((1600 * meta.height) / meta.width);
   const j = await sharp(src)
     .resize(1600, null, { withoutEnlargement: true })
+    .composite([{ input: znakAI(1600, wysokoscJpg), top: 0, left: 0 }])
     .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } })
     .jpeg({ quality: JPG_Q, mozjpeg: true })
     .toFile(jpgPath);

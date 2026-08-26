@@ -133,4 +133,19 @@ test.describe("Znak AI na zdjęciach", () => {
     expect(znak).not.toBeNull();
     expect(znak!.x).toBeGreaterThan(fotografia!.x + fotografia!.width / 2);
   });
+
+  test("znak strony stoi po przeciwnej stronie niż znak wtopiony w plik", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/oferta");
+    await page.waitForTimeout(800);
+
+    const kafel = page.locator("main ul li a").first();
+    const zdjecie = await kafel.locator("picture img").boundingBox();
+    const znak = await kafel.locator(".apios-znak-ai").boundingBox();
+
+    // Plik niesie własny znak przy prawej krawędzi kadru. Znak strony musi
+    // zostać po lewej — inaczej na zdjęciu pokazanym w całości oba nachodziłyby
+    // na siebie i zrobiłaby się nieczytelna plama.
+    expect(znak!.x).toBeLessThan(zdjecie!.x + zdjecie!.width / 2);
+  });
 });
