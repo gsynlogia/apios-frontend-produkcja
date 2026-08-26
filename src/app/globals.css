@@ -460,6 +460,59 @@
   filter: drop-shadow(0 1px 2px rgb(60 48 34 / 0.18));
 }
 
+/* Pas, przez który przechodzi postać (od 2026-08-26).
+
+   Scena opisana jest TRZEMA liczbami i wszystkie trzy są ze sobą związane:
+
+     wysokość pasa = wysokość rysunku − wystawanie dołem − wystawanie górą
+
+   Dlatego minimalna wysokość pasa jest tu LICZONA z pozostałych, a nie wpisana
+   obok nich. Wpisana rozjeżdżała się przy pierwszej zmianie i postać albo
+   traciła kontakt z dolną krawędzią, albo wchodziła na sąsiednią sekcję.
+
+   Marginesy sekcji wynikają z tego samego rachunku: nad pasem musi zostać tyle
+   miejsca, ile wystaje głowa, a pod nim tyle, ile schodzi sylwetka — plus luz,
+   żeby postać nie dotykała sąsiedniego bloku.
+
+   Poniżej 1024 px klasa nie robi nic: postaci wtedy nie ma i pas jest zwykłym
+   blokiem tekstu. */
+@media (min-width: 1024px) {
+  .apios-pas-postac {
+    --postac-wys: 540px;
+    --postac-dol: 125px;
+    --postac-gora: 60px;
+    --postac-luz: 40px;
+  }
+
+  .apios-pas-postac--wystaje {
+    margin-top: calc(var(--postac-gora) + var(--postac-luz));
+    margin-bottom: calc(var(--postac-dol) + var(--postac-luz));
+  }
+
+  .apios-pas-postac--wystaje .apios-pas-postac-scena {
+    min-height: calc(var(--postac-wys) - var(--postac-dol) - var(--postac-gora));
+  }
+
+  /* Rysunek zakotwiczony do DOLNEJ krawędzi pasa i zsunięty pod nią.
+     Bez „top": przy podanych obu krawędziach pionowych o wysokości decydowałby
+     pas, a ma o niej decydować rysunek — inaczej jego proporcje wymuszały
+     wysokość sekcji (na podstronie usługi pas miał przez to 873 px). */
+  .apios-pas-postac-rysunek {
+    inset-inline: 0;
+    bottom: calc(-1 * var(--postac-dol));
+    height: var(--postac-wys);
+  }
+}
+
+@media (min-width: 1280px) {
+  .apios-pas-postac {
+    --postac-wys: 640px;
+    --postac-dol: 180px;
+    --postac-gora: 70px;
+    --postac-luz: 56px;
+  }
+}
+
 .apios-scroll-x {
   scrollbar-width: none;
 }

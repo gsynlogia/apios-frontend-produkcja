@@ -9,14 +9,19 @@ import { Container } from "./ui/Container";
  * Pas z dużą postacią, która pokazuje, co zrobić dalej.
  *
  * Powód obecności: strona zbudowana z kafli i nagłówków jest poprawna, ale nikt
- * z niej nie mówi. Postać bez tła, oparta o dolną krawędź pasa i wskazująca
- * ręką treść obok, zamienia blok informacji w rozmowę. To ten sam zabieg,
- * którym posługują się serwisy, na które patrzymy jak na przyjazne
+ * z niej nie mówi. Postać bez tła, przechodząca przez pas i wskazująca ręką
+ * treść obok, zamienia blok informacji w rozmowę. To ten sam zabieg, którym
+ * posługują się serwisy, na które patrzymy jak na przyjazne
  * (system-app.pl, home.pl) — i to on odpowiada za różnicę w odbiorze.
  *
  * Postać jest OZDOBĄ: nie ma opisu dla czytnika ekranu i nie niesie treści,
  * której nie ma w tekście obok. Na wąskim ekranie znika i nie jest wtedy
  * w ogóle pobierana — tam liczy się treść, nie gest.
+ *
+ * 🔴 Rysunek jest WYJĘTY Z PRZEPŁYWU (`absolute`). Stojąc w przepływie, sam
+ * narzucał wysokość pasa: wysoka sylwetka na podstronie usługi rozciągała go
+ * do 873 px. Teraz o wysokości pasa decyduje treść i wyliczona wartość
+ * minimalna, a rysunek tylko przez niego przechodzi.
  */
 
 export interface PasZPostaciaProps {
@@ -42,8 +47,14 @@ export interface PasZPostaciaProps {
    * Postać przebija górną i dolną krawędź tła.
    *
    * Powód: postać wycięta z tła, która kończy się dokładnie na krawędzi pasa,
-   * wygląda jak naklejka przyklejona do prostokąta. Gdy głowa wychodzi ponad
-   * tło, a nogi schodzą poniżej, człowiek stoi W scenie, a nie na niej.
+   * wygląda jak naklejka przyklejona do prostokąta. Gdy głowa wychodzi lekko
+   * ponad tło, a sylwetka schodzi wyraźnie poniżej, człowiek stoi W scenie,
+   * a nie na niej. Wystawanie dołem jest z założenia większe niż górą —
+   * przy równym postać czyta się jak przesunięta w górę i oderwana od pasa.
+   *
+   * Liczby (wysokość rysunku, wystawanie górą i dołem) mieszkają w
+   * `globals.css`, w klasie `.apios-pas-postac` — razem, bo są ze sobą
+   * związane rachunkiem, a nie każda osobno przy swoim elemencie.
    *
    * Wyłączane tam, gdzie nad pasem stoi już nagłówek strony i wystająca głowa
    * wchodziłaby mu w drogę (zakładka kontaktu).
@@ -51,6 +62,9 @@ export interface PasZPostaciaProps {
   wystaje?: boolean;
   className?: string;
 }
+
+/** Szerokość kolumny z rysunkiem — musi pomieścić najszerszą z postaci. */
+const KOLUMNA_POSTACI = "w-[360px] xl:w-[430px]";
 
 export function PasZPostacia({
   kicker,
@@ -67,21 +81,24 @@ export function PasZPostacia({
   return (
     <section
       className={cn(
+        "apios-pas-postac",
         tlo === "tint" ? "bg-tint" : "bg-sunken",
-        // Miejsce nad i pod pasem, w które postać ma czym wystawać. Bez tego
-        // wchodziłaby na treść sąsiednich sekcji.
-        wystaje && "lg:mb-[170px] lg:mt-[90px] xl:mb-[200px] xl:mt-[105px]",
+        // Miejsce nad i pod pasem, w które postać ma czym wystawać. Wynika
+        // wprost z wystawania — patrz `.apios-pas-postac--wystaje`.
+        wystaje && "apios-pas-postac--wystaje",
         className,
       )}
     >
       <Container>
-        {/* Postać opiera się o dolną krawędź pasa, więc kolumna z tekstem ma
-            własny odstęp od dołu, a kolumna z postacią nie ma go wcale. */}
         {/* Trzy strefy zamiast dwóch: tekst, konkrety, postać. Przy dwóch
             kolumnach między nagłówkiem a postacią zostawała pusta przestrzeń
-            na pół ekranu i pas rozpadał się na dwie niezwiązane połowy. */}
-        <div className="grid items-end gap-6 lg:min-h-[520px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,0.9fr)] lg:gap-10 xl:min-h-[580px]">
-          <div className="py-12 lg:py-20">
+            na pół ekranu i pas rozpadał się na dwie niezwiązane połowy.
+
+            Trzecia kolumna jest `auto`, a nie ułamkiem: rysunek ma stałą
+            szerokość, więc przy ułamku wychodził poza swój tor i przy 1024 px
+            rozpychał stronę o kilka pikseli. */}
+        <div className="apios-pas-postac-scena grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10">
+          <div className="self-center py-12 lg:py-10">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
               {kicker}
             </p>
@@ -105,7 +122,7 @@ export function PasZPostacia({
           </div>
 
           {punkty === undefined ? null : (
-            <ul className="hidden self-center py-12 lg:grid lg:w-[240px] lg:gap-3 xl:w-[280px]">
+            <ul className="hidden self-center py-12 lg:grid lg:w-[200px] lg:gap-3 xl:w-[260px]">
               {punkty.map((punkt) => (
                 <li
                   key={punkt}
@@ -118,33 +135,31 @@ export function PasZPostacia({
             </ul>
           )}
 
-          {/* Postać w skali wzorca (system-app.pl): sięga niemal całej wysokości
-              pasa i opiera się o jego dolną krawędź. */}
           {wystaje ? (
-            // Postać kotwiczona do dolnej krawędzi pasa i wychodząca ponad
-            // górną. Kolumna zostaje pusta, żeby siatka nie próbowała jej
-            // przydzielić wysokości.
-            <div className="relative hidden w-[280px] lg:block xl:w-[420px]">
+            // Kolumna rozciągnięta na całą wysokość pasa (`self-stretch`) jest
+            // układem odniesienia dla rysunku: bez tego pudełko o zerowej
+            // wysokości usiadłoby na dolnej krawędzi i „bottom" liczyłoby się
+            // od niego, a nie od pasa. Sama kolumna nie wnosi wysokości —
+            // jej jedyne dziecko jest wyjęte z przepływu.
+            <div className={cn("relative hidden self-stretch lg:block", KOLUMNA_POSTACI)}>
               <Postac
                 slug={postac}
                 odbij={odbij}
                 krawedz={odbij ? "lewa" : "prawa"}
-                sizes="(min-width: 1280px) 460px, 380px"
-                /* Głowa wychodzi ponad tło tylko lekko, a dolna część ciała
-                   schodzi poniżej o mniej więcej ćwierć wysokości pasa. Przy
-                   równym wystawaniu z obu stron postać wyglądała na przesuniętą
-                   w górę, zamiast stać w scenie. */
-                className="pointer-events-none absolute bottom-[-150px] left-0 top-[-70px] w-full xl:bottom-[-180px] xl:top-[-85px]"
+                sizes="(min-width: 1280px) 430px, 360px"
+                className="apios-pas-postac-rysunek pointer-events-none absolute"
               />
             </div>
           ) : (
-            <Postac
-              slug={postac}
-              odbij={odbij}
-              krawedz={odbij ? "lewa" : "prawa"}
-              sizes="(min-width: 1280px) 520px, 400px"
-              className="hidden self-end lg:block lg:h-[480px] xl:h-[540px]"
-            />
+            <div className={cn("relative hidden self-end lg:block", KOLUMNA_POSTACI)}>
+              <Postac
+                slug={postac}
+                odbij={odbij}
+                krawedz={odbij ? "lewa" : "prawa"}
+                sizes="(min-width: 1280px) 430px, 360px"
+                className="h-[480px] w-full xl:h-[540px]"
+              />
+            </div>
           )}
         </div>
       </Container>

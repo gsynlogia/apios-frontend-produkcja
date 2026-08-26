@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { WERSJA } from "@/lib/wersja";
 import { ZnakAI } from "./ZnakAI";
 
@@ -62,7 +63,12 @@ export function Postac({
     SZEROKOSCI.map((w) => `/images/postacie/${slug}-${w}.${rozszerzenie}?v=${WERSJA} ${w}w`).join(", ");
 
   return (
-    <div aria-hidden="true" className={`relative ${className}`}>
+    // `cn` zamiast sklejenia napisów: „relative" jest tu tylko układem
+    // odniesienia dla znaku AI, a wywołujący bywa, że potrzebuje „absolute".
+    // Przy zwykłym sklejeniu obie klasy trafiały do atrybutu i o wyniku
+    // decydowała kolejność w arkuszu Tailwinda — wygrywało „relative",
+    // przez co pozycjonowanie zadane z zewnątrz nie działało w ogóle.
+    <div aria-hidden="true" className={cn("relative", className)}>
       <picture>
         <source type="image/avif" srcSet={zestaw("avif")} sizes={sizes} />
         <source type="image/webp" srcSet={zestaw("webp")} sizes={sizes} />
