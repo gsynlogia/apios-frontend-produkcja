@@ -29,7 +29,7 @@ export interface ShowcaseProps {
    * ma klient. Pigułka z konkretem robi ze zdjęcia scenę z produktem w środku.
    */
   plakietka?: string;
-  /** Kadr zdjęcia w kształcie łuku zamiast prostokąta. */
+  /** Kadr zdjęcia w kształcie nietypowym zamiast prostokąta. */
   luk?: boolean;
   id?: string;
 }
@@ -108,20 +108,25 @@ export function Showcase({
             {/* Minimalna wysokość trzyma proporcje kadru, gdy kolumna z tekstem
                 jest krótsza od zdjęcia — inaczej na dużych ekranach zdjęcie
                 spłaszcza się do paska. */}
-            <div
-              className={cn(
-                "relative min-h-[280px] overflow-hidden bg-tint lg:min-h-[420px]",
-                luk && "apios-kadr-luk m-6 lg:m-10",
-              )}
-            >
-              <HeroBg
-                slug={image}
-                alt={imageAlt}
-                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
-              />
+            {/* Opakowanie BEZ przycinania — plakietka leży poza kadrem zdjęcia.
+                Wcześniej stała w środku i łuk ucinał jej lewą część razem
+                z połową napisu. */}
+            <div className="relative min-h-[280px] lg:min-h-[420px]">
+              <div
+                className={cn(
+                  "absolute inset-0 overflow-hidden bg-tint",
+                  luk && "apios-kadr-narozny inset-6 lg:inset-10",
+                )}
+              >
+                <HeroBg
+                  slug={image}
+                  alt={imageAlt}
+                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+                />
+              </div>
 
               {plakietka === undefined ? null : (
-                <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-[13px] font-medium text-ink shadow-raised backdrop-blur-sm">
+                <span className="absolute bottom-4 left-1/2 z-10 inline-flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-full bg-card px-4 py-2 text-center text-[13px] font-medium text-ink shadow-float lg:bottom-3">
                   <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-green" />
                   {plakietka}
                 </span>

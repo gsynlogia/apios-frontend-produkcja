@@ -33,7 +33,7 @@ export default async function LocaleLayout({
   setRequestLocale(typedLocale);
 
   return (
-    <html lang={typedLocale}>
+    <html lang={typedLocale} suppressHydrationWarning>
       <head>
         {/* Z wyprzedzeniem wczytujemy wyłącznie krój nagłówkowy — to on maluje
             największy element ekranu, więc od niego zależy wskaźnik LCP. Tekst
@@ -54,7 +54,7 @@ export default async function LocaleLayout({
             w ustawieniach domyślnych, a nie zatrzymać z błędem. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var u=JSON.parse(localStorage.getItem("apios-dostepnosc")||"{}"),d=document.documentElement;d.dataset.tekst=u.tekst==="duzy"||u.tekst==="bardzo-duzy"?u.tekst:"zwykly";d.dataset.kontrast=u.kontrast===true?"wysoki":"zwykly";d.dataset.podkreslenia=u.podkreslenia===true?"tak":"nie"}catch(e){}`,
+            __html: `try{var u=JSON.parse(localStorage.getItem("apios-dostepnosc")||"{}"),d=document.documentElement;d.dataset.tekst=u.tekst==="duzy"||u.tekst==="bardzo-duzy"?u.tekst:"zwykly";d.dataset.kontrast=u.kontrast==="wysoki"||u.kontrast==="zolty"||u.kontrast==="systemowy"?u.kontrast:"zwykly";d.dataset.podkreslenia=u.podkreslenia===true?"tak":"nie"}catch(e){}`,
           }}
         />
       </head>

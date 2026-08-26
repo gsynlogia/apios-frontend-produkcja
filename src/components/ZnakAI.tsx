@@ -38,6 +38,13 @@
  */
 export interface ZnakAIProps {
   /**
+   * Wariant ciemny — do postaci i zdjęć stojących na jasnym tle.
+   *
+   * Biały znak z cieniem jest czytelny na fotografii, ale na jasnym tle sekcji
+   * zostaje z niego szara plama. Tam potrzebny jest znak ciemny.
+   */
+  ciemny?: boolean;
+  /**
    * Strona kadru, przy której stoi znak.
    *
    * Domyślnie lewa — Google znakuje prawy dolny róg, więc nasz znak stoi
@@ -48,14 +55,14 @@ export interface ZnakAIProps {
   strona?: "lewa" | "prawa";
 }
 
-export function ZnakAI({ strona = "lewa" }: ZnakAIProps) {
+export function ZnakAI({ strona = "lewa", ciemny = false }: ZnakAIProps) {
   return (
     <span
       aria-hidden="true"
       title="Zdjęcie wygenerowane przez sztuczną inteligencję"
-      className={`apios-znak-ai pointer-events-none absolute bottom-2.5 z-10 inline-flex select-none items-center gap-1 text-white/85 ${
-        strona === "prawa" ? "right-4" : "left-3"
-      }`}
+      className={`pointer-events-none absolute bottom-2.5 z-10 inline-flex select-none items-center gap-1 ${
+        ciemny ? "apios-znak-ai-ciemny text-ink-2" : "apios-znak-ai text-white/85"
+      } ${strona === "prawa" ? "right-4" : "left-3"}`}
     >
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
         <path d="M12 2 Q13.6 10.4 22 12 Q13.6 13.6 12 22 Q10.4 13.6 2 12 Q10.4 10.4 12 2 Z" />

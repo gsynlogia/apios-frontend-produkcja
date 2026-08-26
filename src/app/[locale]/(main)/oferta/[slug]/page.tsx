@@ -7,6 +7,7 @@ import { HeroBg } from "@/components/HeroBg";
 import { OfferFaq, OfferFeatures, OfferOthers, OfferSteps } from "@/components/offer/OfferDetails";
 import { OfferHero } from "@/components/offer/OfferHero";
 import { OfferPackages } from "@/components/offer/OfferPackages";
+import { PasZPostacia } from "@/components/PasZPostacia";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getOffer, OFFER_SLUGS, OFFERS } from "@/content/offers";
@@ -75,6 +76,17 @@ export default async function OfferDetailPage({
       <OfferFeatures offer={offer} locale={locale} />
       <OfferSteps offer={offer} locale={locale} />
       <OfferPackages packages={offer.packages} locale={locale} />
+      {/* Postać przy pakietach: zamiast suchego zdania „napisz do nas" ktoś
+          realnie zaprasza do rozmowy o zakresie. */}
+      <PasZPostacia
+        locale={locale}
+        kicker={UI.packagesPersonKicker[locale]}
+        title={UI.packagesPersonTitle[locale]}
+        lead={UI.packagesPersonLead[locale]}
+        postac="trzyma-tablet"
+        tlo="sunken"
+      />
+
       {/* Formularz z tematem ustalonym z góry — na podstronie usługi wiadomo,
           czego dotyczy pytanie, więc nie każemy nikomu tego wpisywać. */}
       <Section id="zapytanie" ariaLabelledBy="zapytanie-naglowek" className="scroll-mt-24">

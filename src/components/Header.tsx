@@ -28,7 +28,7 @@ const QUOTE_HREF = "/kontakt";
  */
 export function Header({ locale }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-card">
+    <header className="border-b border-line bg-card">
       <Container className="flex h-[72px] items-center gap-[clamp(20px,4vw,56px)]">
         <Link href="/" aria-label={SITE.name} className="flex shrink-0 items-center">
           <Image

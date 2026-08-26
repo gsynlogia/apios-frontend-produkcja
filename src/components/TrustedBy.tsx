@@ -26,11 +26,23 @@ export function TrustedBy({ locale }: TrustedByProps) {
         </p>
         <div className="relative overflow-hidden">
           <div className="apios-marquee flex w-max gap-12">
-            {CLIENTS.map((client) => (
-              <span key={client.name} className="whitespace-nowrap text-[15px] text-ink-3">
-                {client.name}
-              </span>
-            ))}
+            {CLIENTS.map((client) =>
+              client.href === undefined ? (
+                <span key={client.name} className="whitespace-nowrap text-[15px] text-ink-3">
+                  {client.name}
+                </span>
+              ) : (
+                <a
+                  key={client.name}
+                  href={client.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap text-[15px] text-ink-3 transition-colors duration-200 ease-apios hover:text-accent"
+                >
+                  {client.name}
+                </a>
+              ),
+            )}
             {CLIENTS.map((client) => (
               <span
                 key={`kopia-${client.name}`}

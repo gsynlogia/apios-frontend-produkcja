@@ -298,12 +298,14 @@
   zoom: 1.3;
 }
 
-/* Wysoki kontrast: podmieniamy same tokeny, więc cały serwis reaguje naraz
+/* Warianty kontrastu: podmieniamy same tokeny, więc cały serwis reaguje naraz
    i nigdzie nie trzeba wymuszać ważności reguł.
 
-   Strona ZOSTAJE JASNA — ciemny motyw jest tu świadomie wykluczony (rozkaz
-   Szymona). Wysoki kontrast oznacza tu czarny tekst na bieli i wyraźniejsze
-   kreski, a nie odwrócenie barw. */
+   Strona ZOSTAJE JASNA w wariancie zwykłym i wysokim — ciemny motyw jest
+   świadomie wykluczony (rozkaz Szymona). Wariant żółto-czarny jest wyjątkiem
+   i to wyjątkiem celowym: to standardowy tryb dla osób słabowidzących, znany
+   im z innych serwisów publicznych, i bez niego strona nie spełnia tego,
+   czego te osoby po niej oczekują. */
 :root[data-kontrast="wysoki"] {
   --apios-page: #ffffff;
   --apios-card: #ffffff;
@@ -332,6 +334,81 @@
   --apios-shadow-lg: 0 0 0 2px rgb(0 0 0 / 0.28);
 }
 
+/* Żółty na czerni — kontrast 17:1, ponad dwukrotnie powyżej progu AAA.
+   Wszystkie powierzchnie schodzą do czerni, wszystkie treści do żółci,
+   a kolory pomocnicze znikają: w tym trybie liczy się czytelność, nie paleta. */
+:root[data-kontrast="zolty"] {
+  --apios-page: #000000;
+  --apios-card: #000000;
+  --apios-sunken: #0d0d0d;
+  --apios-fill: #1a1a1a;
+  --apios-tint: #1a1a00;
+  --apios-tint-2: #333300;
+  --apios-deep: #000000;
+  --apios-deep-soft: #0d0d0d;
+
+  --apios-ink: #ffea00;
+  --apios-ink-2: #ffea00;
+  --apios-ink-3: #ffd900;
+  --apios-on-deep: #ffea00;
+  --apios-on-deep-2: #ffd900;
+
+  --apios-line: #ffea00;
+  --apios-line-2: #ffea00;
+  --apios-line-deep: #ffea00;
+
+  --apios-accent: #ffea00;
+  --apios-accent-2: #ffffff;
+  --apios-accent-soft: #ffea00;
+  --apios-accent-pale: #ffea00;
+  --apios-selection: #4d4500;
+  --apios-danger: #ff8a5c;
+
+  --apios-amber: #ffea00;
+  --apios-amber-soft: #1a1a00;
+  --apios-green: #ffea00;
+  --apios-green-soft: #1a1a00;
+  --apios-coral: #ffea00;
+  --apios-coral-soft: #1a1a00;
+  --apios-violet: #ffea00;
+  --apios-violet-soft: #1a1a00;
+
+  --apios-shadow-sm: 0 0 0 1px #ffea00;
+  --apios-shadow-md: 0 0 0 1px #ffea00;
+  --apios-shadow-lg: 0 0 0 2px #ffea00;
+}
+
+/* W trybie żółto-czarnym fotografie rozpraszają i psują czytelność tekstu,
+   który na nich leży. Przygaszamy je i odbieramy im barwę — zostają jako
+   ślad kompozycji, nie jako treść do oglądania. */
+:root[data-kontrast="zolty"] img {
+  filter: grayscale(1) contrast(1.15) brightness(0.65);
+}
+
+/* Logo jest czarnym rysunkiem wektorowym — na czarnym tle znikałoby zupełnie.
+   `brightness(0) invert(1)` zamienia je w białe, czytelne na każdym tle.
+   Reguła musi stać PO regule dla wszystkich obrazów, żeby ją nadpisać. */
+:root[data-kontrast="zolty"] img[src$=".svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Tryb „jak w systemie": włącza wysoki kontrast, gdy system o niego prosi.
+   Nie dotyka barw poza kontrastem — jasny motyw zostaje jasny. */
+@media (prefers-contrast: more) {
+  :root[data-kontrast="systemowy"] {
+    --apios-page: #ffffff;
+    --apios-card: #ffffff;
+    --apios-sunken: #f2f2f2;
+    --apios-ink: #000000;
+    --apios-ink-2: #16181d;
+    --apios-ink-3: #303540;
+    --apios-line: #6b6b6b;
+    --apios-line-2: #4a4a4a;
+    --apios-accent: #0b3aa8;
+    --apios-accent-2: #06246b;
+  }
+}
+
 /* Podkreślenie wszystkich odnośników w treści — dla osób, które rozróżniają
    odnośnik po kształcie, a nie po kolorze. */
 :root[data-podkreslenia="tak"] main a,
@@ -348,8 +425,13 @@
 
    `--apios-radius-*` celowo NIE są tu użyte: to nie jest ten sam rytm co
    zaokrąglenie karty, tylko osobny gest na fotografii. */
-.apios-kadr-luk {
-  border-radius: 999px 999px var(--apios-radius-lg) var(--apios-radius-lg);
+.apios-kadr-narozny {
+  /* Jeden róg mocno ścięty, reszta ledwie zaokrąglona. Kształt jest wyraźnie
+     nietypowy, ale OBA dolne rogi zostają prawie proste — a tam siedzą znak
+     „AI" (lewy) i znak wtopiony w plik (prawy). Kadr w kształcie łuku, który
+     stał tu wcześniej, ucinał je razem z połową plakietki. */
+  border-radius: clamp(48px, 9vw, 104px) var(--apios-radius-xl) var(--apios-radius-lg)
+    var(--apios-radius-lg);
 }
 
 .apios-kadr-owal {
@@ -366,6 +448,12 @@
    jak naklejka doklejona do fotografii. */
 .apios-znak-ai {
   filter: drop-shadow(0 1px 1px rgb(16 19 25 / 0.55)) drop-shadow(0 0 6px rgb(16 19 25 / 0.4));
+}
+
+/* Wariant ciemny znaku: poświata w kolorze tła zamiast cienia — odcina litery
+   od jasnej powierzchni, na której stoi postać. */
+.apios-znak-ai-ciemny {
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.9)) drop-shadow(0 1px 1px rgb(255 255 255 / 0.7));
 }
 
 .apios-scroll-x {

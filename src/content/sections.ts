@@ -44,18 +44,29 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export interface Client {
   name: string;
+  /** Adres organizacji — pas prowadzi do niej, gdy jest publiczny. */
+  href?: string;
 }
 
-/** „Zaufali nam" — przykładowe nazwy (PoC, do podmiany na realnych klientów). */
+/**
+ * „Zaufali nam" — organizacje, z którymi realnie pracujemy.
+ *
+ * 🔴 Lista musi zostać PRAWDZIWA. Wcześniej stały tu nazwy wymyślone na potrzeby
+ * makiety (Nordmet, MediClinic, FitZone…) — a pas „zaufali nam" z fikcyjnymi
+ * firmami to po prostu nieprawda o kliencie, którego nie ma. Podmienione na
+ * wskazanie Szymona 2026-08-26.
+ *
+ * Nowy wpis dodajemy wyłącznie wtedy, gdy współpraca faktycznie miała miejsce
+ * i jest do potwierdzenia.
+ */
 export const CLIENTS: Client[] = [
-  { name: "Nordmet" },
-  { name: "Kawiarnia Cztery Pory" },
-  { name: "MediClinic" },
-  { name: "AutoServ" },
-  { name: "GreenBud" },
-  { name: "LexPartners" },
-  { name: "FitZone" },
-  { name: "Dom & Ogród" },
+  { name: "S4 Group", href: "https://s4g.pl" },
+  { name: "WSB Merito Gdańsk", href: "https://www.merito.pl/gdansk" },
+  { name: "CodeMe" },
+  { name: "Global Synlogia" },
+  { name: "Nasze Banino" },
+  { name: "system-app.pl", href: "https://system-app.pl" },
+  { name: "bezhaczyka.pl", href: "https://bezhaczyka.pl" },
 ];
 
 export interface TechGroup {

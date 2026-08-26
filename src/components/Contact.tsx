@@ -1,10 +1,10 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Check, Mail, MapPin, Phone } from "lucide-react";
 import { SITE, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { UI, ui } from "@/content/ui";
 import { ContactForm } from "./contact/ContactForm";
-import { HeroBg } from "./HeroBg";
 import { MapaSiedziby } from "./MapaSiedziby";
+import { Postac } from "./Postac";
 import { Eyebrow } from "./ui/Eyebrow";
 
 /** Wspólny wygląd odnośników kontaktowych — trzy razy ten sam układ. */
@@ -51,32 +51,56 @@ function DaneKontaktowe({ locale }: { locale: Locale }) {
 }
 
 /**
- * Zdjęcie osoby obok danych kontaktowych.
+ * Pas powitalny strony kontaktu: konsultantka prezentuje dłonią to, co obok.
  *
- * Powód obecności: kolumna z adresem i mailem to sam tekst — poprawny i zimny.
- * Twarz człowieka mówi w tym miejscu więcej niż jeszcze jedno zdanie: po drugiej
- * stronie formularza ktoś siedzi. Kadr w kształcie łuku, a nie prostokąta,
- * bo prostokąt obok prostokąta znowu daje układ tabeli.
+ * Powód obecności i skali: na stronie kontaktu człowiek jest treścią, nie
+ * ozdobą — to jedyne miejsce serwisu, gdzie odwiedzający ma zdecydować, czy
+ * napisać do obcych ludzi. Postać w skali „od pasa w górę", stojąca TUŻ obok
+ * tekstu, mówi to lepiej niż jakikolwiek nagłówek. Wzorzec: system-app.pl.
+ *
+ * Trzy konkrety między tekstem a postacią wypełniają przestrzeń, która przy
+ * samym akapicie zieje pustką i rozrywa układ na dwie niezwiązane połowy.
  */
-function OsobaKontaktowa({ locale }: { locale: Locale }) {
-  return (
-    <div className="flex items-center gap-5 rounded-xl bg-tint p-5">
-      <div className="apios-kadr-luk relative size-[128px] shrink-0 overflow-hidden bg-card">
-        <HeroBg slug="osoba-kontakt" alt={UI.contactPersonAlt[locale]} sizes="128px" />
-      </div>
+function PasKonsultantki({ locale }: { locale: Locale }) {
+  const punkty = [
+    UI.contactPersonPoint1[locale],
+    UI.contactPersonPoint2[locale],
+    UI.contactPersonPoint3[locale],
+  ];
 
-      <div className="min-w-0">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
-          {UI.contactPersonKicker[locale]}
-        </p>
-        <p className="mt-2 font-display text-[17px] font-semibold text-ink">
-          {UI.contactPersonTitle[locale]}
-        </p>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
-          {UI.contactPersonLead[locale]}
-        </p>
+  return (
+    <section className="overflow-hidden rounded-xl bg-tint">
+      <div className="grid items-end gap-0 px-6 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="py-10 lg:py-14">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
+            {UI.contactPersonKicker[locale]}
+          </p>
+          <h2 className="mt-3 text-[clamp(22px,2.4vw,34px)]">
+            {UI.contactPersonTitle[locale]}
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">
+            {UI.contactPersonLead[locale]}
+          </p>
+
+          <ul className="mt-6 grid gap-2.5">
+            {punkty.map((punkt) => (
+              <li key={punkt} className="flex items-start gap-2.5 text-[14px] text-ink">
+                <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-green" />
+                {punkt}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Postać stoi tuż przy tekście — bez odstępu w siatce. Przerwa między
+            nimi rozrywała pas na dwie niezwiązane połowy. */}
+        <Postac
+          slug="konsultantka-sluchawki"
+          sizes="(min-width: 1280px) 460px, 380px"
+          className="mx-auto hidden h-[380px] w-[300px] self-end sm:block lg:h-[440px] lg:w-[360px] xl:h-[500px] xl:w-[430px]"
+        />
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -97,7 +121,10 @@ export interface ContactProps {
  */
 export function Contact({ locale }: ContactProps) {
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <>
+      <PasKonsultantki locale={locale} />
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Formularz po lewej, bo to on jest tu do zrobienia. Dane i mapa idą
           w węższej kolumnie obok, jedno pod drugim — wcześniej dane stały
           samotnie naprzeciw mapy i po lewej zostawało pół ekranu pustki,
@@ -114,10 +141,10 @@ export function Contact({ locale }: ContactProps) {
       </div>
 
       <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
-        <OsobaKontaktowa locale={locale} />
         <DaneKontaktowe locale={locale} />
         <MapaSiedziby locale={locale} />
       </div>
     </div>
+    </>
   );
 }

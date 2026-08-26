@@ -200,6 +200,29 @@ export const UI = {
     en: "Notice on the use of artificial intelligence",
   },
 
+  contactPersonPoint1: { pl: "Odpowiedź tego samego dnia roboczego", en: "Reply the same business day" },
+  contactPersonPoint2: { pl: "Rozmawiasz z zespołem, nie z systemem zgłoszeń", en: "You talk to the team, not to a ticket system" },
+  contactPersonPoint3: { pl: "Wycena bez zobowiązań", en: "A quote with no strings attached" },
+
+  // Pasy z postacią — człowiek pokazujący, co dalej.
+  helpKicker: { pl: "Jesteśmy pod ręką", en: "We are here" },
+  helpTitle: { pl: "Pomagamy, bo lubimy", en: "We help because we like it" },
+  helpLead: {
+    pl: "Nawet jeśli jeszcze nie jesteś naszym klientem. Napisz, z czym mierzy się Twoja firma — odpowiemy konkretnie, bez ofert wysyłanych z automatu.",
+    en: "Even if you are not our client yet. Tell us what your company is dealing with — you will get a concrete answer, not an automated offer.",
+  },
+  helpAction: { pl: "Napisz do nas", en: "Write to us" },
+
+  packagesPersonKicker: { pl: "Nie wiesz, co wybrać?", en: "Not sure which one?" },
+  packagesPersonTitle: {
+    pl: "Podpowiemy, który zakres ma sens",
+    en: "We will tell you which scope makes sense",
+  },
+  packagesPersonLead: {
+    pl: "Pakiety to punkt wyjścia, nie sztywna lista. Napisz, co chcesz osiągnąć — dobierzemy zakres do tego, a nie odwrotnie.",
+    en: "Packages are a starting point, not a fixed list. Tell us what you want to achieve and we will match the scope to it, not the other way round.",
+  },
+
   // Panel dostępności.
   a11yOpen: { pl: "Ustawienia dostępności", en: "Accessibility settings" },
   a11yTitle: { pl: "Ułatwienia dostępu", en: "Accessibility" },
@@ -207,11 +230,20 @@ export const UI = {
   a11yTextNormal: { pl: "Zwykła", en: "Normal" },
   a11yTextLarge: { pl: "Większa", en: "Larger" },
   a11yTextHuge: { pl: "Największa", en: "Largest" },
-  a11yContrast: { pl: "Wysoki kontrast", en: "High contrast" },
+  a11yContrast: { pl: "Kontrast", en: "Contrast" },
+  a11yContrastNormal: { pl: "Zwykły", en: "Normal" },
+  a11yContrastHigh: { pl: "Wysoki", en: "High" },
+  a11yContrastYellow: { pl: "Żółty na czarnym", en: "Yellow on black" },
+  a11yContrastSystem: { pl: "Jak w systemie", en: "Match system" },
   a11yContrastHint: {
-    pl: "Czarny tekst na bieli i wyraźniejsze kreski.",
-    en: "Black text on white and stronger outlines.",
+    pl: "Wysoki to czarny tekst na bieli. Żółty na czarnym to tryb dla osób słabowidzących. „Jak w systemie” podnosi kontrast tylko wtedy, gdy prosi o to Twój komputer.",
+    en: "High means black text on white. Yellow on black is the mode for people with low vision. “Match system” raises contrast only when your computer asks for it.",
   },
+  a11yBarLabel: { pl: "Ułatwienia dostępu", en: "Accessibility tools" },
+  a11ySmaller: { pl: "Pomniejsz tekst", en: "Decrease text size" },
+  a11yBigger: { pl: "Powiększ tekst", en: "Increase text size" },
+  a11yYellowShort: { pl: "Kontrast żółto-czarny", en: "Yellow on black contrast" },
+  a11yMore: { pl: "Więcej ustawień", en: "More settings" },
   a11yUnderline: { pl: "Podkreślaj odnośniki", en: "Underline links" },
   a11yUnderlineHint: {
     pl: "Odnośniki rozpoznasz po kształcie, nie tylko po kolorze.",

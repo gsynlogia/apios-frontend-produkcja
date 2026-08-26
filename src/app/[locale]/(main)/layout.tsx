@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { AiNotice } from "@/components/AiNotice";
 import { CookieConsentLazy } from "@/components/CookieConsentLazy";
-import { PanelDostepnosci } from "@/components/dostepnosc/PanelDostepnosci";
+import { BelkaDostepnosci } from "@/components/dostepnosc/BelkaDostepnosci";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { routing } from "@/i18n/routing";
@@ -31,7 +31,17 @@ export default async function MainLayout({
         {locale === "pl" ? "Przejdź do treści" : "Skip to content"}
       </a>
 
-      <Header locale={locale} />
+      {/* Pas dostępności i nawigacja przyklejone RAZEM, jednym wspólnym
+          kontenerem. Powód: narzędzia dostępności muszą być pod ręką przez cały
+          czas czytania strony, a nie tylko na samej górze — osoba, która potrzebuje
+          powiększyć tekst w połowie artykułu, nie ma wracać po nie na początek.
+          Wspólny kontener zamiast dwóch osobnych `sticky` z wyliczonym odstępem:
+          wysokość pasa zmienia się razem z powiększeniem tekstu, więc każda
+          sztywna wartość szybko przestałaby się zgadzać. */}
+      <div className="sticky top-0 z-50">
+        <BelkaDostepnosci locale={locale} />
+        <Header locale={locale} />
+      </div>
       <main id="main-content" className="flex-1">
         {children}
       </main>
@@ -40,7 +50,6 @@ export default async function MainLayout({
       <AiNotice locale={locale} />
       <Footer locale={locale} />
       <CookieConsentLazy locale={locale} />
-      <PanelDostepnosci locale={locale} />
     </div>
   );
 }

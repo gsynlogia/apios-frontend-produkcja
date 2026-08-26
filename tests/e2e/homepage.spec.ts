@@ -154,6 +154,36 @@ test.describe("Nawigacja na wąskim ekranie", () => {
  * w miejscach, w których nic nie wnoszą.
  */
 test.describe("Fotografie serwisu", () => {
+  test("plakietka na zdjęciu jest w całości widoczna", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    const plakietka = page.getByText(/pozycje w górę/i);
+    await plakietka.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+
+    // Kadr zdjęcia jest przycinany do kształtu łuku. Plakietka MUSI leżeć poza
+    // tym przycinaniem — inaczej łuk ucina jej brzeg razem z połową napisu.
+    const napis = await plakietka.boundingBox();
+    const przyciete = await plakietka.evaluate((element) => {
+      const wlasny = element.getBoundingClientRect();
+      let rodzic = element.parentElement;
+      while (rodzic !== null) {
+        const styl = getComputedStyle(rodzic);
+        if (styl.overflow !== "visible") {
+          const rama = rodzic.getBoundingClientRect();
+          return wlasny.left < rama.left - 1 || wlasny.right > rama.right + 1;
+        }
+        rodzic = rodzic.parentElement;
+      }
+      return false;
+    });
+
+    expect(przyciete).toBe(false);
+    // Pełny napis, nie jego kikut.
+    expect(napis?.width ?? 0).toBeGreaterThan(200);
+  });
+
   test("blok z treścią obok zdjęcia pokazuje nagłówek, punkty i fotografię", async ({ page }) => {
     await page.goto("/");
 

@@ -44,22 +44,13 @@ const IMG_W = 1600;
 const IMG_H = 894;
 
 /**
- * Atrybuty zapowiedzi obrazu w zapisie, który rozumie przeglądarka.
+ * Zapowiedź obrazu dla przeglądarki.
  *
- * Powód obecności: React wypisuje `imageSrcSet`, `imageSizes` i `fetchPriority`
- * dokładnie tak, jak je nazwiemy — wielbłądzim zapisem. HTML zna wyłącznie
- * `imagesrcset`, `imagesizes` i `fetchpriority` pisane małymi literami, więc
- * przeglądarka nie rozpoznawała takiego znacznika i **nie pobierała nic**.
- * Zapowiedź wyglądała poprawnie w źródle strony i nie robiła nic.
- * Pomiar na produkcji: obraz ruszał 501 ms po pierwszym bajcie strony.
- *
- * Rzutowanie jest tu konieczne, bo definicje typów Reacta nie znają zapisu
- * małymi literami — a to właśnie ten zapis jest poprawny w HTML.
+ * Zapis wielbłądzi jest tu poprawny: React 19 zamienia `imageSrcSet` na
+ * `imagesrcset`, a `fetchPriority` na `fetchpriority` — czyli dokładnie to,
+ * co rozumie HTML. Wcześniej pisaliśmy te atrybuty małymi literami ręcznie
+ * i React zgłaszał „Invalid DOM property" przy każdym zdjęciu.
  */
-function ZAPOWIEDZ(srcSet: string, sizes: string): Record<string, string> {
-  return { imagesrcset: srcSet, imagesizes: sizes, fetchpriority: "high" };
-}
-
 export function HeroBg({
   slug,
   alt,
@@ -86,7 +77,16 @@ export function HeroBg({
           zapis małymi literami. Przeglądarka nie rozpoznawała takiego wpisu
           i nie pobierała niczego — zapowiedź istniała tylko na papierze.
           Pomiar na produkcji: obraz ruszał 501 ms po pierwszym bajcie strony. */}
-      {priority ? <link rel="preload" as="image" type="image/avif" {...ZAPOWIEDZ(srcSet("avif"), sizes)} /> : null}
+      {priority ? (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imageSrcSet={srcSet("avif")}
+          imageSizes={sizes}
+          fetchPriority="high"
+        />
+      ) : null}
 
       <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet("webp")} sizes={sizes} />

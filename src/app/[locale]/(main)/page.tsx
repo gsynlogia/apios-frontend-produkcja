@@ -7,6 +7,7 @@ import { OffersGrid } from "@/components/home/OffersGrid";
 import { ProcessSteps } from "@/components/home/ProcessSteps";
 import { StatsBar } from "@/components/home/StatsBar";
 import { WhyUs } from "@/components/home/WhyUs";
+import { PasZPostacia } from "@/components/PasZPostacia";
 import { Technologies } from "@/components/Technologies";
 import { Testimonials } from "@/components/Testimonials";
 import { TrustedBy } from "@/components/TrustedBy";
@@ -83,6 +84,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <ProcessSteps steps={PROCESS} locale={locale} />
       <Technologies locale={locale} />
       <Testimonials locale={locale} />
+      {/* Postać wskazuje ręką tekst obok — pokazuje, co zrobić dalej. */}
+      <PasZPostacia
+        locale={locale}
+        kicker={UI.helpKicker[locale]}
+        title={UI.helpTitle[locale]}
+        lead={UI.helpLead[locale]}
+        postac="wskazuje-prawo"
+        odbij
+        akcja={{ href: "/kontakt", label: UI.helpAction[locale] }}
+      />
       <CtaSection locale={locale} />
     </>
   );
