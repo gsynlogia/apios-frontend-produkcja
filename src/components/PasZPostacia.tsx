@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { Locale } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -29,6 +29,13 @@ export interface PasZPostaciaProps {
   /** Odbicie lustrzane — gdy gest ma iść w stronę tekstu. */
   odbij?: boolean;
   akcja?: { href: string; label: string };
+  /**
+   * Konkrety wypełniające przestrzeń między tekstem a postacią.
+   *
+   * Bez nich pas rozpada się na dwie połowy z dziurą pośrodku — a to właśnie
+   * ta dziura sprawia, że układ wygląda na niedokończony.
+   */
+  punkty?: readonly string[];
   /** Powierzchnia pasa — dobierana tak, by odcinał się od sąsiadów. */
   tlo?: "tint" | "sunken";
   className?: string;
@@ -41,6 +48,7 @@ export function PasZPostacia({
   postac,
   odbij = false,
   akcja,
+  punkty,
   tlo = "tint",
   className,
 }: PasZPostaciaProps) {
@@ -49,13 +57,16 @@ export function PasZPostacia({
       <Container>
         {/* Postać opiera się o dolną krawędź pasa, więc kolumna z tekstem ma
             własny odstęp od dołu, a kolumna z postacią nie ma go wcale. */}
-        <div className="grid items-end gap-8 lg:min-h-[480px] lg:grid-cols-[minmax(0,1fr)_auto] xl:min-h-[560px]">
+        {/* Trzy strefy zamiast dwóch: tekst, konkrety, postać. Przy dwóch
+            kolumnach między nagłówkiem a postacią zostawała pusta przestrzeń
+            na pół ekranu i pas rozpadał się na dwie niezwiązane połowy. */}
+        <div className="grid items-end gap-6 lg:min-h-[480px] lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10 xl:min-h-[540px]">
           <div className="py-12 lg:py-20">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
               {kicker}
             </p>
             <h2 className="mt-3 text-[clamp(24px,2.6vw,36px)]">{title}</h2>
-            <p className="mt-4 max-w-[54ch] text-[clamp(15px,1.15vw,17px)] text-ink-2">{lead}</p>
+            <p className="mt-4 max-w-[46ch] text-[clamp(15px,1.15vw,17px)] text-ink-2">{lead}</p>
 
             {akcja === undefined ? null : (
               <Link
@@ -73,14 +84,27 @@ export function PasZPostacia({
             )}
           </div>
 
+          {punkty === undefined ? null : (
+            <ul className="hidden self-center py-12 lg:grid lg:w-[240px] lg:gap-3 xl:w-[280px]">
+              {punkty.map((punkt) => (
+                <li
+                  key={punkt}
+                  className="flex items-start gap-2.5 rounded-lg bg-card/70 px-4 py-3 text-[13.5px] leading-relaxed text-ink shadow-card"
+                >
+                  <Check aria-hidden="true" size={15} className="mt-0.5 shrink-0 text-green" />
+                  {punkt}
+                </li>
+              ))}
+            </ul>
+          )}
+
           {/* Postać w skali wzorca (system-app.pl): sięga niemal całej wysokości
-              pasa i opiera się o jego dolną krawędź. Mniejsza gubi się obok
-              nagłówka i wygląda jak przypadkowa naklejka. */}
+              pasa i opiera się o jego dolną krawędź. */}
           <Postac
             slug={postac}
             odbij={odbij}
-            sizes="(min-width: 1280px) 420px, 340px"
-            className="hidden self-end lg:block lg:h-[420px] lg:w-[340px] xl:h-[490px] xl:w-[400px]"
+            sizes="(min-width: 1280px) 380px, 300px"
+            className="hidden self-end lg:block lg:h-[400px] lg:w-[300px] xl:h-[460px] xl:w-[350px]"
           />
         </div>
       </Container>

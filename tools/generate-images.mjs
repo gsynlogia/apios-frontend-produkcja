@@ -25,6 +25,14 @@ const OUT_DIR = "assets/hero-src";
 const MAX_POLL = 60;
 const POLL_MS = 2500;
 const MAX_RETRY = 3;
+/**
+ * Ile ujęć zamawiamy na jedno zdjęcie.
+ *
+ * Powód: model psuje dłonie nieprzewidywalnie — ta sama scena raz wychodzi
+ * czysto, raz z ręką sięgającą przez cały pokój. Taniej zamówić kilka ujęć
+ * naraz i wybrać zdrowe niż powtarzać pojedyncze próby.
+ */
+const UJEC = 4;
 
 /**
  * Wspólny opis stylu doklejany do każdego promptu.
@@ -84,19 +92,19 @@ const ZDJECIA = {
   seo:
     "close-up of a laptop screen showing a search engine results page with a rising ranking chart overlay, hand on trackpad, light oak desk, small plant, bright daylight",
   "strony-internetowe":
-    `web designer at a large monitor arranging a page layout while a colleague leans in and points at the screen, paper wireframes and colour swatches on the light desk, bright studio, ${LUDZIE}`,
+    `web designer seated at a large monitor showing a page layout, hands resting on the keyboard, a colleague standing beside the desk with arms at their sides looking at the screen, paper wireframes on the light desk, bright studio, ${LUDZIE}`,
   "katalogi-firm":
     "smartphone showing a business profile card with star ratings and opening hours next to a printed map with location pins on a light desk, bright daylight",
   "automatyzacje-ai":
     "wide monitor showing a branching automation flow with connected nodes and small status badges, second screen with a document queue, light desk, plant, bright office",
   "agenci-ai-n8n":
-    `two engineers reviewing a node based workflow on a wide monitor, one pointing at a connection between nodes, second screen with a chat conversation panel, light oak desk, bright office, ${LUDZIE}`,
+    `two engineers seated at a light oak desk, both with hands resting on the desk, looking at a wide monitor showing a node based workflow, second screen with a chat panel, bright office, screens without text labels, ${LUDZIE}`,
   cyberbezpieczenstwo:
     "laptop showing a security dashboard with a shield badge and a list of resolved findings, a hardware security key and notebook on a light desk, bright office",
   "narzedzia-marketingowe":
     "tablet and phone showing a social media content calendar and a simple reach chart, sticky notes and pen on a light desk, bright daylight",
   "e-konsultacja":
-    `consultant in a bright room during an online consultation, speaking and gesturing toward a laptop showing a video call, notebook and coffee on the light oak desk, tall window, ${LUDZIE}`,
+    `consultant seated in a bright room during an online consultation, hands resting on the light oak desk beside a laptop showing a video call, notebook and coffee cup on the desk, tall window, ${LUDZIE}`,
 };
 
 /**
@@ -112,11 +120,11 @@ const ZDJECIA = {
  */
 const POSTACIE = {
   "osoba-kontakt":
-    `friendly woman wearing a headset at a bright desk, looking at the camera with a warm natural smile, hands near a keyboard, soft daylight, plain warm ivory wall behind her, ${LUDZIE}`,
+    `friendly woman wearing a headset, chest-up portrait at a bright desk, arms not visible in frame, looking at the camera with a warm natural smile, soft daylight, plain warm ivory wall behind her, ${LUDZIE}`,
   "osoba-doradca":
-    `confident man in a light blue shirt standing with arms folded in a bright office, looking at the camera, calm friendly expression, plain warm ivory wall behind him, ${LUDZIE}`,
+    `confident man in a light blue shirt, chest-up portrait in a bright office, arms not visible in frame, looking at the camera with a calm friendly expression, plain warm ivory wall behind him, ${LUDZIE}`,
   "osoba-wsparcie":
-    `woman in her thirties at a laptop turning toward the camera with a relaxed smile, notebook and coffee on the light oak desk, bright room, plain warm ivory wall behind her, ${LUDZIE}`,
+    `woman in her thirties seated at a light oak desk, forearms resting on the desk beside a laptop, turned toward the camera with a relaxed smile, notebook and coffee cup, bright room, plain warm ivory wall behind her, ${LUDZIE}`,
 };
 
 class FalClient {
@@ -148,7 +156,7 @@ class FalClient {
       body: JSON.stringify({
         prompt: `${prompt}. ${STYL}`,
         aspect_ratio: proporcje,
-        num_images: 1,
+        num_images: UJEC,
         output_format: "jpeg",
         enable_safety_checker: true,
       }),
@@ -179,12 +187,12 @@ class FalClient {
   async #result({ wynik, id }) {
     const response = await fetch(wynik, { headers: this.#headers });
     const { images } = await response.json();
-    const url = images?.[0]?.url;
-    if (!url) {
+    if (!images?.length) {
       throw new Error(`Zadanie ${id} nie zwróciło obrazu.`);
     }
-    const file = await fetch(url);
-    return Buffer.from(await file.arrayBuffer());
+    return Promise.all(
+      images.map(async (obraz) => Buffer.from(await (await fetch(obraz.url)).arrayBuffer())),
+    );
   }
 
   /** Pełny cykl: zlecenie → oczekiwanie → pobranie, z wykładniczym wycofaniem. */
@@ -208,7 +216,9 @@ class FalClient {
   }
 }
 
-const wybrane = process.argv.slice(2);
+const argumenty = process.argv.slice(2);
+const wybor = Number(argumenty.find((a) => /^[1-9]$/.test(a)) ?? 1);
+const wybrane = argumenty.filter((a) => !/^[1-9]$/.test(a));
 const wszystkie = [
   ...Object.entries(ZDJECIA).map(([slug, prompt]) => ({ slug, prompt, proporcje: "16:9" })),
   ...Object.entries(POSTACIE).map(([slug, prompt]) => ({ slug, prompt, proporcje: "3:4" })),
@@ -223,12 +233,22 @@ if (zadania.length === 0) {
 const client = new FalClient(process.env.FAL_KEY);
 await mkdir(OUT_DIR, { recursive: true });
 
+// Numer ujęcia podany w wywołaniu wskazuje, które ma trafić na stronę.
+await mkdir(path.join(OUT_DIR, "warianty"), { recursive: true });
+
 for (const { slug, prompt, proporcje } of zadania) {
   console.log(`\n${slug} (${proporcje})`);
-  const bufor = await client.generate(prompt, proporcje);
+  const ujecia = await client.generate(prompt, proporcje);
+
+  for (const [i, bufor] of ujecia.entries()) {
+    await writeFile(path.join(OUT_DIR, "warianty", `${slug}-${i + 1}.jpg`), bufor);
+  }
+  console.log(`  ujęć do przeglądu: ${ujecia.length} (${OUT_DIR}/warianty/)`);
+
+  const wybrane = ujecia[wybor - 1] ?? ujecia[0];
   const cel = path.join(OUT_DIR, `slide-${slug}.jpg`);
-  await writeFile(cel, bufor);
-  console.log(`  zapisano ${cel} (${(bufor.length / 1024).toFixed(0)} kB)`);
+  await writeFile(cel, wybrane);
+  console.log(`  na stronę idzie ujęcie nr ${ujecia[wybor - 1] ? wybor : 1}`);
 }
 
 console.log("\nGotowe. Teraz uruchom: node tools/optimize-hero.mjs");

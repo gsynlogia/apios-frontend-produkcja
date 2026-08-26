@@ -91,7 +91,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         title={UI.helpTitle[locale]}
         lead={UI.helpLead[locale]}
         postac="wskazuje-prawo"
-        odbij
+        punkty={[
+          UI.contactPersonPoint1[locale],
+          UI.contactPersonPoint2[locale],
+          UI.contactPersonPoint3[locale],
+        ]}
         akcja={{ href: "/kontakt", label: UI.helpAction[locale] }}
       />
       <CtaSection locale={locale} />

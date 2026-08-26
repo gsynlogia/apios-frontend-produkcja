@@ -51,17 +51,14 @@ function DaneKontaktowe({ locale }: { locale: Locale }) {
 }
 
 /**
- * Pas powitalny strony kontaktu: konsultantka prezentuje dłonią to, co obok.
+ * Kolumna obok formularza: postać, konkrety i dane kontaktowe.
  *
- * Powód obecności i skali: na stronie kontaktu człowiek jest treścią, nie
- * ozdobą — to jedyne miejsce serwisu, gdzie odwiedzający ma zdecydować, czy
- * napisać do obcych ludzi. Postać w skali „od pasa w górę", stojąca TUŻ obok
- * tekstu, mówi to lepiej niż jakikolwiek nagłówek. Wzorzec: system-app.pl.
- *
- * Trzy konkrety między tekstem a postacią wypełniają przestrzeń, która przy
- * samym akapicie zieje pustką i rozrywa układ na dwie niezwiązane połowy.
+ * 🔴 Postać stoi W TYM SAMYM RZĘDZIE co formularz, nie nad nim. Wcześniej pas
+ * z konsultantką był osobną sekcją u góry, przez co patrzyła w pustkę zamiast
+ * na to, co ma pokazać. Tutaj formularz jest tuż obok niej i wysokości obu
+ * kolumn same się równają — bez dziury po żadnej stronie.
  */
-function PasKonsultantki({ locale }: { locale: Locale }) {
+function KolumnaZOsoba({ locale }: { locale: Locale }) {
   const punkty = [
     UI.contactPersonPoint1[locale],
     UI.contactPersonPoint2[locale],
@@ -69,38 +66,37 @@ function PasKonsultantki({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section className="overflow-hidden rounded-xl bg-tint">
-      <div className="grid items-end gap-0 px-6 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="py-10 lg:py-14">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
-            {UI.contactPersonKicker[locale]}
-          </p>
-          <h2 className="mt-3 text-[clamp(22px,2.4vw,34px)]">
-            {UI.contactPersonTitle[locale]}
-          </h2>
-          <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-2">
-            {UI.contactPersonLead[locale]}
-          </p>
+    <div className="flex min-w-0 flex-col gap-6">
+      <div className="relative overflow-hidden rounded-xl bg-tint px-6 pt-7">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
+          {UI.contactPersonKicker[locale]}
+        </p>
+        <h2 className="mt-2.5 text-[clamp(19px,1.9vw,25px)]">{UI.contactPersonTitle[locale]}</h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-ink-2">
+          {UI.contactPersonLead[locale]}
+        </p>
 
-          <ul className="mt-6 grid gap-2.5">
-            {punkty.map((punkt) => (
-              <li key={punkt} className="flex items-start gap-2.5 text-[14px] text-ink">
-                <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-green" />
-                {punkt}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-5 grid gap-2">
+          {punkty.map((punkt) => (
+            <li key={punkt} className="flex items-start gap-2.5 text-[13.5px] text-ink">
+              <Check aria-hidden="true" size={15} className="mt-0.5 shrink-0 text-green" />
+              {punkt}
+            </li>
+          ))}
+        </ul>
 
-        {/* Postać stoi tuż przy tekście — bez odstępu w siatce. Przerwa między
-            nimi rozrywała pas na dwie niezwiązane połowy. */}
+        {/* Postać opiera się o dolną krawędź kafla i jest zwrócona w stronę
+            formularza, czyli w lewo. Odbicie robi to bez nowego zdjęcia. */}
         <Postac
           slug="konsultantka-sluchawki"
-          sizes="(min-width: 1280px) 460px, 380px"
-          className="mx-auto hidden h-[380px] w-[300px] self-end sm:block lg:h-[440px] lg:w-[360px] xl:h-[500px] xl:w-[430px]"
+          odbij
+          sizes="(min-width: 1280px) 360px, 300px"
+          className="mx-auto mt-4 hidden h-[300px] w-[250px] sm:block lg:h-[340px] lg:w-[280px] xl:h-[380px] xl:w-[320px]"
         />
       </div>
-    </section>
+
+      <DaneKontaktowe locale={locale} />
+    </div>
   );
 }
 
@@ -122,29 +118,28 @@ export interface ContactProps {
 export function Contact({ locale }: ContactProps) {
   return (
     <>
-      <PasKonsultantki locale={locale} />
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-7">
+          <div className="rounded-xl border border-line bg-card p-6 shadow-card sm:p-8 lg:p-10">
+            <h2 className="text-[clamp(21px,2.2vw,28px)]">{UI.formHeading[locale]}</h2>
+            <p className="mt-3 max-w-[52ch] text-[15px] text-ink-2">{UI.formLead[locale]}</p>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
-      {/* Formularz po lewej, bo to on jest tu do zrobienia. Dane i mapa idą
-          w węższej kolumnie obok, jedno pod drugim — wcześniej dane stały
-          samotnie naprzeciw mapy i po lewej zostawało pół ekranu pustki,
-          a formularz czekał dopiero pod tym wszystkim. */}
-      <div className="min-w-0 lg:col-span-7">
-        <div className="rounded-xl border border-line bg-card p-6 shadow-card sm:p-8 lg:p-10">
-          <h2 className="text-[clamp(21px,2.2vw,28px)]">{UI.formHeading[locale]}</h2>
-          <p className="mt-3 max-w-[52ch] text-[15px] text-ink-2">{UI.formLead[locale]}</p>
-
-          <div className="mt-8">
-            <ContactForm locale={locale} />
+            <div className="mt-8">
+              <ContactForm locale={locale} />
+            </div>
           </div>
+        </div>
+
+        <div className="min-w-0 lg:col-span-5">
+          <KolumnaZOsoba locale={locale} />
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
-        <DaneKontaktowe locale={locale} />
+      {/* Mapa pod spodem, na całą szerokość — obok formularza zabierała miejsce
+          postaci, a sama nic nie zyskiwała na wąskiej kolumnie. */}
+      <div className="mt-10">
         <MapaSiedziby locale={locale} />
       </div>
-    </div>
     </>
   );
 }

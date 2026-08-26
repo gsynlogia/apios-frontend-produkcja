@@ -84,6 +84,10 @@ export default async function OfferDetailPage({
         title={UI.packagesPersonTitle[locale]}
         lead={UI.packagesPersonLead[locale]}
         postac="trzyma-tablet"
+        punkty={[
+          UI.contactPersonPoint1[locale],
+          UI.contactPersonPoint3[locale],
+        ]}
         tlo="sunken"
       />
 

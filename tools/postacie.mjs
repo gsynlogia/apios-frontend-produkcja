@@ -45,8 +45,21 @@ const SZEROKOSCI = [420, 640, 900];
  * Jednolite, jasne tło jest tu wymogiem technicznym: po nim model wycinający
  * rozpoznaje krawędzie włosów i ubrania.
  */
+/**
+ * 🔴 KADROWANIE JEST WAŻNIEJSZE NIŻ OPIS (nauka z dwóch audytów, 2026-08-26).
+ *
+ * Wszystkie ciężkie wady w obu audytach siedziały w jednym miejscu: otwartych
+ * dłoniach pokazanych w całości. Zdublowane paznokcie, zrośnięte palce, dłoń
+ * lustrzana, brak nadgarstka — za każdym razem to samo. Żaden opis tego nie
+ * naprawił, bo model psuje dłonie niezależnie od tego, co mu o nich powiemy.
+ *
+ * Dlatego pozy są tak dobrane, żeby dłonie albo spoczywały na czymś (blat,
+ * teczka, kubek), albo wypadały poza kadr. Kierunek, w którym postać „pokazuje",
+ * niesie wtedy spojrzenie i pochylenie ciała — czytelne dla człowieka tak samo
+ * jak wyciągnięty palec, a niemożliwe do zepsucia.
+ */
 const STYL =
-  "full body studio photograph on a plain uniform light grey background, bright even daylight, " +
+  "studio photograph on a plain uniform light grey background, bright even daylight, " +
   "Central European person with Polish features, fair to light complexion, natural everyday appearance, " +
   "warm genuine smile, friendly open posture, business casual clothing in navy, light blue or ivory, " +
   // 🔴 O anatomii mówimy WYŁĄCZNIE w polu `negative_prompt` (stała UNIKAJ).
@@ -63,20 +76,23 @@ const UNIKAJ =
   "crossed arms, cut off hand, blurred hands, text, watermark, logo";
 
 const POSTACIE = {
-  // Konsultantka ze słuchawkami — kadr do pasa, bo na stronie kontaktu stoi
-  // duża i blisko tekstu. Wzorzec: system-app.pl.
+  // Konsultantka ze słuchawkami — twarz firmy na stronie kontaktu.
+  // Kadr od klatki piersiowej w górę: dłonie w ogóle nie wchodzą w ujęcie.
   "konsultantka-sluchawki":
-    "a woman in her early thirties wearing a professional headset with a microphone, seen from the waist up, presenting something beside her with an open welcoming gesture, warm smile, looking at the camera",
+    "a woman in her early thirties wearing a professional headset with a microphone, chest-up portrait, arms not visible in frame, head turned slightly to her left as if looking at something beside her, warm genuine smile",
+  // Doradca — ręce spoczywają na zamkniętym laptopie, palce razem, bez gestu.
   "doradca-kciuk":
-    "a man in his thirties seen from the waist up, giving a thumbs up, confident friendly smile, looking at the camera",
+    "a man in his thirties standing behind a tall desk, both hands resting flat and still on a closed laptop in front of him, seen from the waist up, looking at the camera with a confident friendly smile",
+  // Kobieta zwrócona i pochylona w bok — „pokazuje" postawą, nie palcem.
   "wskazuje-prawo":
-    "a woman in her early thirties standing, her right arm extended to the side with an open palm presenting something beside her, her left arm hanging relaxed along her body, looking in the direction she presents",
+    "a woman in her early thirties standing with her body turned slightly to her left and leaning that way, holding a slim closed folder against her chest with both arms, looking to her left with an interested warm expression",
   "trzyma-tablet":
-    "a man in his thirties standing, holding a tablet with both hands in front of his chest, looking at the camera",
+    "a man in his thirties standing, holding a tablet flat against his chest with both arms wrapped around it, looking at the camera with a friendly smile",
+  // Kadr do klatki piersiowej — dłonie poza ujęciem.
   "podnosi-reke":
-    "a woman in her late twenties standing, her right arm raised in a friendly wave beside her head, her left arm hanging relaxed along her body, looking straight at the camera",
+    "a woman in her late twenties, chest-up portrait, arms not visible in frame, looking straight at the camera with a warm open smile",
   "pokazuje-gore":
-    "a man in his forties standing, his right index finger pointing upward beside his head, his left arm hanging relaxed along his body, looking up in the same direction",
+    "a man in his forties standing with both hands in his trouser pockets, seen from the waist up, looking slightly upward with a confident encouraging expression",
 };
 
 const naglowki = (klucz) => ({ Authorization: `Key ${klucz}`, "Content-Type": "application/json" });

@@ -26,6 +26,28 @@ test.describe("Formularz kontaktowy", () => {
     await expect(formularz.getByRole("checkbox")).toBeVisible();
   });
 
+  test("postać stoi w tym samym rzędzie co formularz", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/kontakt");
+    await page.waitForTimeout(600);
+
+    const formularz = await page.locator("main form").boundingBox();
+    const postac = await page.locator('main img[src*="konsultantka"]').first().boundingBox();
+
+    // Postać ma pokazywać formularz, więc musi stać OBOK niego, a nie nad nim.
+    // Wcześniej była osobną sekcją u góry i patrzyła w pustkę.
+    expect(postac).not.toBeNull();
+    expect(formularz).not.toBeNull();
+
+    const wspolnaWysokosc =
+      Math.min(postac!.y + postac!.height, formularz!.y + formularz!.height) -
+      Math.max(postac!.y, formularz!.y);
+    expect(wspolnaWysokosc).toBeGreaterThan(0);
+
+    // Postać po prawej, formularz po lewej — bez nachodzenia na siebie.
+    expect(postac!.x).toBeGreaterThan(formularz!.x + formularz!.width - 1);
+  });
+
   test("podstrona usługi ma formularz z tematem ustalonym z góry", async ({ page }) => {
     await page.goto("/oferta/seo");
 
