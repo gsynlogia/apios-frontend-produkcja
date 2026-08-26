@@ -56,22 +56,17 @@ export function Section({
   const rytm = flush ? undefined : "py-[var(--apios-section-y)]";
 
   if (rounded) {
+    // Tło idzie przez CAŁĄ szerokość okna, treść zostaje w kolumnie. Wcześniej
+    // był tu zaokrąglony blok ograniczony do szerokości treści — kończył się
+    // grubo przed krawędzią ekranu i strona wyglądała na węższą, niż jest.
     return (
       <section
         id={id}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        className={cn("bg-page px-[var(--apios-gutter)] py-[clamp(6px,0.8vw,14px)]", className)}
+        className={cn(SURFACE[surface], rytm, className)}
       >
-        <div
-          className={cn(
-            SURFACE[surface],
-            "mx-auto w-full max-w-[var(--apios-content)] overflow-hidden rounded-xl px-[var(--apios-gutter)]",
-            rytm,
-          )}
-        >
-          {children}
-        </div>
+        <Container>{children}</Container>
       </section>
     );
   }

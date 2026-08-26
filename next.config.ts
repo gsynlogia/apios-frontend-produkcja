@@ -27,6 +27,23 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
 
+  /**
+   * Znacznik wersji zasobów, doklejany do adresów zdjęć jako `?v=`.
+   *
+   * Powód: pliki zdjęć leżą w pamięci przeglądarki rok (`immutable`), a ich
+   * nazwy NIE zawierają odcisku zawartości — podmiana zdjęcia zostawia tę samą
+   * nazwę, więc przeglądarka nadal pokazuje stare. Człowiek musiałby odświeżyć
+   * stronę z pominięciem pamięci podręcznej, a tego nikt nie robi i nikt nie ma
+   * obowiązku wiedzieć, że tak się da.
+   *
+   * Wartość zmienia się przy każdym budowaniu, więc po wdrożeniu adres zdjęcia
+   * jest nowy i przeglądarka pobiera je od nowa. Można ją narzucić z zewnątrz
+   * (`WERSJA_ZASOBOW`), żeby dwa budowania tego samego kodu dały ten sam adres.
+   */
+  env: {
+    WERSJA_ZASOBOW: process.env.WERSJA_ZASOBOW ?? String(Date.now()),
+  },
+
   async headers() {
     return [
       {

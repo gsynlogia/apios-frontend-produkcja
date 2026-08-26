@@ -38,6 +38,17 @@ export interface PasZPostaciaProps {
   punkty?: readonly string[];
   /** Powierzchnia pasa — dobierana tak, by odcinał się od sąsiadów. */
   tlo?: "tint" | "sunken";
+  /**
+   * Postać przebija górną i dolną krawędź tła.
+   *
+   * Powód: postać wycięta z tła, która kończy się dokładnie na krawędzi pasa,
+   * wygląda jak naklejka przyklejona do prostokąta. Gdy głowa wychodzi ponad
+   * tło, a nogi schodzą poniżej, człowiek stoi W scenie, a nie na niej.
+   *
+   * Wyłączane tam, gdzie nad pasem stoi już nagłówek strony i wystająca głowa
+   * wchodziłaby mu w drogę (zakładka kontaktu).
+   */
+  wystaje?: boolean;
   className?: string;
 }
 
@@ -50,17 +61,26 @@ export function PasZPostacia({
   akcja,
   punkty,
   tlo = "tint",
+  wystaje = true,
   className,
 }: PasZPostaciaProps) {
   return (
-    <section className={cn(tlo === "tint" ? "bg-tint" : "bg-sunken", className)}>
+    <section
+      className={cn(
+        tlo === "tint" ? "bg-tint" : "bg-sunken",
+        // Miejsce nad i pod pasem, w które postać ma czym wystawać. Bez tego
+        // wchodziłaby na treść sąsiednich sekcji.
+        wystaje && "lg:my-[110px] xl:my-[130px]",
+        className,
+      )}
+    >
       <Container>
         {/* Postać opiera się o dolną krawędź pasa, więc kolumna z tekstem ma
             własny odstęp od dołu, a kolumna z postacią nie ma go wcale. */}
         {/* Trzy strefy zamiast dwóch: tekst, konkrety, postać. Przy dwóch
             kolumnach między nagłówkiem a postacią zostawała pusta przestrzeń
             na pół ekranu i pas rozpadał się na dwie niezwiązane połowy. */}
-        <div className="grid items-end gap-6 lg:min-h-[480px] lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10 xl:min-h-[540px]">
+        <div className="grid items-end gap-6 lg:min-h-[520px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,0.9fr)] lg:gap-10 xl:min-h-[580px]">
           <div className="py-12 lg:py-20">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
               {kicker}
@@ -100,12 +120,28 @@ export function PasZPostacia({
 
           {/* Postać w skali wzorca (system-app.pl): sięga niemal całej wysokości
               pasa i opiera się o jego dolną krawędź. */}
-          <Postac
-            slug={postac}
-            odbij={odbij}
-            sizes="(min-width: 1280px) 380px, 300px"
-            className="hidden self-end lg:block lg:h-[400px] lg:w-[300px] xl:h-[460px] xl:w-[350px]"
-          />
+          {wystaje ? (
+            // Postać kotwiczona do dolnej krawędzi pasa i wychodząca ponad
+            // górną. Kolumna zostaje pusta, żeby siatka nie próbowała jej
+            // przydzielić wysokości.
+            <div className="relative hidden w-[300px] lg:block xl:w-[360px]">
+              <Postac
+                slug={postac}
+                odbij={odbij}
+                krawedz={odbij ? "lewa" : "prawa"}
+                sizes="(min-width: 1280px) 460px, 380px"
+                className="pointer-events-none absolute bottom-[-90px] left-0 top-[-150px] w-full xl:bottom-[-110px] xl:top-[-180px]"
+              />
+            </div>
+          ) : (
+            <Postac
+              slug={postac}
+              odbij={odbij}
+              krawedz={odbij ? "lewa" : "prawa"}
+              sizes="(min-width: 1280px) 520px, 400px"
+              className="hidden self-end lg:block lg:h-[480px] xl:h-[540px]"
+            />
+          )}
         </div>
       </Container>
     </section>

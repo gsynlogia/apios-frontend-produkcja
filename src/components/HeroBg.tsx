@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { WERSJA } from "@/lib/wersja";
 import { ZnakAI } from "./ZnakAI";
 
 /**
@@ -62,7 +63,7 @@ export function HeroBg({
   znak = true,
   znakStrona = "lewa",
 }: HeroBgProps) {
-  const srcSet = (ext: string) => WIDTHS.map((w) => `/images/hero/slide-${slug}-${w}.${ext} ${w}w`).join(", ");
+  const srcSet = (ext: string) => WIDTHS.map((w) => `/images/hero/slide-${slug}-${w}.${ext}?v=${WERSJA} ${w}w`).join(", ");
 
   return (
     <>
@@ -91,7 +92,7 @@ export function HeroBg({
       <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet("webp")} sizes={sizes} />
       <img
-        src={`/images/hero/slide-${slug}.jpg`}
+        src={`/images/hero/slide-${slug}.jpg?v=${WERSJA}`}
         alt={alt}
         width={IMG_W}
         height={IMG_H}

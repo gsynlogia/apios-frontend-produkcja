@@ -1,3 +1,4 @@
+import { WERSJA } from "@/lib/wersja";
 import { ZnakAI } from "./ZnakAI";
 
 /**
@@ -29,6 +30,14 @@ export interface PostacProps {
   odbij?: boolean;
   /** Znak AI w wariancie ciemnym — gdy postać stoi na jasnym tle. */
   znakCiemny?: boolean;
+  /**
+   * Do której krawędzi rysunek się przykleja.
+   *
+   * Rysunek jest węższy niż kolumna, w której stoi, więc `object-contain`
+   * zostawia po bokach puste marginesy. Bez wskazania krawędzi postać wisi
+   * pośrodku pustki, a znak AI ląduje obok niej zamiast na niej.
+   */
+  krawedz?: "prawa" | "lewa" | "srodek";
 }
 
 export function Postac({
@@ -37,9 +46,20 @@ export function Postac({
   className = "",
   odbij = false,
   znakCiemny = true,
+  krawedz = "srodek",
 }: PostacProps) {
+  const przyleganie =
+    krawedz === "prawa" ? "object-right-bottom" : krawedz === "lewa" ? "object-left-bottom" : "object-bottom";
+
+  // Odbicie lustrzane obraca cały element razem z rysunkiem, więc strona,
+  // przy której rysunek stoi WIZUALNIE, jest przeciwna do zadanej krawędzi.
+  // Znak musi iść za rysunkiem — inaczej wisi w pustym marginesie obok postaci.
+  const stronaRysunku = krawedz === "srodek" ? "lewa" : krawedz;
+  const stronaZnaku = odbij
+    ? (stronaRysunku === "lewa" ? "prawa" : "lewa")
+    : stronaRysunku;
   const zestaw = (rozszerzenie: string) =>
-    SZEROKOSCI.map((w) => `/images/postacie/${slug}-${w}.${rozszerzenie} ${w}w`).join(", ");
+    SZEROKOSCI.map((w) => `/images/postacie/${slug}-${w}.${rozszerzenie}?v=${WERSJA} ${w}w`).join(", ");
 
   return (
     <div aria-hidden="true" className={`relative ${className}`}>
@@ -47,16 +67,16 @@ export function Postac({
         <source type="image/avif" srcSet={zestaw("avif")} sizes={sizes} />
         <source type="image/webp" srcSet={zestaw("webp")} sizes={sizes} />
         <img
-          src={`/images/postacie/${slug}.png`}
+          src={`/images/postacie/${slug}.png?v=${WERSJA}`}
           alt=""
           loading="lazy"
           decoding="async"
           fetchPriority="low"
-          className={`h-full w-full object-contain object-bottom ${odbij ? "-scale-x-100" : ""}`}
+          className={`h-full w-full object-contain ${przyleganie} ${odbij ? "-scale-x-100" : ""}`}
         />
       </picture>
 
-      <ZnakAI ciemny={znakCiemny} />
+      <ZnakAI ciemny={znakCiemny} strona={stronaZnaku} />
     </div>
   );
 }

@@ -26,26 +26,28 @@ test.describe("Formularz kontaktowy", () => {
     await expect(formularz.getByRole("checkbox")).toBeVisible();
   });
 
-  test("postać stoi w tym samym rzędzie co formularz", async ({ page }) => {
+  test("pas z konsultantką ciągnie się przez całą szerokość okna", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/kontakt");
     await page.waitForTimeout(600);
 
-    const formularz = await page.locator("main form").boundingBox();
-    const postac = await page.locator('main img[src*="konsultantka"]').first().boundingBox();
+    // Tło pasa ma iść od krawędzi do krawędzi, a nie kończyć się na szerokości
+    // kolumny z treścią — tak jak w pasie „Pomagamy, bo lubimy".
+    const wynik = await page.evaluate(() => {
+      const postac = document.querySelector('img[src*="konsultantka"]');
+      const pas = postac?.closest("section");
+      if (pas === null || pas === undefined) {
+        return null;
+      }
+      const rama = pas.getBoundingClientRect();
+      // `body`, nie `documentElement`: pasek przewijania ma zarezerwowane
+      // miejsce (`scrollbar-gutter: stable`), którego html nie odlicza.
+      return { szerokosc: rama.width, lewa: rama.x, okno: document.body.clientWidth };
+    });
 
-    // Postać ma pokazywać formularz, więc musi stać OBOK niego, a nie nad nim.
-    // Wcześniej była osobną sekcją u góry i patrzyła w pustkę.
-    expect(postac).not.toBeNull();
-    expect(formularz).not.toBeNull();
-
-    const wspolnaWysokosc =
-      Math.min(postac!.y + postac!.height, formularz!.y + formularz!.height) -
-      Math.max(postac!.y, formularz!.y);
-    expect(wspolnaWysokosc).toBeGreaterThan(0);
-
-    // Postać po prawej, formularz po lewej — bez nachodzenia na siebie.
-    expect(postac!.x).toBeGreaterThan(formularz!.x + formularz!.width - 1);
+    expect(wynik).not.toBeNull();
+    expect(wynik!.szerokosc).toBeGreaterThanOrEqual(wynik!.okno - 1);
+    expect(wynik!.lewa).toBeLessThanOrEqual(1);
   });
 
   test("podstrona usługi ma formularz z tematem ustalonym z góry", async ({ page }) => {
