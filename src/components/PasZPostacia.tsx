@@ -70,7 +70,7 @@ export function PasZPostacia({
         tlo === "tint" ? "bg-tint" : "bg-sunken",
         // Miejsce nad i pod pasem, w które postać ma czym wystawać. Bez tego
         // wchodziłaby na treść sąsiednich sekcji.
-        wystaje && "lg:my-[110px] xl:my-[130px]",
+        wystaje && "lg:mb-[170px] lg:mt-[90px] xl:mb-[200px] xl:mt-[105px]",
         className,
       )}
     >
@@ -124,13 +124,17 @@ export function PasZPostacia({
             // Postać kotwiczona do dolnej krawędzi pasa i wychodząca ponad
             // górną. Kolumna zostaje pusta, żeby siatka nie próbowała jej
             // przydzielić wysokości.
-            <div className="relative hidden w-[300px] lg:block xl:w-[360px]">
+            <div className="relative hidden w-[280px] lg:block xl:w-[420px]">
               <Postac
                 slug={postac}
                 odbij={odbij}
                 krawedz={odbij ? "lewa" : "prawa"}
                 sizes="(min-width: 1280px) 460px, 380px"
-                className="pointer-events-none absolute bottom-[-90px] left-0 top-[-150px] w-full xl:bottom-[-110px] xl:top-[-180px]"
+                /* Głowa wychodzi ponad tło tylko lekko, a dolna część ciała
+                   schodzi poniżej o mniej więcej ćwierć wysokości pasa. Przy
+                   równym wystawaniu z obu stron postać wyglądała na przesuniętą
+                   w górę, zamiast stać w scenie. */
+                className="pointer-events-none absolute bottom-[-150px] left-0 top-[-70px] w-full xl:bottom-[-180px] xl:top-[-85px]"
               />
             </div>
           ) : (
