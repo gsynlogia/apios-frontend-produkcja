@@ -8,6 +8,18 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("Strona główna", () => {
+  test("otwiera się na obszarze wskazanym przez HERO_START", async ({ page }) => {
+    await page.goto("/");
+
+    // Decyzja marketingowa: strona zaczyna od cyberbezpieczeństwa, choć
+    // kolejność zakładek zostaje bez zmian.
+    const aktywna = page.getByRole("tab", { selected: true });
+    await expect(aktywna).toHaveText(/cyberbezpieczeństwo/i);
+    await expect(
+      page.getByRole("tabpanel").filter({ visible: true }).getByRole("heading", { level: 1 }),
+    ).toBeVisible();
+  });
+
   test("pokazuje sekcję otwierającą z nagłówkiem i wezwaniem do działania", async ({ page }) => {
     await page.goto("/");
 

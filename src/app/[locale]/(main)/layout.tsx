@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { AiNotice } from "@/components/AiNotice";
 import { CookieConsentLazy } from "@/components/CookieConsentLazy";
+import { PanelDostepnosci } from "@/components/dostepnosc/PanelDostepnosci";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { routing } from "@/i18n/routing";
@@ -39,6 +40,7 @@ export default async function MainLayout({
       <AiNotice locale={locale} />
       <Footer locale={locale} />
       <CookieConsentLazy locale={locale} />
+      <PanelDostepnosci locale={locale} />
     </div>
   );
 }

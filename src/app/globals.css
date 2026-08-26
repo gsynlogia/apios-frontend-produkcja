@@ -99,6 +99,31 @@
   /* Stany komunikatów — używane wyłącznie przez Toast i walidację formularza. */
   --apios-danger: #b83a1f;
 
+  /* Akcenty pomocnicze (od 2026-08-26). Cztery żywe barwy, każda w parze:
+     mocny odcień na tekst i ikonę, bardzo jasny na tło bloku.
+
+     Powód wprowadzenia: serwis stał na jednym akcencie i przez to czytał się
+     jak dokument urzędowy — poprawny, ale bez życia. Wzorzec (home.pl) trzyma
+     tę samą dyscyplinę: baza jest spokojna, a kolor wchodzi punktowo, w kafle
+     i plakietki, i to on sprawia, że strona wygląda przyjaźnie.
+
+     🔴 To NIE są kolory marki. Granat i błękit zostają wiodące — te cztery
+     służą wyłącznie do rozróżniania obszarów i ożywiania bloków. Żaden nie
+     wchodzi na duże powierzchnie ani na tekst czytany.
+
+     Kontrast zmierzony (WCAG AA wymaga 4.5:1) — na białym, na własnym jasnym
+     tle i na tle strony:
+     bursztyn 5.42 / 4.86 / 4.90 · zieleń 6.15 / 5.45 / 5.55
+     koral    5.40 / 4.67 / 4.88 · fiolet  8.98 / 7.65 / 8.11 */
+  --apios-amber: #9a5b06;
+  --apios-amber-soft: #fdf1de;
+  --apios-green: #15703c;
+  --apios-green-soft: #e6f5ea;
+  --apios-coral: #c62f42;
+  --apios-coral-soft: #fdeaec;
+  --apios-violet: #5b21b6;
+  --apios-violet-soft: #f0eafc;
+
   /* Promienie. Skala krótka, ale wyraźnie miękka: ostre naroża czytały się
      jak tabela w arkuszu, a serwis ma być przyjazny, nie urzędowy.
      Zmiana z 2026-08-26 (5/6/8/14/16 → 6/8/10/18/24). */
@@ -148,6 +173,15 @@
   --color-accent-soft: var(--apios-accent-soft);
   --color-accent-pale: var(--apios-accent-pale);
   --color-danger: var(--apios-danger);
+
+  --color-amber: var(--apios-amber);
+  --color-amber-soft: var(--apios-amber-soft);
+  --color-green: var(--apios-green);
+  --color-green-soft: var(--apios-green-soft);
+  --color-coral: var(--apios-coral);
+  --color-coral-soft: var(--apios-coral-soft);
+  --color-violet: var(--apios-violet);
+  --color-violet-soft: var(--apios-violet-soft);
 
   --radius-xs: var(--apios-radius-xs);
   --radius-sm: var(--apios-radius-sm);
@@ -244,6 +278,88 @@
    tle sekcji nie miał się od czego odciąć — cała góra strony czytała się jak
    jedna płaska plama. Gradient daje mu tło, na którym cień ma sens.
    Wartości pochodzą wyłącznie z tokenów. */
+/* --- Ustawienia dostępności ---------------------------------------------
+
+   Powód obecności: część osób nie widzi drobnego druku i nie zna skrótu
+   przeglądarki do powiększania. Panel na stronie daje im to bez uczenia się
+   niczego nowego, a ustawienie zostaje na kolejne wizyty.
+
+   Powiększanie idzie przez `zoom` na treści, a nie przez podmianę rozmiarów
+   czcionek. Powód: rozmiary w tym projekcie są podane w pikselach i w `clamp()`,
+   więc zmiana rozmiaru bazowego nic by nie dała, a przepisanie wszystkiego na
+   jednostki względne to przebudowa całej typografii. `zoom` skaluje układ razem
+   z tekstem, czyli robi dokładnie to, co skrót przeglądarki. */
+
+:root[data-tekst="duzy"] body {
+  zoom: 1.15;
+}
+
+:root[data-tekst="bardzo-duzy"] body {
+  zoom: 1.3;
+}
+
+/* Wysoki kontrast: podmieniamy same tokeny, więc cały serwis reaguje naraz
+   i nigdzie nie trzeba wymuszać ważności reguł.
+
+   Strona ZOSTAJE JASNA — ciemny motyw jest tu świadomie wykluczony (rozkaz
+   Szymona). Wysoki kontrast oznacza tu czarny tekst na bieli i wyraźniejsze
+   kreski, a nie odwrócenie barw. */
+:root[data-kontrast="wysoki"] {
+  --apios-page: #ffffff;
+  --apios-card: #ffffff;
+  --apios-sunken: #f2f2f2;
+  --apios-tint: #e3ebfb;
+  --apios-tint-2: #b9cbf2;
+  --apios-fill: #e0e0e0;
+
+  --apios-ink: #000000;
+  --apios-ink-2: #16181d;
+  --apios-ink-3: #303540;
+
+  --apios-line: #6b6b6b;
+  --apios-line-2: #4a4a4a;
+
+  --apios-accent: #0b3aa8;
+  --apios-accent-2: #06246b;
+
+  --apios-amber: #6d3f04;
+  --apios-green: #0d5029;
+  --apios-coral: #96041b;
+  --apios-violet: #3f1490;
+
+  --apios-shadow-sm: 0 0 0 1px rgb(0 0 0 / 0.18);
+  --apios-shadow-md: 0 0 0 1px rgb(0 0 0 / 0.24);
+  --apios-shadow-lg: 0 0 0 2px rgb(0 0 0 / 0.28);
+}
+
+/* Podkreślenie wszystkich odnośników w treści — dla osób, które rozróżniają
+   odnośnik po kształcie, a nie po kolorze. */
+:root[data-podkreslenia="tak"] main a,
+:root[data-podkreslenia="tak"] footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Kadry zdjęć w kształtach innych niż prostokąt (od 2026-08-26).
+
+   Powód: prostokąt przy prostokącie daje układ tabeli. Łuk, owal i koło
+   od razu zmieniają charakter strony na przyjazny, a nie kosztują ani jednego
+   dodatkowego pliku — to samo zaokrąglenie narożników, tylko odważniejsze.
+
+   `--apios-radius-*` celowo NIE są tu użyte: to nie jest ten sam rytm co
+   zaokrąglenie karty, tylko osobny gest na fotografii. */
+.apios-kadr-luk {
+  border-radius: 999px 999px var(--apios-radius-lg) var(--apios-radius-lg);
+}
+
+.apios-kadr-owal {
+  border-radius: 999px;
+}
+
+.apios-kadr-kolo {
+  border-radius: 50%;
+}
+
 /* Znak AI na zdjęciu: bez tła, więc czytelność musi dać cień. Dwie warstwy —
    wąska rysuje krawędź liter na jasnym kadrze, szeroka przygasza tło pod nimi.
    Bez tego biały znak ginie na jasnym zdjęciu, a z prostokątnym tłem wyglądał

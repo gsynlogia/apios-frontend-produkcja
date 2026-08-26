@@ -11,6 +11,18 @@ export interface HeroSlide {
 }
 
 /** Slajdy hero — jeden per kluczowy obszar APIOS (kolejność = oferta). */
+/**
+ * Obszar, od którego otwiera się strona.
+ *
+ * Kolejność slajdów zostaje bez zmian — zmienia się wyłącznie to, który jest
+ * pokazany jako pierwszy. Decyzja marketingowa Szymona z 2026-08-26:
+ * cyberbezpieczeństwo ma teraz wejść na pierwszy plan.
+ *
+ * Wpisanie tu nieistniejącego identyfikatora nie zepsuje strony — otworzy się
+ * wtedy pierwszy slajd z listy.
+ */
+export const HERO_START = "cyberbezpieczenstwo";
+
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "seo",

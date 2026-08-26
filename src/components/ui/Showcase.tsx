@@ -22,6 +22,15 @@ export interface ShowcaseProps {
   action?: ShowcaseAction;
   /** Krótkie punkty pod zdaniem wprowadzającym. */
   bullets?: readonly string[];
+  /**
+   * Krótki komunikat nakładany na zdjęcie — pokazuje usługę „w działaniu".
+   *
+   * Powód: sama fotografia mówi „tu pracują ludzie", ale nie mówi, co z tego
+   * ma klient. Pigułka z konkretem robi ze zdjęcia scenę z produktem w środku.
+   */
+  plakietka?: string;
+  /** Kadr zdjęcia w kształcie łuku zamiast prostokąta. */
+  luk?: boolean;
   id?: string;
 }
 
@@ -45,6 +54,8 @@ export function Showcase({
   reverse = false,
   action,
   bullets,
+  plakietka,
+  luk = false,
   id,
 }: ShowcaseProps) {
   return (
@@ -97,12 +108,24 @@ export function Showcase({
             {/* Minimalna wysokość trzyma proporcje kadru, gdy kolumna z tekstem
                 jest krótsza od zdjęcia — inaczej na dużych ekranach zdjęcie
                 spłaszcza się do paska. */}
-            <div className="relative min-h-[280px] bg-tint lg:min-h-[420px]">
+            <div
+              className={cn(
+                "relative min-h-[280px] overflow-hidden bg-tint lg:min-h-[420px]",
+                luk && "apios-kadr-luk m-6 lg:m-10",
+              )}
+            >
               <HeroBg
                 slug={image}
                 alt={imageAlt}
                 sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
               />
+
+              {plakietka === undefined ? null : (
+                <span className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-[13px] font-medium text-ink shadow-raised backdrop-blur-sm">
+                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-green" />
+                  {plakietka}
+                </span>
+              )}
             </div>
           </div>
         </div>

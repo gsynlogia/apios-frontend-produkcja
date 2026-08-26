@@ -5,6 +5,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Locale, Offer } from "@/content/types";
 import { UI } from "@/content/ui";
 import { Link } from "@/i18n/navigation";
+import { odcien } from "@/lib/odcienie";
+import { cn } from "@/lib/utils";
 import { cardClass } from "../ui/Card";
 
 interface SekcjaProps {
@@ -20,9 +22,14 @@ export function OfferFeatures({ offer, locale }: SekcjaProps) {
       <SectionHeading id={id} eyebrow={UI.servicesKicker[locale]} title={UI.whatYouGet[locale]} />
 
       <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {offer.features.map((element) => (
+        {offer.features.map((element, index) => (
           <li key={element.title.pl} className={cardClass({ className: "apios-rise p-7" })}>
-            <span className="flex size-11 items-center justify-center rounded-full bg-tint">
+            <span
+              className={cn(
+                "flex size-11 items-center justify-center rounded-full",
+                odcien(index).tlo,
+              )}
+            >
               <Icon name={element.icon} size={20} className="text-accent" strokeWidth={1.75} />
             </span>
             <h3 className="mt-5 text-[17px]">{element.title[locale]}</h3>
@@ -105,15 +112,25 @@ export function OfferOthers({ others, locale }: OfferOthersProps) {
       <SectionHeading id={id} title={UI.allServices[locale]} />
 
       <ul className="mt-14 grid gap-6 md:grid-cols-3">
-        {others.map((oferta) => (
+        {others.map((oferta, index) => (
           <li key={oferta.slug} className="apios-rise">
             <Link
               href={`/oferta/${oferta.slug}`}
               prefetch={false}
               className="flex h-full items-start gap-4 rounded-lg border border-line bg-sunken p-6 transition-colors duration-200 ease-apios hover:border-ink"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint">
-                <Icon name={oferta.icon} size={20} className="text-accent" strokeWidth={1.75} />
+              <span
+                className={cn(
+                  "flex size-11 shrink-0 items-center justify-center rounded-full",
+                  odcien(index).tlo,
+                )}
+              >
+                <Icon
+                  name={oferta.icon}
+                  size={20}
+                  className={odcien(index).ikona}
+                  strokeWidth={1.75}
+                />
               </span>
               <span>
                 <span className="block text-[16px] text-ink">{oferta.title[locale]}</span>

@@ -52,10 +52,14 @@ for (const file of files) {
     // stron sprawia, że na zdjęciu pokazanym w całości oba nie nachodzą na siebie.
     // Znak w pliku jest po to, żeby oznaczenie zostało przy obrazie także wtedy,
     // gdy ktoś pobierze go i poda dalej poza stroną.
-    const wysokosc = Math.round((w * meta.height) / meta.width);
+    // Szerokość docelowa nie może przekroczyć źródła: `withoutEnlargement`
+    // nie powiększa obrazu, więc przy węższym oryginale (portrety 3:4) znak
+    // zbudowany na żądaną szerokość byłby większy niż kadr i sharp odmawia.
+    const szerokosc = Math.min(w, meta.width);
+    const wysokosc = Math.round((szerokosc * meta.height) / meta.width);
     const base = sharp(src)
       .resize(w, null, { withoutEnlargement: true })
-      .composite([{ input: znakAI(w, wysokosc), top: 0, left: 0 }])
+      .composite([{ input: znakAI(szerokosc, wysokosc), top: 0, left: 0 }])
       .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } });
     const avifPath = path.join(HERO_DIR, `${slug}-${w}.avif`);
     const webpPath = path.join(HERO_DIR, `${slug}-${w}.webp`);
@@ -68,10 +72,11 @@ for (const file of files) {
 
   // Fallback JPG 1600w (dla przeglądarek bez AVIF/WebP — margines).
   const jpgPath = path.join(HERO_DIR, `${slug}.jpg`);
-  const wysokoscJpg = Math.round((1600 * meta.height) / meta.width);
+  const szerokoscJpg = Math.min(1600, meta.width);
+  const wysokoscJpg = Math.round((szerokoscJpg * meta.height) / meta.width);
   const j = await sharp(src)
     .resize(1600, null, { withoutEnlargement: true })
-    .composite([{ input: znakAI(1600, wysokoscJpg), top: 0, left: 0 }])
+    .composite([{ input: znakAI(szerokoscJpg, wysokoscJpg), top: 0, left: 0 }])
     .withMetadata({ exif: { IFD0: { ImageDescription: OPIS_AI, Copyright: OPIS_AI } } })
     .jpeg({ quality: JPG_Q, mozjpeg: true })
     .toFile(jpgPath);

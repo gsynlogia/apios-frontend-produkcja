@@ -11,7 +11,7 @@ import { Technologies } from "@/components/Technologies";
 import { Testimonials } from "@/components/Testimonials";
 import { TrustedBy } from "@/components/TrustedBy";
 import { Showcase } from "@/components/ui/Showcase";
-import { HERO_SLIDES, PROCESS, STATS, WHY_US } from "@/content/home";
+import { HERO_SLIDES, HERO_START, PROCESS, STATS, WHY_US } from "@/content/home";
 import { OFFERS } from "@/content/offers";
 import { SITE } from "@/content/site";
 import type { Locale } from "@/content/types";
@@ -43,6 +43,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   // Zakładki to jedyne dane sekcji otwierającej, które muszą trafić do
   // przeglądarki. Treść slajdów renderuje się na serwerze i wchodzi jako dzieci.
+  // Nieznany identyfikator w HERO_START da -1 — wtedy otwieramy pierwszy slajd.
+  const poczatkowySlajd = Math.max(
+    0,
+    HERO_SLIDES.findIndex((slide) => slide.id === HERO_START),
+  );
+
   const heroTabs = HERO_SLIDES.map((slide) => ({
     id: slide.id,
     label: slide.label[locale],
@@ -50,7 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
-      <HeroSlider tabs={heroTabs} label={UI.servicesKicker[locale]}>
+      <HeroSlider tabs={heroTabs} label={UI.servicesKicker[locale]} poczatkowy={poczatkowySlajd}>
         {HERO_SLIDES.map((slide) => (
           <HeroSlideContent key={slide.id} slide={slide} locale={locale} />
         ))}
@@ -69,6 +75,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         ]}
         image="results"
         imageAlt={UI.showcaseAlt[locale]}
+        plakietka={UI.showcaseBadge[locale]}
+        luk
         action={{ href: "/oferta", label: UI.allServices[locale] }}
       />
       <WhyUs items={WHY_US} locale={locale} />

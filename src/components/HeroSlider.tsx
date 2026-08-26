@@ -16,6 +16,14 @@ export interface HeroSliderProps {
   tabs: readonly HeroTab[];
   /** Etykieta zestawu zakładek dla czytników ekranu. */
   label: string;
+  /**
+   * Zakładka otwarta przy wejściu na stronę.
+   *
+   * Kolejność zakładek zostaje bez zmian — to tylko wskazanie, od której
+   * zaczynamy. Zdjęcie tej zakładki dostaje wtedy priorytet pobierania,
+   * więc wskaźnik czasu wyświetlenia liczy się dla niej, a nie dla pierwszej.
+   */
+  poczatkowy?: number;
   /** Treści slajdów wyrenderowane na serwerze — po jednym dziecku na zakładkę. */
   children: React.ReactNode;
 }
@@ -40,8 +48,8 @@ export interface HeroSliderProps {
  * więc każdy, kto najpierw czyta, zaliczał ten sam wynik. Przy okazji: podmiana
  * treści pod ręką czytającego i tak jest wrogim zachowaniem.
  */
-export function HeroSlider({ tabs, label, children }: HeroSliderProps) {
-  const [active, setActive] = useState(0);
+export function HeroSlider({ tabs, label, poczatkowy = 0, children }: HeroSliderProps) {
+  const [active, setActive] = useState(poczatkowy);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const slides = Children.toArray(children);
 

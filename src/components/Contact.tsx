@@ -3,6 +3,7 @@ import { SITE, adresJednolinijkowy } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { UI, ui } from "@/content/ui";
 import { ContactForm } from "./contact/ContactForm";
+import { HeroBg } from "./HeroBg";
 import { MapaSiedziby } from "./MapaSiedziby";
 import { Eyebrow } from "./ui/Eyebrow";
 
@@ -49,6 +50,36 @@ function DaneKontaktowe({ locale }: { locale: Locale }) {
   );
 }
 
+/**
+ * Zdjęcie osoby obok danych kontaktowych.
+ *
+ * Powód obecności: kolumna z adresem i mailem to sam tekst — poprawny i zimny.
+ * Twarz człowieka mówi w tym miejscu więcej niż jeszcze jedno zdanie: po drugiej
+ * stronie formularza ktoś siedzi. Kadr w kształcie łuku, a nie prostokąta,
+ * bo prostokąt obok prostokąta znowu daje układ tabeli.
+ */
+function OsobaKontaktowa({ locale }: { locale: Locale }) {
+  return (
+    <div className="flex items-center gap-5 rounded-xl bg-tint p-5">
+      <div className="apios-kadr-luk relative size-[128px] shrink-0 overflow-hidden bg-card">
+        <HeroBg slug="osoba-kontakt" alt={UI.contactPersonAlt[locale]} sizes="128px" />
+      </div>
+
+      <div className="min-w-0">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
+          {UI.contactPersonKicker[locale]}
+        </p>
+        <p className="mt-2 font-display text-[17px] font-semibold text-ink">
+          {UI.contactPersonTitle[locale]}
+        </p>
+        <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
+          {UI.contactPersonLead[locale]}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export interface ContactProps {
   locale: Locale;
 }
@@ -83,6 +114,7 @@ export function Contact({ locale }: ContactProps) {
       </div>
 
       <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
+        <OsobaKontaktowa locale={locale} />
         <DaneKontaktowe locale={locale} />
         <MapaSiedziby locale={locale} />
       </div>

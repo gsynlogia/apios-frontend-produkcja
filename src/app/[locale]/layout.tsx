@@ -42,6 +42,21 @@ export default async function LocaleLayout({
             znaki (ą, ę, ł, ś, ź, ż), więc bez niej czeka niemal każde zdanie. */}
         <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/instrument-sans-latin-ext.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+
+        {/* Ustawienia dostępności czytamy PRZED pierwszym malowaniem strony.
+            Bez tego osoba z włączonym powiększeniem zobaczyłaby najpierw stronę
+            w zwykłym rozmiarze, a dopiero po chwili powiększoną — czyli mrugnięcie
+            dokładnie tam, gdzie najbardziej przeszkadza.
+
+            Skrypt jest maleńki i celowo bez zależności: sam odczyt zapisu
+            i ustawienie trzech atrybutów. Cichy `catch` jest tu na miejscu —
+            gdy pamięć przeglądarki jest zablokowana, strona ma się otworzyć
+            w ustawieniach domyślnych, a nie zatrzymać z błędem. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var u=JSON.parse(localStorage.getItem("apios-dostepnosc")||"{}"),d=document.documentElement;d.dataset.tekst=u.tekst==="duzy"||u.tekst==="bardzo-duzy"?u.tekst:"zwykly";d.dataset.kontrast=u.kontrast===true?"wysoki":"zwykly";d.dataset.podkreslenia=u.podkreslenia===true?"tak":"nie"}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         {/* Dostawca podaje wyłącznie język — BEZ paczki tłumaczeń. Tekst serwisu

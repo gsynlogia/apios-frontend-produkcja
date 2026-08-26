@@ -4,6 +4,7 @@ import { UI } from "@/content/ui";
 import { dlugoscSkrotu, rozkladKafli, skroc } from "@/domain/layout";
 import type { OfferView } from "@/domain/offers";
 import { Link } from "@/i18n/navigation";
+import { odcien } from "@/lib/odcienie";
 import { cn } from "@/lib/utils";
 import { HeroBg } from "../HeroBg";
 import { Icon } from "../Icon";
@@ -174,8 +175,18 @@ function KafelOferty({ offer, locale, szerokosc, pozycja }: KafelProps) {
             {offer.number}
           </span>
         ) : (
-          <span className="flex size-11 items-center justify-center rounded-full bg-tint">
-            <Icon name={offer.icon} size={20} className="text-accent" strokeWidth={1.75} />
+          <span
+            className={cn(
+              "flex size-11 items-center justify-center rounded-full",
+              odcien(pozycja).tlo,
+            )}
+          >
+            <Icon
+              name={offer.icon}
+              size={20}
+              className={odcien(pozycja).ikona}
+              strokeWidth={1.75}
+            />
           </span>
         )}
 

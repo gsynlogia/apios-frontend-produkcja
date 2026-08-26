@@ -200,6 +200,47 @@ export const UI = {
     en: "Notice on the use of artificial intelligence",
   },
 
+  // Panel dostępności.
+  a11yOpen: { pl: "Ustawienia dostępności", en: "Accessibility settings" },
+  a11yTitle: { pl: "Ułatwienia dostępu", en: "Accessibility" },
+  a11yTextSize: { pl: "Wielkość tekstu", en: "Text size" },
+  a11yTextNormal: { pl: "Zwykła", en: "Normal" },
+  a11yTextLarge: { pl: "Większa", en: "Larger" },
+  a11yTextHuge: { pl: "Największa", en: "Largest" },
+  a11yContrast: { pl: "Wysoki kontrast", en: "High contrast" },
+  a11yContrastHint: {
+    pl: "Czarny tekst na bieli i wyraźniejsze kreski.",
+    en: "Black text on white and stronger outlines.",
+  },
+  a11yUnderline: { pl: "Podkreślaj odnośniki", en: "Underline links" },
+  a11yUnderlineHint: {
+    pl: "Odnośniki rozpoznasz po kształcie, nie tylko po kolorze.",
+    en: "Links become recognisable by shape, not only by colour.",
+  },
+  a11yReset: { pl: "Przywróć ustawienia domyślne", en: "Reset to defaults" },
+  a11yClose: { pl: "Zamknij", en: "Close" },
+  a11yOn: { pl: "włączone", en: "on" },
+  a11yOff: { pl: "wyłączone", en: "off" },
+
+  // Komunikaty nakładane na zdjęcia — usługa „w działaniu".
+  showcaseBadge: {
+    pl: "Raport gotowy — pozycje w górę o 34%",
+    en: "Report ready — rankings up by 34%",
+  },
+  contactPersonKicker: { pl: "Jesteśmy pod ręką", en: "We are here" },
+  contactPersonTitle: {
+    pl: "Odpowiada człowiek, nie automat",
+    en: "A person replies, not a bot",
+  },
+  contactPersonLead: {
+    pl: "Piszesz do zespołu, który poprowadzi Twój projekt. Bez systemu zgłoszeń i bez przerzucania sprawy między działami.",
+    en: "You write to the team that will run your project. No ticket system, no passing your case between departments.",
+  },
+  contactPersonAlt: {
+    pl: "Konsultantka APIOS przy biurku, w słuchawkach z mikrofonem",
+    en: "APIOS consultant at her desk, wearing a headset",
+  },
+
   // Formularz kontaktowy.
   pricingFormNote: {
     pl: "Wycenę przygotowujemy indywidualnie — napisz w formularzu poniżej, co chcesz osiągnąć.",
