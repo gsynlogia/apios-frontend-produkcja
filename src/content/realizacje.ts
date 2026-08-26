@@ -16,6 +16,15 @@ export interface CaseStudy {
   tags: string[];
 }
 
+/**
+ * 🔴 NAZWY KLIENTÓW SĄ WYMYŚLONE — to materiał makietowy.
+ *
+ * Zakładka „Realizacje" jest wyłączona (katalog `app/_wylaczone/`). Zanim
+ * kiedykolwiek wróci, te nazwy MUSZĄ zostać zastąpione prawdziwymi wdrożeniami
+ * — opis realizacji dla firmy, której nie ma, to nieprawda o kliencie.
+ * Pas „zaufali nam" na stronie głównej został z tego powodu przepisany
+ * na prawdziwe organizacje (2026-08-26).
+ */
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "seo-lokalne-klinika",
